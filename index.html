@@ -170,7 +170,6 @@
 #live .onv.s-ndc .nd4L.nd4A .nd4K { font-size: min(calc(15px * var(--fs)), 22px); line-height: 1.4; font-weight: 500; color: var(--text-3, #6B7684); }
 #live .onv.s-ndc .nd4L.nd4A b { font-size: min(calc(17px * var(--fs)), 26px); line-height: 1.4; font-weight: 700; color: var(--text, #191F28); word-break: keep-all; }
 #live .onv.s-ndc .nd4L.nd4A { margin-top: 24px; gap: 8px; } #live .onv.s-ndc .nd4L.nd4A li { padding: 14px 20px; }
-/* 글자 130% 이상: 문장을 빼고 아이콘 + 이름만 굵게(실패 문구가 떠도 같은 크기로 한 화면에 들어가게) */ #live .onv.s-ndc .nd4L.nd4A.big { margin-top: 20px; gap: 6px; } #live .onv.s-ndc .nd4L.nd4A.big li { padding: 12px 20px; } #live .onv.s-ndc .nd4L.nd4A.big b { display: none; } /* 12/1 김소리님: 아이콘은 큰 글자에서도 그대로 32 */ #live .onv.s-ndc .nd4L.nd4A.big .nd4K { font-size: min(calc(17px * var(--fs)), 26px); font-weight: 700; color: var(--text, #191F28); }
 #live .onv.s-ndc .nd4L.big { gap: 6px; margin-top: 16px; } #live .onv.s-ndc .nd4L.big li { padding: 12px 20px; min-height: 48px; box-sizing: border-box; }
 #live .onv.s-ndc .nd4Ic { flex: none; width: 40px; height: 40px; display: grid; place-items: center; } #live .onv.s-ndc .nd4Ic img { width: 40px; height: 40px; object-fit: contain; }
 #live .onv.s-ndc .nd4T { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -7383,7 +7382,7 @@ function sheetHTML(s, c) {
   if (s.sheet === 'epain') h = '<div class="eb-ps"><h3 id="sh-t" class="mt">아픈 곳이 있나요?</h3><p class="mp">무리하지 말고 바로 멈춰요. 아팠던 운동은 기록해 두고 다음에는 빼거나 쉬운 동작으로 바꿔 드려요.</p><div class="eb-pb"><button class="btn p" type="button" data-act="eskip">이 운동은 빼고 계속하기</button><button class="btn s" type="button" data-act="equit">오늘은 그만하기</button><button class="btn s sk" type="button" data-act="eresume">괜찮아요, 계속할게요</button></div></div>';
   if (s.sheet === 'gpause') h = '<div class="eb-ps"><h3 id="sh-t" class="mt">잠깐 멈췄어요</h3><p class="mp">시간도 같이 멈췄어요.<br>쉬었다가 이어서 해도 괜찮아요</p><div class="eb-pb">' + (s.first && !s.first.fin ? '<button class="btn p" type="button" data-act="gres">계속하기</button><button class="btn g" type="button" data-act="gquit">그만하기</button>' /* 12/2 김소리님(26번): 첫날 첫 게임은 [계속하기] + 글자 버튼 [그만하기] 2개. 연습을 방금 했고 시작 화면에서도 [하는 방법 보기]를 뺀 것과 같은 이유 */ : '<button class="btn p" type="button" data-act="gres">계속하기</button><button class="btn s" type="button" data-act="ghow">하는 방법 보기</button><button class="btn s" type="button" data-act="grestart">처음부터 다시 하기</button><button class="btn s" type="button" data-act="gquit">그만하기</button>') + '</div></div>';
   if (s.sheet === 'epause') h = '<div class="eb-ps"><h3 id="sh-t" class="mt">잠깐 멈췄어요</h3><p class="mp">쉬었다가 이어서 해도 괜찮아요</p><div class="eb-pb"><button class="btn p" type="button" data-act="eresume">계속하기</button><button class="btn s" type="button" data-act="eskip">이 운동 건너뛰기</button><button class="btn s" type="button" data-act="equit">오늘은 그만하기</button></div></div>';
-  if (s.sheet === 'quit') return '<div class="scrim" data-act="close"></div><div class="dlgC" role="alertdialog" aria-modal="true" aria-labelledby="sh-t"><h3 id="sh-t">정말 탈퇴할까요?</h3><p>탈퇴하면 활동 기록과 나무, 자가진단 결과, 사진이 바로 모두 지워져요. 되돌릴 수 없어요.' + (c.tier === 'class' ? ' 보건소에 남은 참여 기록도 없어져요.' : '') + '</p><div class="dlgB"><button class="btn g" type="button" data-act="close">취소</button><button class="btn dng" type="button" data-act="quitgo">탈퇴하기</button></div></div>';
+  if (s.sheet === 'quit') return '<div class="scrim" data-act="close"></div><div class="dlgC" role="alertdialog" aria-modal="true" aria-labelledby="sh-t"><h3 id="sh-t">정말 탈퇴할까요?</h3><p>탈퇴하면 활동 기록과 나무, 자가진단 결과, 사진이 바로 모두 지워져요. 되돌릴 수 없어요.' + (c.tier === 'class' ? ' 보건소에 이미 전한 정보는 보건소가 사업이 끝나고 3년 동안 보관해요.' : '') + '</p><div class="dlgB"><button class="btn g" type="button" data-act="close">취소</button><button class="btn dng" type="button" data-act="quitgo">탈퇴하기</button></div></div>';
   return '<div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"><span class="grab" aria-hidden="true"></span>' + h + '</div>';
 }
 
@@ -9185,7 +9184,7 @@ var DESC = {
       ['데이터', '약관 · 기본정보', '신청폼에서 약관 3가지와 이름 · 태어난 해 · 사는 곳을 이미 받아서 앱에서 다시 받지 않음', '정책 03 2-3a · 10'],
       ['움직임', '화면', '인증번호 화면에서 오른쪽→왼쪽 밀기 0.3초. 움직임 줄이기면 바로', '정책 01'],
       ['접근성', '화면 읽기 순서', '제목 → 설명 → 진행 단계 → 신청 정보 세 줄 → 안내 → 주요 버튼 → [보건소에 전화하기]', '정책 01'],
-      ['로그', '이벤트', 'approval_status_view(status: approved · pending · rejected) · approval_start · approval_call (예전 apv_view · apv_start · apv_call)', '데이터 분석 · 13']
+      ['로그', '이벤트', 'approval_status_view(status: approved · pending · rejected) · approval_start · approval_call', '데이터 분석 · 13']
     ],
     vars: [
       ['F11-a', '확인 중(19번)', '제목 "보건소에서 신청을 / 확인하고 있어요" · 설명 "승인되면 알려 드릴게요. / 그동안 체험으로 먼저 해 봐요" · 진행 단계 2 노랑 "확인 중" · 버튼 [체험 시작하기]', '정책 03 2-3a'],
@@ -9437,7 +9436,7 @@ var DESC = {
       ['움직임', '안내창', '뒤 화면이 0.35초에 흐려지며 나타남. 제목 두 줄이 0.15초 뒤부터 0.1초 간격으로 아래에서 올라옴(0.5초). 닫힐 때는 바로. 움직임 줄이기면 모두 바로', '정책 01'],
       ['큰 글자', '글자 130% 이상', '제목 · 설명 · 닫기 안내는 120%까지, 카드는 글자 크기대로 커짐. 위아래 상태 표시 줄을 가리면 공통 규칙대로 이 창 글자를 0.1씩 줄임', '정책 01 글자 크기'],
       ['접근성', '화면 읽기 순서', '제목 → 설명 → 오늘의 활동 카드(제목 · 1번째 활동 · [시작하기] · 2 · 3번째) → [안내 닫기]. 창이 떠 있는 동안 뒤 화면은 읽지 않고 초점도 가지 않음', '정책 01'],
-      ['로그', '이벤트', 'coach_view(회원 구분) · coach_start · coach_close(누름 · 뒤로 구분)', '데이터 분석 · 13']
+      ['로그', '이벤트', 'tutorial_begin(member: class · free) · tutorial_complete(how: start · tap · back)', '데이터 분석 · 13']
     ],
     vars: [
       ['F08', '모든 회원', '안내창은 하나. 신규 가입(9번) · 승인 요청(11번) · 체험만 먼저(14번) · 교실 회원(16번) · 기존 회원(18번) · 승인 대기 · 반려 · 기존 일반 회원(21번) 모두 같음', '정책 03 2-5 (12/1)'],
@@ -9463,7 +9462,7 @@ var DESC = {
       ['상태', '누르는 순간', '초록 버튼은 0.12초 동안 96%로 작아지고 --green-950. 동의 줄 · 글자 버튼은 누르는 동안 바탕이 살짝 진해짐', '디자인 시스템'],
       ['움직임', '화면', '동의 시트가 닫히고 오른쪽에서 0.3초에 밀려 들어옴. 화면 안에서 움직이는 것은 없음. 움직임 줄이기면 바로', '정책 01'],
       ['접근성', '화면 읽기 순서', '제목 → 설명 → 혜택 목록(4개) → 필수 동의 줄(버튼) → [동의하고 신청하기](보내는 중 "신청하는 중") → [체험만 먼저 해 볼게요]. 실패 문구는 뜨는 즉시 읽음', '정책 01'],
-      ['로그', '이벤트', 'ndc_view(from: signup · home) · ndc_term_view · ndc_apply · ndc_apply_fail(reason: network · server, 11/27 추가) · ndc_skip(체험 · 다음에 · 뒤로 구분) · home_class_card_view · home_class_card_tap · home_class_card_close(12/1)', '데이터 분석 · 13']
+      ['로그', '이벤트', 'class_consent_view(from: signup · home) · class_consent_detail_open · class_consent_agree · class_consent_fail(reason: network · server) · class_consent_skip(how: trial · later · back) · home_class_card_view · home_class_card_tap · home_class_card_close(12/1)', '데이터 분석 · 13']
     ],
     vars: [
       ['F09-a', '신청하는 중(13-1)', '[동의하고 신청하기] 안 점 3개(너비 그대로), [체험만 먼저 해 볼게요] 흐림, 동의 줄 · 뒤로 가기 반응 없음(최대 10초)', '정책 01 1-4'],
@@ -9803,7 +9802,7 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[aria-pressed="
     ['OS 차이', '안드로이드 · 아이폰', '같은 시트. 안드로이드는 휴대폰 뒤로 가기로 닫힘, 아이폰은 손잡이로 끌어 내리거나 [닫기]', '정책 01 뒤로 가기'],
     ['움직임', '시트 · 결과 카드', '시트는 아래에서 0.3초에 올라오고 닫힐 때 0.2초. 구를 고르면 결과 카드가 아래에서 8 올라오며 0.2초에 나타남. 고른 구는 목록 가운데로 스크롤. 움직임 줄이기면 바로 나타남', '정책 01'],
     ['접근성', '화면 읽기', '시트가 열리면 제목 "어느 지역 보건소 교실을 찾으세요?"부터. 시·도는 탭(선택됨), 구는 버튼(눌림). 결과 카드는 나타날 때 한 번 읽음(상태 알림). 뒤 오늘 화면은 읽지 않음', '정책 01'],
-    ['로그', '이벤트', 'class_finder_open(from: home_card) · class_finder_select(sido, gu, has_class: y · n) · class_finder_apply(12/2, 예전 class_finder_call) · class_finder_tel · class_finder_close(how: button · scrim · back) · class_finder_notify(새로 제안, 교실 생기면 알림 받기)', '데이터 분석 · 13']
+    ['로그', '이벤트', 'class_finder_open(from: home_card) · class_finder_select(sido, gu, has_class: y · n) · class_finder_apply · class_finder_call · class_finder_close(how: button · scrim · back) · class_finder_notify(교실이 생기면 알림 받기)', '데이터 분석 · 13']
   ];
   var OH_ROWS_COMMON = {
     t: ['.sheet #sh-t', '텍스트', '시트 제목', '"어느 지역 보건소 교실을 찾으세요?" 20 Bold · --text · 왼쪽 정렬', '교실 찾기 카드에서 여는 시트라 "다니세요?"가 아니라 "찾으세요?"(12/1)', '화면 읽기: 시트가 열리면 여기부터'],
@@ -9893,7 +9892,7 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[aria-pressed="
       ['F13', '첫날이 아닐 때', '두뇌활동 탭의 같은 게임 화면(‹ 있음 · 최고 기록 · 연습 없음 · 멈춤 시트 버튼 4개). 이 표가 아니라 두뇌활동 정책', '정책 05'],
       ['F13', '글자 130% 이상', '글자만 커지고 간격 · 그림 크기는 그대로(12/4 김소리님). 넘치면 글자만 0.1씩 함께 줄여 한 화면', '정책 01 글자 크기']
     ] };
-  POL.gm1 = ['첫날 1/3 · 첫 게임', ['첫날 첫 활동은 누구나 "진짜 색깔 찾기"예요(교실 · 일반 · 쉬는 기간 같음).', '처음 할 때만 연습 1문제(원하면 한 번 더) → 3 · 2 · 1 → 게임(24초) → 결과.', '✅ 첫날 첫 게임은 오른쪽 위 [닫기] 하나예요(12/2 김소리님: ‹ 와 같은 일이라 ‹ 뺌). 휴대폰 뒤로 가기도 [닫기]와 같아요.', '시작 화면에서 [닫기] → 첫날 오늘 화면(0/3, 토스트 없음).', '✅ 연습 · 게임 중 [닫기] → 멈춤 시트(시간도 멈춤). 첫날은 [계속하기] · [그만하기] 2개(12/2 김소리님). [그만하기]면 저장 없이 오늘 화면 + "게임을 그만뒀어요. / 다음에 처음부터 해요".', '결과 화면이 뜨는 순간 게임 결과를 서버에 보내요. 결과에서 나가면  + LM + .', '[이어서 하기] → 27번 기억 설문 안내.']];
+  POL.gm1 = ['첫날 1/3 · 첫 게임', ['첫날 첫 활동은 누구나 "진짜 색깔 찾기"예요(교실 · 일반 · 쉬는 기간 같음).', '처음 할 때만 연습 1문제(원하면 한 번 더) → 3 · 2 · 1 → 게임(24초) → 결과.', '✅ 첫날 첫 게임은 오른쪽 위 [닫기] 하나예요(12/2 김소리님: ‹ 와 같은 일이라 ‹ 뺌). 휴대폰 뒤로 가기도 [닫기]와 같아요.', '시작 화면에서 [닫기] → 첫날 오늘 화면(0/3, 토스트 없음).', '✅ 연습 · 게임 중 [닫기] → 멈춤 시트(시간도 멈춤). 첫날은 [계속하기] · [그만하기] 2개(12/2 김소리님). [그만하기]면 저장 없이 오늘 화면 + "게임을 그만뒀어요. / 다음에 처음부터 해요".', '결과 화면이 뜨는 순간 게임 결과를 서버에 보내요. 결과에서 [닫기]로 나가도 게임은 완료로 남아요(첫날 1/3). 첫날 오늘 화면 + \"남은 2가지는 오늘 화면에서 이어서 할 수 있어요\".', '[이어서 하기] → 27번 기억 설문 안내.']];
   /* ───────── 29 기억 설문 안내 ───────── */
   DESC.sv0 = { id: 'F17', name: '첫날 2/3 · 기억 설문 안내', depth: 'Depth 1 · 한 장짜리 화면 · 스크롤 없음',
     chips: ['화면 ID F17', '375 × 812', '진입 : 첫 게임 결과 [이어서 하기] · 첫날 오늘 화면 [시작하기](2번째)', '정책 03 2-8 · 5-7', '12/3 확정 : 건강 정보 동의를 이 화면에서 바로(예전 28번 시트 없앰)'],
@@ -10063,7 +10062,7 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[aria-pressed="
       ['F20-m', '교실 · 일반 · 쉬는 기간', '화면 같음', '정책 03 2-9'],
       ['F21 ~ F24', '2 / 4 · 3 / 4 · 4 / 4 · 마침', '단계마다 디스크립션이 따로 있어요(단계로 넘어가면 이 표가 그 단계 표로 바뀜)', '12/3'],
       ['F24-e', '30-1 저장 실패', '마침 화면 [첫날 마무리하기] 위 빨간 두 줄(가운데), 같은 버튼을 다시 누르면 다시 보냄. 사진 · 느낌 그대로', '정책 01 1-4'],
-      ['F20-m', '첫날이 아닐 때', '마음다루기 탭 화면(생각하기 단계 있음, [닫기] 토스트 "마음다루기를 그만뒀어요. 다음에 처음부터 해요"). 이 표가 아니라 마음다루기 정책', '정책 03 3장'],
+      ['F20-m', '첫날이 아닐 때', '마음다루기 탭 화면(생각하기 단계 있음, [닫기] 토스트 "마음다루기를 그만뒀어요. / 다음에 처음부터 해요"). 이 표가 아니라 마음다루기 정책', '정책 03 3장'],
       ['F20-m', '글자 130% 이상', '글자만 커지고 간격 · 그림 크기 그대로. 넘치면 공통 규칙대로 화면 전체 글자를 0.1씩 줄임(1 / 4는 200%에서도 넘치지 않음)', '정책 01 글자 크기']
     ] };
   POL.mind1 = ['첫날 3/3 · 꽃나무 콜라주', ['첫날에는 생각하기 단계 없이 소개 → 사진 → 꾸미기 → 느낌 → 마침(4단계 + 마침).', '사진 단계에 들어갈 때 카메라 안내 시트. 거부하면 기본 나무 그림으로 바로(토스트 없음).', '느낌은 하나만. 직접 적기도 하나로 쳐요(6번째 칸, 10자). 안 골라도 마칠 수 있어요.', '1 ~ 4단계에서 [닫기] → 첫날 오늘 화면 + "남은 1가지는 오늘 화면에서 이어서 할 수 있어요"(완료 아님, 다음에 처음부터).', '마침 화면에서 사진 · 느낌 · 완료를 저장하고, [첫날 마무리하기] → 첫날 완료(31). 사진은 서버 보관, 탈퇴하면 삭제.']];
@@ -10860,7 +10859,7 @@ function act(el) {
     case 'mmemo': st.sheet = 'mmemo'; draw(); setTimeout(function () { var ta = $('live').querySelector('.mmS textarea'); if (ta) ta.focus(); }, 250); return;
     case 'mmsel': if (st.mind.memo) st.mind.memo = false; else { st.mind.memo = true; st.mind.feel = null; } return draw();
     case 'mmemook': var mta = $('live').querySelector('.mmS textarea'), mv = mta ? mta.value.trim() : ''; st.mind.memoT = mv; st.mind.memo = !!mv; if (mv) st.mind.feel = null; return closeSheet();
-    case 'mquit': var mqF = st.first && !st.first.fin, mSq = mStepsB(mGet(st.mind.code)), mqD = (mSq[Math.min(st.mind.b || 0, mSq.length - 1)] || [])[0] === 'done'; if (mqF) st.first = null; if (mqD) { if (st.done.indexOf('mind') < 0) st.done.push('mind'); if (firstFinCheck()) return; anim = 'enter-fade'; st.page = null; st.tab = 'home'; draw(true); return mqF ? toast(leftMsg()) : undefined; } anim = 'enter-fade'; st.page = null; st.tab = 'home'; draw(true); return toast(mqF ? leftMsg() : '마음다루기를 그만뒀어요. 다음에 처음부터 해요');
+    case 'mquit': var mqF = st.first && !st.first.fin, mSq = mStepsB(mGet(st.mind.code)), mqD = (mSq[Math.min(st.mind.b || 0, mSq.length - 1)] || [])[0] === 'done'; if (mqF) st.first = null; if (mqD) { if (st.done.indexOf('mind') < 0) st.done.push('mind'); if (firstFinCheck()) return; anim = 'enter-fade'; st.page = null; st.tab = 'home'; draw(true); return mqF ? toast(leftMsg()) : undefined; } anim = 'enter-fade'; st.page = null; st.tab = 'home'; draw(true); return toast(mqF ? leftMsg() : '마음다루기를 그만뒀어요.\n다음에 처음부터 해요');
     case 'mdone': if (firstAfter('mind')) return; actMark('mind'); if (firstFinCheck()) return; anim = 'enter-back'; st.page = null; st.tab = 'home'; draw(true); return toast('마음다루기를 마쳤어요');
     case 'updgo': st.updErr = 0; draw(); return toast(d.msg); /* 시연: 스토어가 열림. 실패 문구는 지움 */
     case 'toast': return toast(d.msg);
