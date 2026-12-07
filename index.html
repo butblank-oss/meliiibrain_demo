@@ -3906,6 +3906,32 @@
 .dev .lrC .lrA { flex: none; font-size: 22px; color: #B0B8C1; line-height: 1; }
 .dev button.lrC:active { background: #F9FAFB; transform: scale(.99); }
 .dev .lrC.lrMint { background: var(--surface-mint, #E8F5EE); box-shadow: inset 0 0 0 1px rgba(38,95,77,.12); } .dev .lrC.lrMint .lrT b { color: var(--green-900, #265F4D); } .dev .lrC.lrMint .lrI.sq { background: #fff; } .dev .lrC.lrMint .lrA { color: var(--green-900, #265F4D); }
+
+/* 12/7 게임 결과 콤팩트(grC): 본문 세로를 줄여 이어서 하기 말풍선이 글자 200%까지 보이게 */
+.dev .grC .grK { font-size: calc(17px * (1 + (var(--fs) - 1) * .5)); font-weight: 600; color: #6B7684; margin: 2px 0 0; line-height: 1.4; }
+.dev .grC .grBig { font-size: calc(34px * (1 + (var(--fs) - 1) * .5)); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: #191F28; margin: 0; }
+.dev .grC .grBig em { font-style: normal; color: #1F9D55; }
+.dev .grC .grDf { font-size: calc(17px * (1 + (var(--fs) - 1) * .5)); color: #6B7684; margin: 2px 0 0; line-height: 1.4; }
+.dev .grC .grDf b { font-weight: 700; display: inline-flex; align-items: center; gap: 2px; }
+.dev .grC .grDf b.up { color: #1F9D55; } .dev .grC .grDf b.dn { color: #4E5968; }
+.dev .grC .grTri { width: .6em; height: .6em; }
+.dev .grC .grArt { width: 112px !important; height: 112px !important; margin: 6px 0 0 !important; }
+.dev .grC .grS { margin: 2px 0 0; }
+.dev .grC .grS span { white-space: normal; }
+.dev .grC .grCh { margin-top: 12px; gap: 8px; }
+.dev .grC .grCh span { gap: 0; padding: 8px 6px !important; border-radius: 14px; }
+.dev .grC .grCh b { line-height: 1.3; }
+
+/* 12/7 마음다루기 · 운동 결과 콤팩트: 게임 결과와 같이 본문 세로를 줄여 이어서 하기 말풍선이 글자 200%까지 보이게 */
+.dev .mindv .mdone.mres { gap: 8px !important; padding-bottom: 0 !important; }
+.dev .mres .mrt { width: 40% !important; margin: 0 auto !important; }
+.dev .mres .mrc { gap: 8px; }
+.dev .mres .mrc div { padding: 8px 6px !important; border-radius: 14px !important; gap: 0 !important; }
+.dev .mres .mp.mc { margin: 0 !important; }
+.dev .eb-dn { gap: 6px !important; }
+.dev .eb-dn .eb-party { height: clamp(84px, 17cqh, 130px) !important; }
+.dev .eb-dn .eb-fb { gap: 6px !important; }
+.dev .eb-dn .eb-fb button { min-height: 48px !important; padding: 6px 16px !important; }
 </style></head><body>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7761,9 +7787,9 @@ function exNewHTML(s, c) {
     return '<div class="back mhd"><button type="button" data-act="eback" aria-label="닫기">' + ic('close') + '</button><div class="t">자세히 보기</div></div><div class="mwrap"><div class="mbody eb-ib">' + body + '</div><div class="mcta">' + (last ? nx('운동으로 돌아가기', 'eback') : '<div class="eb-two">' + (ip ? '<button class="btn s" type="button" data-act="eip" data-d="-1">이전</button>' : '<button class="btn s" type="button" data-act="eback">닫기</button>') + '<button class="btn p" type="button" data-act="eip" data-d="1">다음</button></div>') + '</div></div>';
   } else if (k === 'done') {
     var F = [['😀', '쉬웠어요'], ['🙂', '할 만했어요'], ['😣', '힘들었어요']], sel = s.ex.fb;
-    var pStill = s.ex.pty; s.ex.pty = 0; body = '<div class="mdone eb-dn' + (pStill ? ' still' : '') + '"><div class="eb-party" aria-hidden="true"><span class="cf"><i style="--x:6%;--d:0.00s;--r:0deg;background:#F06292"></i><i style="--x:14%;--d:0.12s;--r:47deg;background:#FFD54F"></i><i style="--x:22%;--d:0.24s;--r:94deg;background:#4FC3F7"></i><i style="--x:30%;--d:0.36s;--r:141deg;background:#81C784"></i><i style="--x:38%;--d:0.48s;--r:188deg;background:#BA68C8"></i><i style="--x:46%;--d:0.00s;--r:235deg;background:#FF8A65"></i><i style="--x:54%;--d:0.12s;--r:282deg;background:#F06292"></i><i style="--x:62%;--d:0.24s;--r:329deg;background:#FFD54F"></i><i style="--x:70%;--d:0.36s;--r:16deg;background:#4FC3F7"></i><i style="--x:78%;--d:0.48s;--r:63deg;background:#81C784"></i><i style="--x:86%;--d:0.00s;--r:110deg;background:#BA68C8"></i><i style="--x:94%;--d:0.12s;--r:157deg;background:#FF8A65"></i></span><img src="cur/ex/party.png" alt=""></div><h2 class="mt mc">5가지 운동을 마쳤어요</h2><p class="mp mc">총 5분 30초 · 오늘 활동 1개를 더 했어요</p></div><h3 class="eb-h c">오늘 운동 어땠나요?</h3><div class="eb-fb" role="radiogroup" aria-label="오늘 운동 어땠나요">' + F.map(function (x, j) { return '<button type="button" role="radio" aria-checked="' + (sel === j) + '" data-act="efb" data-i="' + j + '"><span class="e" aria-hidden="true">' + x[0] + '</span><b>' + x[1] + '</b></button>'; }).join('') + '</div>';
+    var pStill = s.ex.pty; s.ex.pty = 0; body = '<div class="mdone eb-dn' + (pStill ? ' still' : '') + '"><div class="eb-party" aria-hidden="true"><span class="cf"><i style="--x:6%;--d:0.00s;--r:0deg;background:#F06292"></i><i style="--x:14%;--d:0.12s;--r:47deg;background:#FFD54F"></i><i style="--x:22%;--d:0.24s;--r:94deg;background:#4FC3F7"></i><i style="--x:30%;--d:0.36s;--r:141deg;background:#81C784"></i><i style="--x:38%;--d:0.48s;--r:188deg;background:#BA68C8"></i><i style="--x:46%;--d:0.00s;--r:235deg;background:#FF8A65"></i><i style="--x:54%;--d:0.12s;--r:282deg;background:#F06292"></i><i style="--x:62%;--d:0.24s;--r:329deg;background:#FFD54F"></i><i style="--x:70%;--d:0.36s;--r:16deg;background:#4FC3F7"></i><i style="--x:78%;--d:0.48s;--r:63deg;background:#81C784"></i><i style="--x:86%;--d:0.00s;--r:110deg;background:#BA68C8"></i><i style="--x:94%;--d:0.12s;--r:157deg;background:#FF8A65"></i></span><img src="cur/ex/party.png" alt=""></div><h2 class="mt mc">5가지 운동을 마쳤어요</h2><p class="mp mc">총 5분 30초' + (chOn() ? '' : ' · 오늘 활동 1개를 더 했어요') /* 12/7: 이어서 하기 중에는 말풍선이 진행을 알려 줘 줄여요 */ + '</p></div><h3 class="eb-h c">오늘 운동 어땠나요?</h3><div class="eb-fb" role="radiogroup" aria-label="오늘 운동 어땠나요">' + F.map(function (x, j) { return '<button type="button" role="radio" aria-checked="' + (sel === j) + '" data-act="efb" data-i="' + j + '"><span class="e" aria-hidden="true">' + x[0] + '</span><b>' + x[1] + '</b></button>'; }).join('') + '</div>';
     var eCh = chMore('exercise');
-    return (eCh ? '<div class="back mhd exChH" style="position:absolute;top:44px;left:0;right:0;z-index:6;background:transparent"><span class="mhdS" aria-hidden="true"></span><div class="t"></div><button type="button" class="mcl" data-act="chstop" data-k="exercise">' + hdW() + '</button></div>' : '') /* 12/7: 운동 결과 화면은 머리 줄 없이 그림이 맨 위라 [닫기]만 겹쳐 올려요(배치 그대로, 말풍선이 보기를 가리지 않게) */ + '<div class="mwrap"><div class="mbody">' + body + '</div><div class="mcta">' + chCta('exercise', 'edone', '<button class="btn p" type="button" data-act="edone">오늘 화면으로 가기</button>') + (sel == null && !eCh ? '<p class="eb-opt">고르지 않아도 기록돼요</p>' : '') + '</div></div>';
+    return (eCh ? '<div class="back mhd exChH" style="position:absolute;top:44px;left:0;right:0;z-index:6;background:transparent"><span class="mhdS" aria-hidden="true"></span><div class="t"></div><button type="button" class="mcl" data-act="chstop" data-k="exercise">' + hdW() + '</button></div>' : '') /* 12/7: 운동 결과 화면은 머리 줄 없이 그림이 맨 위라 [닫기]만 겹쳐 올려요(배치 그대로, 말풍선이 보기를 가리지 않게) */ + '<div class="mwrap"><div class="mbody">' + body + '</div><div class="mcta">' + chCta('exercise', 'edone', '<button class="btn p" type="button" data-act="edone">오늘 화면으로 가기</button>') + (sel == null && !chOn() ? '<p class="eb-opt">고르지 않아도 기록돼요</p>' : '') /* 12/7: 이어서 하기 중에는 말풍선 자리를 위해 뺌 */ + '</div></div>';
   }
   var out = hd + '<div class="mwrap eb-w"><div class="mbody eb-b">' + body + '</div>' + (cta ? '<div class="mcta">' + cta + '</div>' : '') + '</div>';
   return out;
@@ -8144,8 +8170,11 @@ function gResNew(body, sc, P, L, first, V) {
   var rank = '<div class="grRk"><div class="grRkT"><span>또래 100명 중</span><b>상위 ' + pr + '%</b></div><div class="grBar"><i style="left:' + (100 - pr) + '%"></i><span class="lo">낮음</span><span class="hi">높음</span></div></div>';
   if (V === 'B') {
     var chips = '<div class="grCh">' + stats.map(function (s2, i) { return '<span style="--i:' + i + '"><small>' + s2[0] + '</small><b>' + s2[1] + '</b></span>'; }).join('') + '<span class="rk" style="--i:3"><small>또래 100명 중</small><b>상위 ' + pr + '%</b></span></div>';
-    return '<div class="gr grB"><h2 class="grH c"><span class="ln" style="--d:0">' + (first ? '첫 기록' : '이번 점수') + ' <em>' + sc + '점</em>' + (first ? '!' : '') + '</span><br><span class="ln" style="--d:1">' + (first ? '처음인데 잘했어요' : diff >= 0 ? '지난번보다 ' + diff + '점 올랐어요' : '지난번보다 ' + (-diff) + '점 내려갔어요') + '</span></h2><p class="grS c">' + (first ? '<span>다음에 하면 오늘 점수와 비교해요</span>' : '<span>' + ft + '</span>') + '</p>' +
-      '<div class="grArt"><span class="grGlow"></span>' + clot('done', 120) + '<span class="grSp s1"></span><span class="grSp s2"></span><span class="grSp s3"></span></div>' + chips + '</div>'; /* 12/2 26번: '결과 문구는 서버에서 받아와요(예시)' 메모는 휴대폰 화면에서 빼고 디스크립션으로 */
+    var gUp = '<svg class="grTri" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5 9 8.5H1z" fill="currentColor"/></svg>', gDn = '<svg class="grTri" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 8.5 1 1.5h8z" fill="currentColor"/></svg>';
+    var gSub = first ? '처음인데 잘했어요' : diff >= 0 ? '지난번보다 <b class="up">' + diff + '점' + gUp + '</b>' : '지난번보다 <b class="dn">' + (-diff) + '점' + gDn + '</b>', gSay = (first ? '첫 기록 ' : '이번 점수 ') + sc + '점, ' + (first ? '처음인데 잘했어요' : diff >= 0 ? '지난번보다 ' + diff + '점 올랐어요' : '지난번보다 ' + (-diff) + '점 내려갔어요');
+    /* 12/7 김소리님: 결과 본문을 세로로 줄여 말풍선이 글자 200%까지 보이게. 이번 점수(작게) → 점수(크게) → 지난번보다 N점▲(작게 · 초록) → 맬리 → 한 줄 평 → 기록 4칸(가로 한 줄 칸) */
+    return '<div class="gr grB grC"><p class="grK c" aria-hidden="true">' + (first ? '첫 기록' : '이번 점수') + '</p><h2 class="grBig c" aria-label="' + gSay + '"><em>' + sc + '점</em></h2><p class="grDf c" aria-hidden="true">' + gSub + '</p>' +
+      '<div class="grArt"><span class="grGlow"></span>' + clot('done', 96) + '<span class="grSp s1"></span><span class="grSp s2"></span><span class="grSp s3"></span></div><p class="grS c">' + (first ? '다음에 하면 오늘 점수와 비교해요' : ft) + '</p>' + chips + '</div>'; /* 12/2 26번: '결과 문구는 서버에서 받아와요(예시)' 메모는 휴대폰 화면에서 빼고 디스크립션으로 */
   }
   var mx = Math.max.apply(null, P) * 1.12, pts = P.map(function (v, j) { return [6 + j * 22, 88 - v / mx * 76]; });
   var chart = first ?
@@ -8563,7 +8592,7 @@ function jsa(w) { var c = String(w || '').slice(-1).charCodeAt(0); return (c >= 
 var CHKIND = { game: '두뇌게임', mind: '마음다루기', exercise: '운동', test: '기억 설문' };
 function chOn() { return !!st.chain && !(st.first && !st.first.fin) && !st.firstDay; }
 function chLeft(kind) { return ACT.filter(function (a) { return a.id !== kind && st.done.indexOf(a.id) < 0; }); }
-function chCta(kind, act, base, noTip) { if (!chOn()) return base; noTip = noTip || ctl.fs >= 1.3; /* 큰 글자(130% 이상)에서는 말풍선을 빼고 글자 자리를 지켜요(12/3 기억 설문 결과와 같은 규칙) */ var L = chLeft(kind), n = ACT.length - L.length, tip, lab, stop = ''; if (L.length) { var nm = CHKIND[L[0].id] || L[0].short; /* 12/7 김소리님: 매일 바뀌는 프로그램 이름 대신 활동 종류로 고정(잘못 짝지을 일이 없게) */ tip = (n === 1 ? '잘했어요! 다음은 ' : n + '개 끝! 마지막은 ') + '<b>' + nm + '</b>' + jsa(nm); lab = '이어서 하기'; /* 12/7 김소리님: [그만할래요]는 [닫기]와 같은 일이라 뺌 */ } else { tip = '오늘 활동 <b>' + ACT.length + '가지</b>를 다 했어요'; lab = '오늘 화면으로 가기'; } return (noTip ? '' : '<div class="gb-tipw"><span class="gb-tip"><i class="gb-tipi">' + ic('check') + '</i><span>' + tip + '</span></span></div>') + '<button class="btn p" type="button" data-act="' + act + '">' + lab + '</button>' + stop; }
+function chCta(kind, act, base, noTip) { if (!chOn()) return base; noTip = !!noTip; /* 12/7 김소리님: 결과 본문을 줄여 말풍선은 글자 200%까지 보여요(기억 설문 결과는 따로) */ var L = chLeft(kind), n = ACT.length - L.length, tip, lab, stop = ''; if (L.length) { var nm = CHKIND[L[0].id] || L[0].short; /* 12/7 김소리님: 매일 바뀌는 프로그램 이름 대신 활동 종류로 고정(잘못 짝지을 일이 없게) */ tip = (n === 1 ? '잘했어요! 다음은 ' : n + '개 끝! 마지막은 ') + '<b>' + nm + '</b>' + jsa(nm); lab = '이어서 하기'; /* 12/7 김소리님: [그만할래요]는 [닫기]와 같은 일이라 뺌 */ } else { tip = '오늘 활동 <b>' + ACT.length + '가지</b>를 다 했어요'; lab = '오늘 화면으로 가기'; } return (noTip ? '' : '<div class="gb-tipw"><span class="gb-tip"><i class="gb-tipi">' + ic('check') + '</i><span>' + tip + '</span></span></div>') + '<button class="btn p" type="button" data-act="' + act + '">' + lab + '</button>' + stop; }
 function actStart(id) { if (id === 'mind') { st.page = 'mind'; st.mind = { code: 'CARE00047', step: 0, b: 0, ver: vv(), feel: null, memo: false }; } else if (id === 'exercise') { st.page = 'ex'; st.ex = { code: EKINDS[0][0], step: 0, b: 0, cur: 0, ver: vv(), fb: null }; } else if (id === 'test') { st.page = 'on'; st.on = { step: 'sv0', src: 'home' }; } else if (id === 'game') { st.page = 'gm'; st.gm = { code: 'cm', a: 0, b: 0, ver: vv() }; } else return false; st.fromAct = id; return true; }
 function chGo(kind) { if (!chOn()) return false; actMark(kind); var L = chLeft(kind); st.sheet = null; if (!L.length) { st.chain = null; anim = 'enter-back'; st.page = null; st.on = null; st.tab = 'home'; draw(true); return true; } anim = 'enter-push'; actStart(L[0].id); draw(true); return true; }
 function chAtRes() { if (!chOn() || !st.page) return false; if (st.page === 'gm') return (GSB[(st.gm || {}).b || 0] || [])[0] === 'res'; if (st.page === 'ex') return (ESB[Math.min((st.ex || {}).b || 0, ESB.length - 1)] || [])[0] === 'done'; if (st.page === 'mind' && st.mind) return (st.mind.b || 0) >= mStepsB(mGet(st.mind.code)).length - 1; return false; }
@@ -9941,7 +9970,7 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
       ['F13', '교실 · 일반 · 쉬는 기간', '세 갈래 모두 같은 화면 · 같은 문구(첫날 3가지는 누구나 같음)', '정책 03 4장 첫날 활동'],
       ['26-2 · F14', '연습', '"한 번 연습해 볼까요? / 글자는 무슨 색일까요?" + [빨강] [파랑] + [연습 없이 바로 시작하기]. 답하면 맞아요 · 아쉬워요 + [알겠어요, 시작하기] [한 번 더 연습하기]', '정책 03 2-7'],
       ['26-3', '멈춤 시트', '연습 · 게임 중 [닫기]. 첫날은 [계속하기] + [그만하기] 2개(12/2 김소리님)', '정책 03 2-7'],
-      ['26-4 · F16', '결과(첫 기록)', '"첫 기록 450점! / 처음인데 잘했어요" · 정확도 · 평균 반응 · 최고 연속 · 또래 순위 · 말풍선 "잘했어요! 다음 차례예요" · [이어서 하기] 하나(나가기는 오른쪽 위 [닫기], 12/2: [그만하기] 뺌)', '정책 03 2-7'],
+      ['26-4 · F16', '결과(첫 기록)', '"첫 기록"(작게) · "450점"(크게) · "처음인데 잘했어요"(작게) · 정확도 · 평균 반응 · 최고 연속 · 또래 순위 · 말풍선 "잘했어요! 다음 차례예요" · [이어서 하기] 하나(나가기는 오른쪽 위 [닫기], 12/2: [그만하기] 뺌)', '정책 03 2-7'],
       ['26-1 · F16-a', '결과 저장 실패', '버튼 위 빨간 두 줄(말풍선 자리를 대신함) · [이어서 하기]를 다시 누르면 다시 보냄(점수 그대로)', '정책 01 1-4 · 03 2-14'],
       ['F13', '첫날이 아닐 때', '두뇌활동 탭의 같은 게임 화면(‹ 있음 · 최고 기록 · 연습 없음 · 멈춤 시트 버튼 4개). 이 표가 아니라 두뇌활동 정책', '정책 05'],
       ['F13', '글자 130% 이상', '글자만 커지고 간격 · 그림 크기는 그대로(12/4 김소리님). 넘치면 글자만 0.1씩 함께 줄여 한 화면', '정책 01 글자 크기']
@@ -10196,7 +10225,7 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
       ['.mindv > .mhd button[data-act="back"]', '버튼', '뒤로', '‹ · 누르면 4 / 4(느낌 그대로, 아직 저장 전)', '휴대폰 뒤로 가기도 같음. ✅ 마침 화면에는 [닫기] 없음(12/3: 아래 버튼과 같은 일이고, 저장 실패 때 [닫기]로 나가면 저장 없이 완료로 처리되던 것)', '화면 읽기 "뒤로 가기"'],
       ['.mindv > .mhd .t', '텍스트', '머리 제목', '"꽃나무 콜라주" 17 SemiBold · 가운데', '-', '-'],
       ['.mdone .mt', '텍스트', '제목', '"나만의 꽃나무가 / 완성됐어요" 26 Bold · 가운데(결과 화면은 26번 첫 게임 결과처럼 가운데, 12/3: 24 → 26)', '-', '화면 읽기: 화면이 열리면 여기부터'],
-      ['.mdone .mtree', '그림', '내 꽃나무', '꾸민 나무 · 모서리 20 · 가운데(스티커를 안 붙였으면 예시 스티커 2개)', '-', '화면 읽기: 읽지 않음'],
+      ['.mdone .mtree', '그림', '내 꽃나무', '꾸민 나무 · 폭 40%(글자 크기와 상관없이 같은 크기, 12/7 김소리님: 본문을 줄여 말풍선이 200%까지 보이게) · 모서리 20 · 가운데(스티커를 안 붙였으면 예시 스티커 2개)', '-', '화면 읽기: 읽지 않음'],
       ['.mrc', '카드 2개', '오늘 마음 · 이번 달', '"오늘 마음" 15 · --text-3 + 고른 느낌(없으면 "남기지 않았어요", 적은 글을 골랐으면 그 글, 두 줄까지 · 넘치면 … · 띄어쓰기 없는 긴 글도 칸 안에서 줄바꿈, 12/3 예전에는 칸 밖으로 밀려 화면이 깨졌음) 19 Bold / "이번 달 마음다루기" + "N번째"(첫날 1번째). 흰 카드 · 모서리 16(12/3: 느낌 앞 이모지 뺌)', '느낌 글은 두 줄까지', '-'],
       ['.mdone .mp', '텍스트', '안내', '"모은 꽃나무는 기록 탭에서 다시 볼 수 있어요" 17 · --text-2 · 가운데', '-', '-'],
       ['.mcta .btn.p', '버튼', '첫날 마무리하기', '초록 주요 버튼 · 높이 56. 누르면 사진 · 스티커 · 느낌 · 완료를 저장하고 31번 첫날 완료(0.3초 나타남)', '1초 넘으면 버튼 안 점 3개, 실패하면 30-1. 첫날이 아니면 [오늘 화면으로 가기]', '화면 읽기 "첫날 마무리하기, 버튼"']
@@ -10263,7 +10292,7 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
   DSUB['이어서 하기 · 1개 끝'] = { par: '기본 화면', id: 'T01-a', what: '보통날 오늘 화면에서 [시작하기]를 누르고 첫 활동(두뇌게임)을 결과까지 마친 순간. 남은 활동이 있어 바로 다음 활동으로 이어져요',
     rows: [
       ['.mhd .mcl', '머리 버튼', '닫기', '오른쪽 위 글자 버튼 [닫기] 17 · 누르는 영역 48 × 48. 누르면 이 활동은 완료로 남고 이어서 하기를 끝내요 → 오늘 화면(토스트 없음)<br>휴대폰 뒤로 가기(안드로이드)도 같아요', '결과 화면의 왼쪽 뒤로 화살표는 [닫기]와 같은 일이라 두지 않음(12/7)', '로그 today_chain_stop(at: game)', 16],
-      ['.gb-tip', '말풍선', '다음 활동 안내', '"잘했어요! 다음은 <b>마음다루기</b>예요" · 체크 그림 + 17 Medium · 활동 종류만 17 Bold 진한 초록<br>고정 문구: 매일 바뀌는 프로그램 이름(꽃나무 콜라주 등)이 아니라 활동 종류 4가지만 써요. 두뇌게임이에요 · 마음다루기예요 · 운동이에요 · 기억 설문이에요<br>움직임 없음, 누를 수 없음', '글자 130% 이상이면 말풍선을 빼고 버튼 자리를 지켜요(기억 설문 결과와 같은 규칙)<br>이미 따로 한 활동이 있어 남은 활동이 1개면 "2개 끝! 마지막은 운동이에요"', '-', 17],
+      ['.gb-tip', '말풍선', '다음 활동 안내', '"잘했어요! 다음은 <b>마음다루기</b>예요" · 체크 그림 + 17 Medium · 활동 종류만 17 Bold 진한 초록<br>고정 문구: 매일 바뀌는 프로그램 이름(꽃나무 콜라주 등)이 아니라 활동 종류 4가지만 써요. 두뇌게임이에요 · 마음다루기예요 · 운동이에요 · 기억 설문이에요<br>움직임 없음, 누를 수 없음', '글자 200%까지 보여요(12/7 김소리님: 결과 본문을 줄여 자리를 만듦)<br>이미 따로 한 활동이 있어 남은 활동이 1개면 "2개 끝! 마지막은 운동이에요"', '-', 17],
       ['.mwrap .btn.p', '버튼', '이어서 하기', '초록 주요 버튼 18 · 높이 56 · 좌우 24. 누르면 다음 활동의 시작 화면으로 바로(오늘 화면을 거치지 않음), 오른쪽에서 밀려 들어와요<br>눌린 순간: 조금 진해짐 · 기다림 없음(앱 안에서 바로 이동)', '이 화면의 초록 주요 버튼은 이것 하나', '로그 today_chain_next(from: game, to)', 18]
     ],
     flow: [
@@ -10274,7 +10303,7 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
       ['읽기 순서', '화면 읽기 프로그램', '게임 이름 → [닫기] → 점수 문장 → 기록 4칸 → 말풍선 → [이어서 하기]. 화면이 열리면 점수 문장부터 읽어요', '🟢']
     ],
     vars: [
-      ['글자 크기', '130% 이상', '말풍선 없음. 나머지 배치 · 간격 그대로, 버튼 위치 고정', '12/3 기억 설문 결과와 같은 규칙'],
+      ['글자 크기', '130 ~ 200%', '말풍선도 그대로 보여요. 점수 · 맬리 · 기록 칸이 콤팩트해서 겹치지 않아요(12/7 재 봄)', '12/7 김소리님'],
       ['다음 활동', '활동 종류', '두뇌게임 → "다음은 <b>두뇌게임</b>이에요" · 마음다루기 → "다음은 <b>마음다루기</b>예요" · 운동 → "다음은 <b>운동</b>이에요" · 기억 설문(일반 회원 설문 차례) → "다음은 <b>기억 설문</b>이에요"', '12/7 김소리님 · 정책 04'],
       ['진입', '남은 활동 줄 [먼저 하기 ›]로 고른 활동', '고른 활동을 마치면 같은 모양. 다음은 남은 활동 중 추천 순서가 가장 앞인 것(예: 운동을 먼저 하면 "다음은 <b>두뇌게임</b>이에요")<br>운동 결과 화면은 머리 줄이 없어 [닫기]만 그림 위 오른쪽에 겹쳐 둬요(배치 그대로)', '12/7 김소리님(A안)'],
       ['남은 활동', '하나만 남음(다른 활동을 따로 먼저 함)', '"2개 끝! 마지막은 <b>운동</b>이에요" · 버튼은 그대로 [이어서 하기]', '-'],
@@ -10287,7 +10316,7 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
     rows: [
       ['.mhd [data-act=back]', '머리 버튼', '뒤로 화살표', '왼쪽 위 ‹ · 누르는 영역 48 × 48. 누르면 앞 단계 "해 보니 어땠나요?"로 돌아가 느낌을 고칠 수 있어요(이어서 하기는 그대로). 휴대폰 뒤로 가기(안드로이드)도 같아요', '마음다루기 완료 화면 공통 규칙(12/3). [닫기]와 하는 일이 달라 함께 둬요', '화면 읽기 "뒤로 가기"', 19],
       ['.mhd .mcl', '머리 버튼', '닫기', '오른쪽 위 글자 버튼 [닫기] 17 · 48 × 48. 누르면 마음다루기는 완료로 남고 이어서 하기를 끝내요 → 오늘 화면(2 / 3 완료), 토스트 없음', '이어서 하기 중에만 있어요. 혼자 연 마음다루기 완료 화면에는 [닫기]가 없음(12/3, 아래 [오늘 화면으로 가기]와 같은 일)', '로그 today_chain_stop(at: mind)', 16],
-      ['.gb-tip', '말풍선', '마지막 안내', '"2개 끝! 마지막은 <b>운동</b>이에요" · 체크 그림 + 17 Medium, 활동 종류만 17 Bold 진한 초록. 고정 문구(운동 종류 이름은 쓰지 않음)', '글자 130% 이상이면 빠짐', '-', 17],
+      ['.gb-tip', '말풍선', '마지막 안내', '"2개 끝! 마지막은 <b>운동</b>이에요" · 체크 그림 + 17 Medium, 활동 종류만 17 Bold 진한 초록. 고정 문구(운동 종류 이름은 쓰지 않음)', '글자 200%까지 보여요', '-', 17],
       ['.mcta .btn.p, .mwrap .btn.p', '버튼', '이어서 하기', '초록 주요 버튼 18 · 높이 56. 누르면 마지막 활동(운동) 시작 화면으로 바로', '이 화면의 초록 주요 버튼은 이것 하나', '로그 today_chain_next(from: mind, to: exercise)', 18]
     ],
     flow: [
@@ -10298,7 +10327,7 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
       ['읽기 순서', '화면 읽기 프로그램', '뒤로 가기 → 활동 이름 → [닫기] → 완성 문장 → 꽃나무 사진 → 기록 2칸 → 안내 → 말풍선 → [이어서 하기]. 화면이 열리면 완성 문장부터 읽어요', '🟢']
     ],
     vars: [
-      ['글자 크기', '130% 이상', '말풍선 없음. 기록 칸 글자는 줄을 바꿔요(배치 그대로)', '12/3 규칙'],
+      ['글자 크기', '130 ~ 200%', '말풍선도 그대로 보여요. 꽃나무 폭 40% · 기록 칸 콤팩트로 자리를 만들어요. 기록 칸 글자는 줄을 바꿔요', '12/7 김소리님'],
       ['남은 활동', '마지막이 기억 설문(일반 회원 설문 차례)', '"2개 끝! 마지막은 <b>기억 설문</b>이에요"', '정책 04 2장'],
       ['진입', '두뇌활동 탭에서 연 마음다루기', '이어서 하기가 아니라 원래 완료 화면([오늘 화면으로 가기] 하나, [닫기] 없음)', '정책 06']
     ],
@@ -10307,7 +10336,7 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
     act: [['[이어서 하기]', '운동 시작 화면', function () { var b = [].slice.call(document.querySelectorAll('#live .btn.p')).filter(function (e) { return e.offsetParent; }).pop(); if (b) b.click(); }], ['[닫기]', '오늘 화면(2 / 3 완료)', function () { var b = document.querySelector('#live .mhd .mcl'); if (b) b.click(); }], ['‹ · 휴대폰 뒤로 가기', '해 보니 어땠나요?', function () { goBack(); }]] };
   DSUB['이어서 하기 · 다 했어요'] = { par: '기본 화면', id: 'T01-c', what: '이어서 하기로 마지막 활동(운동)을 마친 순간. 남은 활동이 없어요',
     rows: [
-      ['.gb-tip', '말풍선', '다 했어요', '"오늘 활동 <b>3가지</b>를 다 했어요"', '글자 130% 이상이면 빠짐', '-', 17],
+      ['.gb-tip', '말풍선', '다 했어요', '"오늘 활동 <b>3가지</b>를 다 했어요"', '글자 200%까지 보여요', '-', 17],
       ['.mcta .btn.p', '버튼', '오늘 화면으로 가기', '마지막이라 [이어서 하기] 대신 이 버튼. 누르면 오늘 화면 "오늘 활동을 모두 끝냈어요"(오늘-10). 토스트는 띄우지 않음(화면이 이미 알려 줌)', '[닫기]는 이 버튼과 같은 일이라 두지 않음', '로그 today_chain_complete(count)', 18],
       ['.eb-opt', '안내', '고르지 않아도 기록돼요', '어땠나요를 안 골랐을 때만', '-', '-', 19]
     ],
@@ -10593,10 +10622,10 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
     act: [['[계속하기]', '시트 닫고 이어서', go('gres')], ['[그만하기]', '오늘 화면 + 그만둔 토스트', go('gquit')]] };
   DSUB['첫 게임 · 결과'] = { id: 'F16', what: '24초 게임이 끝나면 바로 뜨는 첫 기록 화면. 뜨는 순간 결과를 서버에 보내요',
     rows: [c2('누르면 게임 완료로 첫날 오늘 화면(1/3) + 토스트 "남은 2가지는 오늘 화면에서 이어서 할 수 있어요". 휴대폰 뒤로 가기도 같음(게임으로 되돌아가지 않음)'),
-      ['.grH', '텍스트', '결과 제목', '"첫 기록 450점! / 처음인데 잘했어요" 26 ExtraBold · 점수만 초록 #1F9D55 · 가운데 · 두 줄이 0.1초 간격으로 차례로 나타남', '결과 문구는 지금 앱처럼 서버에서 받아와요(숫자는 예시). 움직임 줄이기면 바로 보임', '화면 읽기: 화면이 열리면 여기부터 "첫 기록 450점, 처음인데 잘했어요"', 30],
-      ['.grS', '텍스트', '설명', '"다음에 하면 오늘 점수와 비교해요" 17(12/2: 16 → 17) · --text-3 · 가운데', '첫 기록일 때만. 두 번째부터는 지난번과 비교한 말', '-', 31],
-      ['.grArt', '그림', '축하 그림', '맬리 + 반짝이 3개. 글자 150% 이상이면 그림을 80으로 줄여 한 화면', '장식', '화면 읽기: 읽지 않음', 32],
-      ['.grCh', '표시', '기록 4칸', '정확도 90% · 평균 반응 1.4초 · 최고 연속 6번 · 또래 100명 중 상위 32%. 이름 15(12/2: 13 → 15) · 값 19 ExtraBold. 또래 칸만 초록', '짧은 표시라 15 허용. 또래 순위는 서버 값', '화면 읽기 "정확도 90%" 처럼 칸마다 이름과 값', 33],
+      ['.grBig', '텍스트', '결과 점수', '위 "첫 기록"(두 번째부터 "이번 점수") 17 SemiBold 회색 → 점수 "450점" 34 ExtraBold 초록 #1F9D55 → "처음인데 잘했어요"(두 번째부터 "지난번보다 60점▲", 숫자와 화살표만 17 Bold 초록 · 내려가면 회색▼) 17 회색 · 가운데(12/7 김소리님: 본문을 줄여 말풍선이 200%까지 보이게) · 화면 읽기는 세 줄을 한 문장으로 "첫 기록 450점, 처음인데 잘했어요"', '결과 문구는 지금 앱처럼 서버에서 받아와요(숫자는 예시). 움직임 줄이기면 바로 보임', '화면 읽기: 화면이 열리면 여기부터 "첫 기록 450점, 처음인데 잘했어요"', 30],
+      ['.grS', '텍스트', '설명', '맬리 그림 아래 "다음에 하면 오늘 점수와 비교해요" 17 · --text-3 · 가운데', '첫 기록일 때. 두 번째부터는 서버가 주는 한 줄 평(예: "집중력이 좋아지고 있어요")', '-', 31],
+      ['.grArt', '그림', '축하 그림', '맬리 112 + 반짝이 3개. 글자 크기와 상관없이 같은 크기, 아래에 한 줄 평(.grS)', '장식', '화면 읽기: 읽지 않음', 32],
+      ['.grCh', '표시', '기록 4칸', '정확도 90% · 평균 반응 1.4초 · 최고 연속 6번 · 또래 100명 중 상위 32%. 2 × 2 칸, 칸 안쪽 위아래 8 · 모서리 14 · 칸 사이 8(12/7 콤팩트). 이름 15 · 값 19 ExtraBold. 또래 칸만 초록', '짧은 표시라 15 허용. 또래 순위는 서버 값', '화면 읽기 "정확도 90%" 처럼 칸마다 이름과 값', 33],
       ['.gb-tipw', '말풍선', '다음 안내', '체크 + "잘했어요! 다음 차례예요" 17 SemiBold(12/2: 15 → 17) · 초록 버튼 바로 위 · 1.6초마다 살짝 위아래(움직임 줄이기면 멈춤)', '저장 실패(26-1)면 이 자리에 빨간 두 줄이 대신 나와요', '-', 34],
       ['[data-act="gdone"]', '버튼', '이어서 하기', '초록 주요 버튼 · 높이 56 · 18 SemiBold. 이 화면의 버튼은 이것 하나(12/2: [그만하기]는 [닫기]와 같은 일이라 뺌, 29번 설문 결과와 같은 모양)', '누르면 아직 보내는 중이면 점 3개로 기다리고(최대 10초) → 27번 기억 설문 안내. 실패면 26-1', '화면 읽기 "이어서 하기, 버튼"', 35]],
     pol: ['결과 화면이 뜨는 순간 점수 · 정확도 · 반응 속도와 "첫날 1번째 완료"를 서버에 보내요(요청 번호로 두 번 저장 막음).', '✅ 나가는 길은 오른쪽 위 [닫기] 하나예요(12/2: [그만하기] 뺌).', '[이어서 하기] → 27번 기억 설문 안내. 저장에 실패하면 26-1.'],
