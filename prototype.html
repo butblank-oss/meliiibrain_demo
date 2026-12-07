@@ -2488,6 +2488,76 @@
 .dev .chstrip .td span { color: var(--text); font-weight: 700; }
 .dev .chlg { display: flex; gap: 14px; flex-wrap: wrap; font-size: calc(13px * (1 + (var(--fs) - 1) * .7)); color: var(--text-2); }
 .dev .chlg span { display: inline-flex; align-items: center; gap: 6px; }
+/* 12/7 챌린지 출석 도장판(chalStp) */
+.dev .chp.stA .cdB2, .dev .chp.stB .cdB2, .dev .chp.stD .cdB2 { padding: 18px 16px 16px !important; }
+.dev .sTop { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin: 0 2px; }
+.dev .sSlots { list-style: none; margin: 14px 0 2px; padding: 0; display: flex; gap: 8px; }
+.dev .sSlots li { flex: 1 1 0; max-width: 52px; aspect-ratio: 1; border-radius: 50%; background: #F2F4F6; display: grid; place-items: center; position: relative; }
+.dev .sSlots li span { font-size: 15px; font-weight: 700; color: #A1A8B0; }
+.dev .sSlots li svg { width: 100%; height: 100%; }
+.dev .sSlots li.gift:not(.on) { background: #FFF6DC; box-shadow: inset 0 0 0 2px #FFC83D; }
+.dev .sSlots li.gift:not(.on) svg { width: 66%; height: 66%; }
+.dev .sHead, .dev .sRow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.dev .sHead { margin: 0 0 4px; }
+.dev .sHead span { text-align: center; font-size: calc(15px * (1 + (var(--fs) - 1) * .2)); font-weight: 600; color: var(--text-2); }
+.dev .sCal { display: flex; flex-direction: column; gap: 6px; }
+.dev .sRow { list-style: none; margin: 0; padding: 0; }
+.dev .sRow li { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.dev .sC { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; position: relative; box-sizing: border-box; }
+.dev .sC svg { width: 100%; height: 100%; }
+.dev .sN { font-size: calc(17px * (1 + (var(--fs) - 1) * .3)); font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.dev .sL { font-size: calc(14px * (1 + (var(--fs) - 1) * .3)); font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; line-height: 1.3; }
+.dev .sRow li.fut .sC { background: #fff; box-shadow: inset 0 0 0 1.5px #DDE2E6; }
+.dev .sRow li.miss .sC { background: #F2F4F6; }
+.dev .sRow li.miss .sN, .dev .sRow li.miss .sL { color: #8B95A1; }
+.dev .sRow li.pre .sC { background: none; }
+.dev .sRow li.pre .sN, .dev .sRow li.pre .sL { color: #C5CBD2; }
+.dev .sRow li.td .sC { background: #fff; border: 2px dashed var(--primary, #265F4D); }
+.dev .sRow li.td .sC b { font-size: 13px; font-weight: 700; color: var(--primary, #265F4D); }
+.dev .sRow li.isT .sL { color: var(--primary, #265F4D); font-weight: 700; }
+.dev .sRow li.on .sL { color: var(--text); font-weight: 700; }
+.dev .dzLi i.sLgOn { width: 16px; height: 16px; background: none; } .dev .dzLi i.sLgOn svg { width: 16px; height: 16px; display: block; }
+.dev .dzLi i.sLgT { width: 16px; height: 16px; border-radius: 50%; border: 2px dashed var(--primary, #265F4D); }
+.dev .dzLi i.sLgM { width: 16px; height: 16px; border-radius: 50%; background: #E5E8EB; }
+/* 쾅: 오늘 도장 */
+@keyframes stpIn { 0% { transform: scale(1.9) rotate(-24deg); opacity: 0; } 55% { transform: scale(.86) rotate(4deg); opacity: 1; } 75% { transform: scale(1.06) rotate(-2deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes stpRing { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(1.9); opacity: 0; } }
+.dev .sRow li.pop .sC > svg, .dev .sRow li.pop .sMal { animation: stpIn .62s cubic-bezier(.3,1.2,.4,1) .25s both; }
+.dev .sRow li.pop .sC::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 3px solid #FFC83D; animation: stpRing .5s ease-out .55s both; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .dev .sRow li.pop .sC > svg, .dev .sRow li.pop .sMal, .dev .sRow li.pop .sC::after { animation: none !important; } }
+/* B 맬리 얼굴 도장 */
+.dev .sBB .sC { width: 100%; max-width: 44px; height: 58px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; }
+.dev .sBB .sRow li.on .sC { background: #FFF6DC; }
+.dev .sBB .sRow li.td .sC { border-radius: 12px; }
+.dev .sBB .sRow li.on .sN { font-size: calc(13px * (1 + (var(--fs) - 1) * .3)); color: #8A5A00; font-weight: 700; line-height: 1.2; }
+.dev .sBB .sMal { display: grid; place-items: center; }
+.dev .sBB .sMal .mal { width: 32px !important; height: 32px !important; border-radius: 50%; background: #FFC83D; box-shadow: 0 0 0 2px #D18700; transform: rotate(-12deg); display: grid; place-items: center; overflow: hidden; }
+.dev .sBB .sMal .mal img { width: 30px !important; height: 30px !important; margin-top: 4px; }
+.dev .sBB .sRow li.isT .sN { color: var(--primary, #265F4D); }
+.dev .sBB .sRow li.td .sC b { display: none; }
+.dev .sBB .sRow li.td .sN::after { content: '오늘'; display: block; font-size: 12px; font-weight: 700; color: var(--primary, #265F4D); text-align: center; }
+.dev .sBar { display: flex; align-items: center; gap: 8px; margin: 12px 0 2px; }
+.dev .sTr { flex: 1; height: 10px; border-radius: 5px; background: #E8EBEE; overflow: hidden; }
+.dev .sTr i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--primary, #265F4D), #3E8A6E); }
+.dev .sGf { width: 34px; height: 34px; border-radius: 50%; background: #FFF6DC; display: grid; place-items: center; box-shadow: inset 0 0 0 2px #FFC83D; flex: none; }
+.dev .sGf svg { width: 22px; height: 22px; } .dev .sGf.on { background: #FFC83D; }
+.dev .sB .dzMo, .dev .sCb .dzMo { margin: 16px 2px 8px !important; }
+/* C 출석 도장 카드 */
+.dev .sCard { padding: 0 !important; overflow: hidden; flex-shrink: 0; } .dev .chp > .card { flex-shrink: 0; } .dev .chp.full .sCard .sSlots { display: none; }
+.dev .sCh { background: #EAF4EF; padding: 16px 16px 16px; }
+.dev .sTt { display: inline-flex; align-items: center; gap: 6px; font-size: calc(15px * (1 + (var(--fs) - 1) * .4)); font-weight: 700; color: var(--primary, #265F4D); margin: 0 2px 6px; }
+.dev .sTt svg { width: 16px; height: 16px; }
+.dev .sCh .sSlots li { background: #fff; }
+.dev .sCut { height: 0; border-top: 2px dashed #C9DCD2; position: relative; margin: 0 14px; }
+.dev .sCut::before, .dev .sCut::after { content: ''; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--bg, #F2F4F6); }
+.dev .sCut::before { left: -24px; } .dev .sCut::after { right: -24px; }
+.dev .sCb { padding: 4px 16px 16px; }
+/* D 선물 목표 칸 */
+.dev .sGoal { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px 14px; border-radius: 16px; background: #FFF6DC; box-shadow: inset 0 0 0 1.5px #FFD978; }
+.dev .sGoal.on { background: #FFE9A8; }
+.dev .sGi { width: 40px; height: 40px; flex: none; } .dev .sGi svg { width: 40px; height: 40px; }
+.dev .sGoal b { display: block; font-size: calc(17px * (1 + (var(--fs) - 1) * .5)); font-weight: 700; color: var(--text); }
+.dev .sGoal small { display: block; font-size: calc(15px * (1 + (var(--fs) - 1) * .5)); color: var(--text-2); }
 .dev .chcta { position: sticky; bottom: 0; padding: 12px 20px 20px; background: var(--bg, #F2F4F6); box-shadow: 0 -12px 16px -8px rgba(242,244,246,1); z-index: 2; }
 .dev .chcta .btn { width: 100%; }
 .dev .chp.full .chb { background: linear-gradient(180deg, #F1FAF4, #fff) !important; }
@@ -7339,8 +7409,43 @@ function chalTexts(D) { var C = D.C;
     /* 12/7 오늘-2 점검: 뒤로 화살표와 같은 일을 하던 [닫기] · '오늘은 채웠어요' 버튼은 빼고 안내 글로(같은 일 버튼 하나) */
     cta: D.full ? (st.chGot ? '' : '<button class="btn p" type="button" data-act="chgift">선물 받기</button>')
       : D.ended ? ''
-      : D.todayOk ? '<p class="chDoneT">' + ic('check') + '<span>오늘 도장을 받았어요. 내일 또 만나요</span></p>'
+      : D.todayOk ? '<p class="chDoneT">' + ic('check') + '<span>오늘 도장을 받았어요. <span style="white-space:nowrap">내일 또 만나요</span></span></p>'
       : '<button class="btn p" type="button" data-act="actsheet" data-id="' + ((ACT.filter(function (a) { return st.done.indexOf(a.id) < 0; })[0] || ACT[0]).id) + '">오늘 활동하고 채우기</button>' }; }
+/* 12/7 김소리님: 챌린지 달력을 출석 도장판처럼(카카오뱅크 출석체크 참고). 날짜 칸 = 도장 칸, 초록 그대로 + 금빛 도장, 오늘 도장은 쾅 찍히는 움직임. 4가지 시안(chalStp) */
+var STP_GIFT = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="13" width="22" height="15" rx="2.5" fill="#FFC83D"/><rect x="5" y="13" width="22" height="4" fill="#F0A81A"/><rect x="3.5" y="9" width="25" height="6" rx="2" fill="#FFB020"/><rect x="14" y="9" width="4" height="19" fill="#2F8F6B"/><path d="M16 9c-2.4-4.2-7.6-5-7.6-1.9 0 2.1 3.3 1.9 7.6 1.9zM16 9c2.4-4.2 7.6-5 7.6-1.9 0 2.1-3.3 1.9-7.6 1.9z" fill="#2F8F6B"/></svg>';
+var STP_CHK = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#FFC83D"/><circle cx="20" cy="20" r="19" fill="none" stroke="#D18700" stroke-width="2"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#E9A21A" stroke-width="1.6" stroke-dasharray="2.4 2.2"/><path d="M12.5 20.5l5 5 10-10.5" fill="none" stroke="#6B4400" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var STP_STAR = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#FFC83D"/><circle cx="20" cy="20" r="19" fill="none" stroke="#D18700" stroke-width="2"/><path d="M20 9.5l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2L20 26l-6.4 3.4 1.2-7.2-5.2-5.1 7.2-1z" fill="#6B4400"/></svg>';
+function chalStp(D, C, v) {
+  var wk = ['일', '월', '화', '수', '목', '금', '토'], head = '', rows = '', row = '', cnt = 0, k = 0;
+  for (var h = 0; h < 7; h++) head += '<span>' + wk[new Date(2026, C.m - 1, C.d0 + h).getDay()] + '</span>';
+  var nd = 0;
+  for (var dd = C.d0; dd <= D.end; dd++) {
+    var isD = D.done.indexOf(dd) >= 0, isT = dd === D.today, pre = D.join && dd < D.join, past = dd < D.today, cls = isD ? 'on' : pre ? 'pre' : past ? 'miss' : isT ? 'td' : 'fut';
+    if (isD) nd++;
+    var giftHere = isD && nd === C.need, wd = wk[new Date(2026, C.m - 1, dd).getDay()];
+    var lab = C.m + '월 ' + dd + '일 ' + wd + '요일 ' + (isD ? '도장 받음' + (giftHere ? ', 선물 도장' : '') : pre ? '가입 전' : past ? '못 함' : isT ? '오늘, 아직 안 함' : '남은 날');
+    var pop = isD && isT && st.stampPop ? ' pop' : '';
+    var mark = isD ? (v === 'B' ? '<span class="sMal">' + mal('cheer', 40) + '</span>' : (giftHere && v !== 'B' ? STP_STAR : STP_CHK)) : isT ? '<b>오늘</b>' : pre ? '' : '';
+    var num = '<span class="sN">' + dd + '</span>';
+    row += '<li class="' + cls + (isT ? ' isT' : '') + pop + '" aria-label="' + lab + '"><span class="sC">' + (v === 'B' ? num + mark : (isD ? mark : '')) + '</span>' + (v === 'B' ? '' : '<span class="sL">' + (isT ? '오늘' : dd) + '</span>') + '</li>';
+    cnt++; if (cnt % 7 === 0 || dd === D.end) { rows += '<ol class="sRow">' + row + '</ol>'; row = ''; }
+  }
+  var slots = '';
+  for (k = 0; k < C.need; k++) { var on = k < D.n, last = k === C.need - 1;
+    slots += '<li class="' + (on ? 'on' : '') + (last ? ' gift' : '') + '">' + (on ? (last ? STP_STAR : STP_CHK) : last ? STP_GIFT : '<span>' + (k + 1) + '</span>') + '</li>'; }
+  var pct = Math.round(D.n / C.need * 100);
+  var left = D.full ? '다 모았어요' : D.ended ? '기간이 끝났어요' : D.left + '개 더 모으면 선물 · 남은 기간 ' + D.daysLeft + '일';
+  var warn = D.hard ? '<em class="cdW8">남은 ' + D.daysLeft + '일 매일 해도 ' + (D.left - D.daysLeft) + '일 모자라요</em>' : '';
+  var sum;
+  if (v === 'A' || v === 'C') sum = '<div class="sTop"><b class="cdNum">' + D.n + '<small>/' + C.need + '개</small></b><span class="cdTx">' + left + '</span></div><ol class="sSlots" aria-label="도장 ' + C.need + '개 중 ' + D.n + '개, 다 모으면 ' + C.gift + '">' + slots + '</ol>' + warn;
+  else sum = '<div class="sTop"><b class="cdNum">' + D.n + '<small>/' + C.need + '개</small></b><span class="cdTx">' + left + '</span></div><div class="sBar"><span class="sTr"><i style="width:' + pct + '%"></i></span><span class="sGf' + (D.full ? ' on' : '') + '">' + STP_GIFT + '</span></div>' + warn;
+  var cal = '<p class="dzMo">' + C.m + '월</p><div class="sHead">' + head + '</div><div class="sCal">' + rows + '</div>';
+  if (v === 'D' && !D.full) cal += '<div class="sGoal' + (D.full ? ' on' : '') + '"><span class="sGi">' + STP_GIFT + '</span><span><b>도장 ' + C.need + '개면 ' + C.gift + '</b><small>' + (D.full ? '선물을 받을 수 있어요' : '하루에 활동 1개만 해도 도장 1개') + '</small></span></div>';
+  var hasMiss = D.done.filter(function (x) { return x < D.today; }).length < D.today - Math.max(C.d0, D.join || 0);
+  var lg = '<div class="dzFt"><span class="dzLi"><i class="sLgOn">' + STP_CHK + '</i>도장 받은 날</span><span class="dzLi"><i class="sLgT"></i>오늘</span>' + (hasMiss ? '<span class="dzLi"><i class="sLgM"></i>못 한 날</span>' : '') + (v === 'D' ? '' : '<span class="dzRu">하루에 활동 1개만 해도 도장 1개 · ' + C.need + '개면 ' + C.gift + '</span>') + '</div>';
+  if (v === 'C') return '<div class="card sCard"><div class="sCh"><span class="sTt">' + ic('check') + '출석 도장 카드</span>' + sum + '</div><div class="sCut" aria-hidden="true"></div><div class="sCb">' + cal + lg + '</div></div>';
+  return '<div class="card cdB2 sB' + v + '">' + sum + cal + lg + '</div>';
+}
 function chalHTML(s, c) {
   var v = c.ab.chalPg || 'A', D = chalData(c), C = D.C, T = chalTexts(D), body = '';
   var head = '<div class="chh"><span class="chk">' + C.k + '</span><h2>' + C.name + '</h2><p class="chm">' + T.head + '</p><p class="chs2' + (D.hard ? ' warn' : '') + '">' + T.sub + '</p>' + (v === 'A' ? '<span class="chch">' + mal('cheer', 84) + '</span>' : '') + '</div>';
@@ -7372,9 +7477,10 @@ function chalHTML(s, c) {
       : D.ended ? '<div class="cdH end"><span class="chk">' + C.k + '</span><h2>챌린지 기간이 끝났어요</h2><p class="cdS">' + C.need + '일 중 ' + D.n + '일 했어요. 다음 챌린지에서 또 만나요</p></div>'
       : '<div class="cdH"><span class="chk">' + C.k + '</span><h2>' + C.name + '</h2></div>';
     var sum = '<div class="cdTop"><b class="cdNum">' + D.n + '<small>/' + C.need + '일</small></b><span class="cdTx">' + (D.full ? '다 채웠어요' : D.ended ? '기간이 끝났어요' : D.left + '일 남았어요 · 남은 기간 ' + D.daysLeft + '일') + '</span></div><div class="cdBar"><i style="width:' + pct + '%"></i></div>' + (D.hard ? '<em class="cdW8">남은 ' + D.daysLeft + '일 매일 해도 ' + (D.left - D.daysLeft) + '일 모자라요</em>' : '');
+    var sv2 = c.ab.chalStp || 'A'; if (sv2 !== 'E') { body = hero + chalStp(D, C, sv2); if (st.stampPop) setTimeout(function () { st.stampPop = false; }, 50); } else
     body = hero + '<div class="card cdB2">' + sum + '<p class="dzMo">' + C.m + '월</p><div class="dzCal">' + cal + '</div><div class="dzFt"><span class="dzLi"><i class="on"></i>한 날</span><span class="dzLi"><i class="td"></i>오늘</span>' + (D.done.filter(function (x) { return x < D.today; }).length < D.today - Math.max(C.d0, D.join || 0) ? '<span class="dzLi"><i class="miss"></i>못 한 날</span>' : '') + '<span class="dzRu">하루에 활동 1개만 해도 도장 1개 · ' + C.need + '개면 ' + C.gift + '</span></div></div>';
   }
-  return backBar('챌린지') + '<div class="chp v' + v + (D.full ? ' full' : '') + '">' + body + '</div><div class="chcta">' + T.cta + '</div>';
+  return backBar('챌린지') + '<div class="chp v' + v + (v === 'D' ? ' st' + (c.ab.chalStp || 'A') : '') + (D.full ? ' full' : '') + '">' + body + '</div><div class="chcta">' + T.cta + '</div>';
 }
 /* 12/7 오늘-2 점검(김소리님): 일반 회원 챌린지 선물 받을 곳 적기. 주말 운동회 [받을 곳 적기]도 같은 화면을 써요 */
 function gaddrHTML(s, c) { var g = s.ga || {}, can = !!g.addr, gw = s.gaFrom === 'wk' ? '상품' : '선물';
@@ -8926,6 +9032,7 @@ var AB = [
   ['ndBen', '교실 안내 · 좋은 점 3가지', '', '', 'A', '', [['A', '가로 3칸 타일 (아이콘 + 두 줄)'], ['B', '짧은 체크 목록 (카드 없이)'], ['C', '토스페이처럼 혜택 1·2·3 카드 + 티켓']]],
   ['svDes', '기억 설문 화면 결', '소개 화면 결', '홈 카드 결', 'A', '', [['A', '초록 그라데이션 + 설문 미리보기 카드 + 정보 칸 3개'], ['B', '회색 바탕 + 홈처럼 흰 카드 3장 (진행 단계 · 정보 · 3달 뒤 비교)']]],
   ['chalPg', '챌린지 화면 디자인', '도장판', '진행 막대', 'D', '', [['A', '도장판 · 동그라미 도장 + 기간 달력'], ['B', '진행 막대 · 큰 숫자 + 끝에 선물 (토스형)'], ['C', '길 따라가기 · 맬리가 칸을 건너 선물까지'], ['D', '달력 도장 · 기간 달력에 직접 도장']]],
+  ['chalStp', '챌린지 · 출석 도장 모양 (12/7)', '', '', 'A', '', [['A', '금빛 동그라미 도장 · 위에 도장 5칸 (카카오뱅크형)'], ['B', '맬리 얼굴 도장이 날짜 칸에 쾅 · 진행 막대 끝에 선물'], ['C', '출석 도장 카드 · 위는 도장 5칸, 아래는 날짜 도장 (쿠폰 모양)'], ['D', '동그라미 도장 + 맨 아래 선물 목표 칸'], ['E', '지금 모양 (초록 네모 칸)']]],
   ['chalCf', '챌린지 조건 (예시)', '5일 (기간 12일)', '2주 중 10일', 'A', '', [['A', '5일 · 치매 극복의 날 (기간 12일)'], ['B', '2주 중 10일']]],
   ['chalSt', '챌린지 상태 (예시)', '진행 중', '다 채움', 'A', '', [['A', '진행 중 (오늘 아직)'], ['B', '다 채움 · 선물 받기'], ['C', '기간 끝남 · 못 채움']]],
   ['chal', '챌린지 배너', '지금 모양 (글자 두 줄)', '날짜 스티커 5개 + 선물', 'D', '', [['A', '지금 모양 (카드)'], ['B', '간단 한 줄 · 5일 진행 점 + 남은 날'], ['C', '배경에 흡수 · 글자 왼쪽 + 큰 그림 오른쪽'], ['D', '배경에 흡수 · 은은한 빛 + 색종이 장면']]],
@@ -8993,7 +9100,7 @@ function celebrate() {
 /* 12/4 수료증 시트 점검: 글자 200%에서 시트가 넘치면 공통 규칙대로 시트 안 글자 전체를 0.1씩(100% 아래로는 안 줄임). 그림 · 배치는 그대로. 구 목록이 있는 시트는 목록 칸을 먼저 줄이고(ohFix), 그래도 넘칠 때만 글자를 줄임 */
 function sheetFit() { var s2 = document.querySelector('#live .sheet'); if (!s2) return; s2.style.removeProperty('--fs'); ohFix(); var f = ctl.fs; while (f > 1 && s2.scrollHeight > s2.clientHeight + 1) { f = Math.max(1, Math.round((f - .1) * 10) / 10); s2.style.setProperty('--fs', f); ohFix(); } }
 /* 12/7 챌린지 점검: 상태 화면(다 채움 · 신청 마침 · 못 채움)이 글자 200%에서 넘치면 공통 규칙대로 화면 글자 전체를 0.1씩(100% 아래로는 안 줄임). 그림 · 달력 칸 · 배치는 그대로 */
-function viewFit() { var v = document.querySelector('#live .view:has(> .chp), #live .view:has(> .gaW)'); if (!v) return; v.style.removeProperty('--fs'); var m = v.querySelector(':scope > .chp, :scope > .gaW') || v, over = function () { return m.scrollHeight > m.clientHeight + 1 || v.scrollHeight > v.clientHeight + 1; }; var f = ctl.fs; while (f > 1 && over()) { f = Math.max(1, Math.round((f - .1) * 10) / 10); v.style.setProperty('--fs', f); } }
+function viewFit() { var v = document.querySelector('#live .view:has(> .chp), #live .view:has(> .gaW)'); if (!v) return; v.style.removeProperty('--fs'); var m = v.querySelector(':scope > .chp, :scope > .gaW') || v, over = function () { return m.scrollHeight > m.clientHeight || v.scrollHeight > v.clientHeight; }; var f = ctl.fs; while (f > 1 && over()) { f = Math.max(1, Math.round((f - .1) * 10) / 10); v.style.setProperty('--fs', f); } }
 function ohFix() { var g = document.querySelector('#live .ohG'); if (!g) return; var on = g.querySelector('[aria-pressed="true"]'); /* 12/2 24번 점검: 글자가 커서 시트가 넘치면 구 목록 칸만 줄여 아래 버튼 둘이 늘 보이게(목록은 칸 안에서 스크롤) */ var shp = g.closest('.sheet'); g.style.maxHeight = ''; if (shp) { var ov = shp.scrollHeight - shp.clientHeight; if (ov > 0) g.style.maxHeight = Math.max(64, g.clientHeight - ov - 2) + 'px'; }
   g.scrollTop = st.ohScroll || 0;
   if (on) { var gt = g.getBoundingClientRect(), ot = on.getBoundingClientRect(); if (ot.top < gt.top + 8 || ot.bottom > gt.bottom - 36) g.scrollTop += (ot.top - gt.top) - (gt.height - ot.height) / 2; }
@@ -11376,7 +11483,7 @@ $('viewSeg').addEventListener('click', function (e) { var b = e.target.closest('
 
 /* ===== A/B 바꾸면 그 자리로 이동해서 깜빡 표시 ===== */
 window.__setAB = function (k, v) { ctl.ab[k] = v; draw(); }; /* 점검 도구용 */
-var ABT = { wkEv: ['p:wk', '.wkpg, .wkCam'], wkRk: ['p:wk', '.wkpg, .wkCam'], wkDay: ['p:wk', '.wkpg, .wkCam'], moreOrd: ['more', '.rsw'], mgTh: ['more', 'img[src*="cur/mg/"]:not([src*="/o_"])'], rkNear: ['perf', '.rkc'], agOpt: ['p:on', '.agCard'], ndArt: ['p:on', '.ondc'], ndBen: ['p:on', '.ondc'], gTip: ['p:gm', '.gb-tip'], onLand: ['p:on', '.tsSt, .onT .onTph'], svDes: ['p:on', '.sx'], svScale: ['p:on', '.sxSc'], chalPg: ['p:chal', '.chp'], chalCf: ['p:chal', '.chp'], chalSt: ['p:chal', '.chp'], scrim: ['home', '.sheet'], actSheet: ['home', '.sheet'], title: ['home', '.ttl'], stat: ['home', '.substat'], cal: ['perf', '.cal7'], glist: ['more', '.grid2, .card .grow'], me: ['me', '.quick, .prof'], b4: ['home', '.banner'], hTone: ['home', '.banner, .stp4, .lrC, .tsh'], gicon: ['home', 'GAMEROW'], half: ['home', '.half, .lrow.tone'], pop: ['home', '.gbox'], ah: ['home', '.hacard'], dHero: ['home', '.dstrip, .hero'], stepPos: ['home', '.stp2, .stp3, .stp4'], stepSize: ['home', '.stp2, .stp3, .stp4'], navGlass: ['home', '.tabbar'], fut: ['perf', '.futc'], heroStk: ['home', '.hero, .hstk'], chars: ['home', '.clot'], actCard: ['home', '.card.list'], chal: ['home', '.notice, .chal, .nbg, .chal2'], perfQ: ['perf', '.pq'], topAct: ['perf', '.topa'], certStk: ['me', '.cstk'] };
+var ABT = { wkEv: ['p:wk', '.wkpg, .wkCam'], wkRk: ['p:wk', '.wkpg, .wkCam'], wkDay: ['p:wk', '.wkpg, .wkCam'], moreOrd: ['more', '.rsw'], mgTh: ['more', 'img[src*="cur/mg/"]:not([src*="/o_"])'], rkNear: ['perf', '.rkc'], agOpt: ['p:on', '.agCard'], ndArt: ['p:on', '.ondc'], ndBen: ['p:on', '.ondc'], gTip: ['p:gm', '.gb-tip'], onLand: ['p:on', '.tsSt, .onT .onTph'], svDes: ['p:on', '.sx'], svScale: ['p:on', '.sxSc'], chalPg: ['p:chal', '.chp'], chalStp: ['p:chal', '.chp'], chalCf: ['p:chal', '.chp'], chalSt: ['p:chal', '.chp'], scrim: ['home', '.sheet'], actSheet: ['home', '.sheet'], title: ['home', '.ttl'], stat: ['home', '.substat'], cal: ['perf', '.cal7'], glist: ['more', '.grid2, .card .grow'], me: ['me', '.quick, .prof'], b4: ['home', '.banner'], hTone: ['home', '.banner, .stp4, .lrC, .tsh'], gicon: ['home', 'GAMEROW'], half: ['home', '.half, .lrow.tone'], pop: ['home', '.gbox'], ah: ['home', '.hacard'], dHero: ['home', '.dstrip, .hero'], stepPos: ['home', '.stp2, .stp3, .stp4'], stepSize: ['home', '.stp2, .stp3, .stp4'], navGlass: ['home', '.tabbar'], fut: ['perf', '.futc'], heroStk: ['home', '.hero, .hstk'], chars: ['home', '.clot'], actCard: ['home', '.card.list'], chal: ['home', '.notice, .chal, .nbg, .chal2'], perfQ: ['perf', '.pq'], topAct: ['perf', '.topa'], certStk: ['me', '.cstk'] };
 function showAB(k) {
   var t = ABT[k]; if (!t) return; if (k === 'chars') t = [abTab('chars'), '.clot']; if (k === 'navGlass') t = [abTab('navGlass'), '.tabbar'];
   if (k === 'b4' && ctl.tier !== 'break') { ctl.tier = 'break'; ctl.applied = false; toast('4기 신청 배너는 쉬는 기간 화면에 나와서 쉬는 기간으로 바꿨어요'); }
@@ -11655,7 +11762,7 @@ draw(true); fit();
       ['이어서 하기 · 2개 끝', '[이어서 하기] → 마음다루기 결과', function () { base('home'); st.done = ['game']; st.chain = true; st.page = 'mind'; st.fromAct = 'mind'; st.mind = { code: 'CARE00047', step: 0, b: mStepsB(mGet('CARE00047')).length - 1, ver: vv(), feel: null, memo: false }; anim = 'enter-push'; }],
       ['이어서 하기 · 다 했어요', '[이어서 하기] → 마지막 운동 결과', function () { base('home'); st.done = ['game', 'mind']; st.chain = true; st.page = 'ex'; st.fromAct = 'exercise'; st.ex = { code: EKINDS[0][0], step: 7, b: 7, cur: 0, ver: vv(), fb: null }; anim = 'enter-push'; }],
       ['챌린지 화면', '맨 위 행사 배너 누름', function () { base('home'); st.page = 'chal'; anim = 'enter-push'; }],
-      ['챌린지 · 오늘 채움', '오늘 활동을 하나 한 뒤', function () { base('home'); st.chSt = 'T'; st.page = 'chal'; }],
+      ['챌린지 · 오늘 채움', '오늘 활동을 하나 한 뒤 · 도장 쾅', function () { base('home'); st.chSt = 'T'; st.page = 'chal'; st.stampPop = true; }],
       ['챌린지 · 기간 안에 못 채움', '남은 날을 다 해도 모자람', function () { base('home'); st.chSt = 'H'; st.page = 'chal'; }],
       ['챌린지 · 중간에 가입', '챌린지 기간 중에 가입', function () { base('home', 'free'); st.chSt = 'J'; st.page = 'chal'; }],
       ['챌린지 · 다 채움 (교실)', '5일 다 채움 · [선물 받기]', function () { base('home'); st.chSt = 'B'; st.page = 'chal'; }],
