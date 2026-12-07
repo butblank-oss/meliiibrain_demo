@@ -1,6 +1,4 @@
-<!doctype html><html><head>
-<meta name="robots" content="noindex, nofollow">
-<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#abList .r.stk { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 14px 0; border-bottom: 1px solid #E6E9ED; }
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#abList .r.stk { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 14px 0; border-bottom: 1px solid #E6E9ED; }
 #abList .r.stk > span { white-space: normal; word-break: keep-all; writing-mode: horizontal-tb; }
 #abList .r.stk .seg3 { width: 100% !important; max-width: 100%; }
 #abList .r.stk .abd { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
@@ -3938,6 +3936,44 @@
 .dev .gb-tip > span { white-space: normal !important; word-break: keep-all !important; overflow-wrap: normal !important; flex: 0 1 auto !important; min-width: 0; }
 
 .dev .eb-fb .e .fc2 { width: calc(26px * (1 + (var(--fs) - 1) * .4)); height: calc(26px * (1 + (var(--fs) - 1) * .4)); display: block; } .dev .eb-fb .e { line-height: 0 !important; }
+
+/* 12/7 오늘-2 챌린지 점검 */
+.dev .view:has(> .chp), .dev .view:has(> .gaW) { display: flex; flex-direction: column; padding-bottom: 0 !important; } /* 하단 탭이 없는 화면이라 탭 자리(120)를 비우지 않아요 */
+.dev .view:has(> .chp) > .chcta { margin-top: auto; }
+.dev .dzW { font-size: calc(15px * (1 + (var(--fs) - 1) * .2)) !important; }
+.dev .dzN { font-size: calc(18px * (1 + (var(--fs) - 1) * .35)) !important; line-height: 1.4 !important; }
+.dev .dzFt { font-size: calc(15px * (1 + (var(--fs) - 1) * .5)) !important; line-height: 1.4 !important; }
+.dev .dzLi i.miss { background: #F2F4F6; box-shadow: inset 0 0 0 1px #E5E8EB; }
+.dev .dzRow li.miss { background: #F2F4F6 !important; }
+.dev .dzRow li.miss .dzW, .dev .dzRow li.miss .dzN { color: #5F6874 !important; }
+.dev .dzRow li.pre .dzW, .dev .dzRow li.pre .dzN { color: #C9CED4 !important; font-weight: 500 !important; }
+.dev .chDoneT { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; min-height: 56px; font-size: calc(17px * (1 + (var(--fs) - 1) * .6)); font-weight: 600; color: var(--text-2); text-align: center; word-break: keep-all; }
+.dev .chDoneT svg { width: 20px; height: 20px; color: var(--primary, #265F4D); flex: none; }
+
+/* 12/7 선물 받을 곳 적기 */
+.dev .view:has(> .gaW) { display: flex; flex-direction: column; }
+.dev .gaW { flex: 1; min-height: 0; overflow-y: auto; padding: 24px 24px 8px; display: flex; flex-direction: column; gap: 12px; }
+.dev .gaT { margin: 0 0 8px; font-size: calc(26px * (1 + (var(--fs) - 1) * .5)); line-height: 1.35; font-weight: 700; color: var(--text); text-align: left; }
+.dev .gaWho { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 16px; background: #fff; }
+.dev .gaWho small, .dev .gaF small { font-size: calc(15px * (1 + (var(--fs) - 1) * .5)); color: var(--text-2); }
+.dev .gaWho b { font-size: calc(17px * (1 + (var(--fs) - 1) * .6)); font-weight: 600; color: var(--text); }
+.dev .gaWho span { font-size: calc(15px * (1 + (var(--fs) - 1) * .5)); color: var(--text-3, #8B95A1); }
+.dev .gaF { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 64px; padding: 12px 44px 12px 16px; border-radius: 16px; background: #fff; border: 1.5px solid #DDE2E6; text-align: left; font: inherit; box-sizing: border-box; }
+.dev .gaF b { font-size: calc(17px * (1 + (var(--fs) - 1) * .6)); font-weight: 600; color: var(--text-3, #8B95A1); word-break: keep-all; }
+.dev .gaF.on b { color: var(--text); }
+.dev .gaF svg { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--text-3, #8B95A1); }
+.dev .gaIn { padding-right: 16px; }
+.dev .gaIn input { width: 100%; border: 0; outline: 0; padding: 0; background: none; font: inherit; font-size: calc(17px * (1 + (var(--fs) - 1) * .6)); font-weight: 600; color: var(--text); }
+.dev .gaIn input::placeholder { color: #B0B8C1; font-weight: 500; }
+.dev .gaIn:focus-within { border-color: var(--primary, #265F4D); }
+.dev .gaOk { display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 48px; padding: 8px 4px; background: none; border: 0; text-align: left; font: inherit; }
+.dev .gaOk { background: var(--surface-sub, #F2F4F6) !important; border-radius: 16px; padding: 14px 16px !important; } .dev .gaBox { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: var(--text-2, #4E5968); margin-top: 1px; }
+.dev .gaBox svg { width: 16px; height: 16px; }
+.dev .gaOk[aria-checked="true"] .gaBox { background: var(--primary, #265F4D); border-color: var(--primary, #265F4D); color: #fff; }
+.dev .gaOk b { display: block; font-size: calc(17px * (1 + (var(--fs) - 1) * .6)); font-weight: 600; color: var(--text); word-break: keep-all; }
+.dev .gaOk small { display: block; font-size: calc(15px * (1 + (var(--fs) - 1) * .5)); color: var(--text-2); word-break: keep-all; margin-top: 2px; }
+.dev .gaCta { margin-top: auto; }
+.dev .gaCta .btn[aria-disabled="true"] { opacity: .4; }
 </style></head><body>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7011,7 +7047,7 @@ function wkHTML(s, c) {
     : '<button class="btn p" type="button" data-act="wkprac">이번 주 종목 연습하기</button>';
   var note = nodev ? '<div class="wkNt w">' + ic('bell', 'width:20px;height:20px') + '<span><b>이 휴대폰에서는 운동회를 할 수 없어요</b>카메라로 몸을 따라가는 기능을 쓸 수 없는 휴대폰이에요. 다른 두뇌 활동은 그대로 할 수 있어요</span></div>'
     : closed ? '<div class="wkNt">' + ic('bell', 'width:20px;height:20px') + '<span><b>이번 운동회가 끝났어요</b>순위를 확인하고 있어요. 결과는 월요일 오전 10시에 알림으로 알려 드려요</span></div>'
-    : fin ? '<div class="wkNt g">' + ic('award', 'width:20px;height:20px') + '<span><b>' + (best ? '최종 ' + wkMyRank('all') + '등 · 상품에 당첨됐어요' : '이번에는 참여하지 않았어요') + '</b>' + (best ? '상품 받을 곳을 11월 30일까지 알려 주세요' : '다음 운동회에 함께해요') + '</span>' + (best ? '<button type="button" class="sb p" data-act="toast" data-msg="상품 받을 곳을 적는 화면이 열려요">받을 곳 적기</button>' : '') + '</div>' : '';
+    : fin ? '<div class="wkNt g">' + ic('award', 'width:20px;height:20px') + '<span><b>' + (best ? '최종 ' + wkMyRank('all') + '등 · 상품에 당첨됐어요' : '이번에는 참여하지 않았어요') + '</b>' + (best ? (st.wkGot ? '적어 주신 주소로 2주 안에 보내 드려요' : '상품 받을 곳을 11월 30일까지 알려 주세요') : '다음 운동회에 함께해요') + '</span>' + (best && !st.wkGot ? '<button type="button" class="sb p" data-act="gaopen">받을 곳 적기</button>' : '') + '</div>' : '';
   var FL = wkFlag();
   var _FL = '<svg class="wkFl" viewBox="0 0 320 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q160 30 320 4" fill="none" stroke="#B8C4CC" stroke-width="1.5"/>' + [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { var x = 14 + i * 40, y = 6 + Math.sin((x / 320) * Math.PI) * 13; return '<path d="M' + x + ' ' + y + ' l22 1 l-10 20z" fill="' + ['#4FC58A', '#FFC93C', '#FF8A7A', '#6BB8FF'][i % 4] + '"/>'; }).join('') + '</svg>';
   var T3 = wkRows('all').slice(0, 3), my = wkMyRank('all'), P = wkPool('all'), one = (c.ab.wkEv || 'B') === 'C', nEv = ev.length;
@@ -7288,20 +7324,22 @@ function clearPush() { var n = document.querySelector('#phone .pushn'); if (n &&
 var CHCF = { A: { k: '9월 7일 ~ 18일', name: '치매 극복의 날 챌린지', m: 9, d0: 7, len: 12, need: 5, gift: '건강 선물' }, B: { k: '11월 2일 ~ 15일 · 2주', name: '2주 꾸준히 챌린지', m: 11, d0: 2, len: 14, need: 10, gift: '건강 선물' } };
 var CHDONE = { A: { A: [7, 8, 10], B: [7, 8, 10, 11, 14], C: [7, 10, 15] }, B: { A: [2, 3, 4, 6, 7, 9], B: [2, 3, 4, 6, 7, 9, 10, 11, 13, 14], C: [2, 4, 7, 9, 12, 15] } };
 function chalData(c) {
-  var cf = c.ab.chalCf || 'A', sv = st.evEnded ? 'C' : (c.ab.chalSt || 'A'), C = CHCF[cf], end = C.d0 + C.len - 1;
-  var today = sv === 'C' ? end + 1 : (cf === 'A' ? 14 : 10);
-  var done = CHDONE[cf][sv].slice(); if (sv === 'A' && st.done.length && done.indexOf(today) < 0) done.push(today);
+  /* 12/7 오늘-2 점검: 목록 상태 화면은 st.chSt로 정해요. T 오늘 채움 · B 다 채움 · G 선물 신청 마침 · C 기간 끝남 · H 모자람 · J 중간에 가입 */
+  var cf = c.ab.chalCf || 'A', sv0 = st.evEnded ? 'C' : (st.chSt || c.ab.chalSt || 'A'), sv = /^(T|H|J)$/.test(sv0) ? 'A' : sv0 === 'G' ? 'B' : sv0, C = CHCF[cf], end = C.d0 + C.len - 1;
+  var today = sv === 'C' ? end + 1 : sv0 === 'H' ? end - 2 : (cf === 'A' ? 14 : 10);
+  var done = sv0 === 'H' ? [C.d0] : sv0 === 'J' ? [C.d0 + 3, C.d0 + 4] : CHDONE[cf][sv].slice(); if ((sv0 === 'T' || (sv === 'A' && st.done.length)) && done.indexOf(today) < 0) done.push(today);
   done.sort(function (a, b) { return a - b; });
   var n = Math.min(done.length, C.need), left = C.need - n, todayOk = done.indexOf(today) >= 0, ended = today > end, full = n >= C.need;
   var daysLeft = ended ? 0 : end - today + (todayOk ? 0 : 1);
-  return { C: C, end: end, today: today, done: done, n: n, left: left, todayOk: todayOk, ended: ended, full: full, daysLeft: daysLeft, hard: !full && !ended && daysLeft < left };
+  return { C: C, end: end, today: today, done: done, n: n, left: left, todayOk: todayOk, ended: ended, full: full, daysLeft: daysLeft, hard: !full && !ended && daysLeft < left, join: sv0 === 'J' ? C.d0 + 3 : 0 };
 }
 function chalTexts(D) { var C = D.C;
   return { head: D.full ? (st.chGot ? '선물 신청을 마쳤어요' : C.need + '일을 다 채웠어요!') : D.ended ? '챌린지 기간이 끝났어요' : D.left + '일 더 하면 선물을 드려요',
     sub: D.full ? '정말 잘하셨어요. ' + C.gift + '을 받으세요' : D.ended ? C.need + '일 중 ' + D.n + '일 했어요. 다음 챌린지에서 또 만나요' : D.hard ? '남은 ' + D.daysLeft + '일 동안 매일 해도 ' + (D.left - D.daysLeft) + '일이 모자라요' : '남은 기간 ' + D.daysLeft + '일 · 하루에 하나만 해도 1칸',
-    cta: D.full ? (st.chGot ? '<button class="btn s" type="button" data-act="back">닫기</button>' : '<button class="btn p" type="button" data-act="chgift">선물 받기</button>')
-      : D.ended ? '<button class="btn s" type="button" data-act="back">닫기</button>'
-      : D.todayOk ? '<button class="btn s" type="button" data-act="back">오늘은 채웠어요 · 내일 또 만나요</button>'
+    /* 12/7 오늘-2 점검: 뒤로 화살표와 같은 일을 하던 [닫기] · '오늘은 채웠어요' 버튼은 빼고 안내 글로(같은 일 버튼 하나) */
+    cta: D.full ? (st.chGot ? '' : '<button class="btn p" type="button" data-act="chgift">선물 받기</button>')
+      : D.ended ? ''
+      : D.todayOk ? '<p class="chDoneT">' + ic('check') + '<span>오늘 도장을 받았어요. 내일 또 만나요</span></p>'
       : '<button class="btn p" type="button" data-act="actsheet" data-id="' + ((ACT.filter(function (a) { return st.done.indexOf(a.id) < 0; })[0] || ACT[0]).id) + '">오늘 활동하고 채우기</button>' }; }
 function chalHTML(s, c) {
   var v = c.ab.chalPg || 'A', D = chalData(c), C = D.C, T = chalTexts(D), body = '';
@@ -7323,21 +7361,30 @@ function chalHTML(s, c) {
     body = head + '<div class="card cpB"><ol class="cpPath" style="--cols:' + Math.min(C.need + 1, 6) + '">' + tiles + '</ol><p class="cpN">' + (D.full ? '선물에 도착했어요!' : '선물까지 ' + D.left + '칸 남았어요') + '</p></div>';
   } else {
     var cal = '', wk = ['일', '월', '화', '수', '목', '금', '토'], si = 0, row = '', cnt = 0, tot = D.end - C.d0 + 1, cols = Math.min(7, tot);
-    for (var dd = C.d0; dd <= D.end; dd++) { var isD = D.done.indexOf(dd) >= 0, isT = dd === D.today, past = dd < D.today, cls = isD ? 'on' : past ? 'miss' : 'fut';
+    for (var dd = C.d0; dd <= D.end; dd++) { var isD = D.done.indexOf(dd) >= 0, isT = dd === D.today, pre = D.join && dd < D.join, past = dd < D.today, cls = isD ? 'on' : pre ? 'pre' : past ? 'miss' : 'fut';
       var wd = wk[new Date(2026, C.m - 1, dd).getDay()];
-      var lab = C.m + '월 ' + dd + '일 ' + wd + '요일 ' + (isD ? '도장 받음' : past ? '못 함' : isT ? '오늘, 아직' : '남은 날');
+      var lab = C.m + '월 ' + dd + '일 ' + wd + '요일 ' + (isD ? '도장 받음' : pre ? '가입 전' : past ? '못 함' : isT ? '오늘, 아직' : '남은 날');
       row += '<li class="' + cls + (isT ? ' td' : '') + '" aria-label="' + lab + '" style="--i:' + (isD ? si++ : 0) + '"><span class="dzW">' + (isT ? '오늘' : wd) + '</span><span class="dzN">' + dd + '</span></li>';
       cnt++; if (cnt % 7 === 0 || dd === D.end) { cal += '<ol class="dzRow" style="--c:' + cols + '">' + row + '</ol>'; row = ''; } }
     var pct = Math.round(D.n / C.need * 100), R = 36, L = 2 * Math.PI * R;
     var ring = '<span class="cdR" role="img" aria-label="' + C.need + '일 중 ' + D.n + '일"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="' + R + '" class="t"/><circle cx="42" cy="42" r="' + R + '" class="b" stroke-dasharray="' + L.toFixed(1) + '" stroke-dashoffset="' + (L * (1 - D.n / C.need)).toFixed(1) + '"/></svg><b>' + D.n + '<small>/' + C.need + '</small></b></span>';
-    var hero = D.full ? '<div class="cdH full"><div class="cfz" aria-hidden="true">' + [0,1,2,3,4,5,6,7,8,9,10,11].map(function (q) { return '<i style="--q:' + q + '"></i>'; }).join('') + '</div><span class="cdMed">' + ic('check') + '</span><span class="chk">' + C.k + '</span><h2>' + (st.chGot ? '선물 신청을 마쳤어요' : '칭찬 도장을 다 모았어요!') + '</h2><p class="cdS">' + (st.chGot ? '보건소에서 연락드릴게요' : C.name + ' ' + C.need + '일을 해냈어요') + '</p></div>'
+    var hero = D.full ? '<div class="cdH full"><div class="cfz" aria-hidden="true">' + [0,1,2,3,4,5,6,7,8,9,10,11].map(function (q) { return '<i style="--q:' + q + '"></i>'; }).join('') + '</div><span class="cdMed">' + ic('check') + '</span><span class="chk">' + C.k + '</span><h2>' + (st.chGot ? '선물 신청을 마쳤어요' : '칭찬 도장을 다 모았어요!') + '</h2><p class="cdS">' + (st.chGot ? (c.tier === 'class' ? '보건소에서 연락드리고 교실에서 드려요' : '적어 주신 주소로 2주 안에 보내 드려요') : C.name + ' ' + C.need + '일을 해냈어요') + '</p></div>'
       : D.ended ? '<div class="cdH end"><span class="chk">' + C.k + '</span><h2>챌린지 기간이 끝났어요</h2><p class="cdS">' + C.need + '일 중 ' + D.n + '일 했어요. 다음 챌린지에서 또 만나요</p></div>'
       : '<div class="cdH"><span class="chk">' + C.k + '</span><h2>' + C.name + '</h2></div>';
     var sum = '<div class="cdTop"><b class="cdNum">' + D.n + '<small>/' + C.need + '일</small></b><span class="cdTx">' + (D.full ? '다 채웠어요' : D.ended ? '기간이 끝났어요' : D.left + '일 남았어요 · 남은 기간 ' + D.daysLeft + '일') + '</span></div><div class="cdBar"><i style="width:' + pct + '%"></i></div>' + (D.hard ? '<em class="cdW8">남은 ' + D.daysLeft + '일 매일 해도 ' + (D.left - D.daysLeft) + '일 모자라요</em>' : '');
-    body = hero + '<div class="card cdB2">' + sum + '<p class="dzMo">' + C.m + '월</p><div class="dzCal">' + cal + '</div><div class="dzFt"><span class="dzLi"><i class="on"></i>한 날</span><span class="dzLi"><i class="td"></i>오늘</span><span class="dzRu">활동 1개 = 도장 1개 · ' + C.need + '개면 ' + C.gift + '</span></div></div>';
+    body = hero + '<div class="card cdB2">' + sum + '<p class="dzMo">' + C.m + '월</p><div class="dzCal">' + cal + '</div><div class="dzFt"><span class="dzLi"><i class="on"></i>한 날</span><span class="dzLi"><i class="td"></i>오늘</span>' + (D.done.filter(function (x) { return x < D.today; }).length < D.today - Math.max(C.d0, D.join || 0) ? '<span class="dzLi"><i class="miss"></i>못 한 날</span>' : '') + '<span class="dzRu">하루에 활동 1개만 해도 도장 1개 · ' + C.need + '개면 ' + C.gift + '</span></div></div>';
   }
   return backBar('챌린지') + '<div class="chp v' + v + (D.full ? ' full' : '') + '">' + body + '</div><div class="chcta">' + T.cta + '</div>';
 }
+/* 12/7 오늘-2 점검(김소리님): 일반 회원 챌린지 선물 받을 곳 적기. 주말 운동회 [받을 곳 적기]도 같은 화면을 써요 */
+function gaddrHTML(s, c) { var g = s.ga || {}, can = !!g.addr, gw = s.gaFrom === 'wk' ? '상품' : '선물';
+  return backBar(gw + ' 받을 곳') + '<div class="gaW"><h1 class="gaT">' + gw + ' 받을 주소를<br>알려 주세요</h1>' +
+    '<div class="gaWho"><small>받는 분</small><b>박영자 · 010-1234-5678</b><span>가입할 때 적은 이름과 번호예요</span></div>' +
+    '<button type="button" class="gaF' + (g.addr ? ' on' : '') + '" data-act="gafind"><small>주소</small><b>' + (g.addr || '주소 찾기') + '</b>' + ic('chevron', 'width:18px;height:18px') + '</button>' +
+    '<label class="gaF gaIn"><small>상세 주소</small><input type="text" id="gaDet" maxlength="30" placeholder="동 · 호수" value="' + (g.det || '').replace(/"/g, '&quot;') + '" autocomplete="address-line2"></label>' +
+    '<div class="gaOk" role="note"><span class="gaBox" aria-hidden="true">' + ic('lock') + '</span><span><b>' + gw + ' 보내는 데만 써요</b><small>주소 · 이름 · 번호는 ' + gw + '을 보낸 뒤 바로 지워요</small></span></div>' +
+    (g.err ? '<p class="saveEr gaEr" role="alert">잠시 문제가 생겼어요.<br>조금 뒤에 다시 눌러 주세요</p>' : '') + '</div>' +
+    '<div class="chcta gaCta"><button class="btn p" type="button" data-act="gasend"' + (can ? '' : ' aria-disabled="true"') + (g.sending ? ' aria-busy="true"' : '') + '>' + (g.sending ? '<span class="ldd"><i></i><i></i><i></i></span>' : gw + ' 신청하기') + '</button></div>'; }
 function chalStrip(D, big) { var C = D.C, strip = '';
   for (var dd = C.d0; dd <= D.end; dd++) { var isD = D.done.indexOf(dd) >= 0, isT = dd === D.today, past = dd < D.today;
     strip += '<li class="' + (isD ? 'on' : past ? 'miss' : '') + (isT ? ' td' : '') + '"><i></i><span>' + dd + '</span></li>'; }
@@ -8842,7 +8889,7 @@ function coachHTML(s, c) {
 function moreNudge(s) { return !s.page && !s.coach && !s.moreSeen && s.done.length >= ACT.length; }
 function renderDev(s, c, anim) {
   var p = s.page, inner, tab = !p || p === 'history';
-  if (p === 'wk') inner = wkHTML(s, c); else if (p === 'recent') inner = recentHTML(s, c); else if (p === 'history') inner = historyHTML(s, c); else if (p === 'meedit') inner = meEditHTML(s, c); else if (p === 'rkall') inner = rkAllHTML(s, c); else if (p === 'qres') inner = qresHTML(s, c); else if (p === 'CI') inner = ciHTML(s, c); else if (p === 'chat') inner = chatHTML(s, c); else if (p === 'noti') inner = notiHTML(s, c); else if (p === 'chal') inner = chalHTML(s, c); else if (p === 'mind') inner = mindHTML(s, c); else if (p === 'ex') inner = exHTML(s, c); else if (p === 'gm') inner = gameHTML(s, c); else if (p === 'on') inner = onHTML(s, c);
+  if (p === 'wk') inner = wkHTML(s, c); else if (p === 'recent') inner = recentHTML(s, c); else if (p === 'history') inner = historyHTML(s, c); else if (p === 'meedit') inner = meEditHTML(s, c); else if (p === 'rkall') inner = rkAllHTML(s, c); else if (p === 'qres') inner = qresHTML(s, c); else if (p === 'CI') inner = ciHTML(s, c); else if (p === 'chat') inner = chatHTML(s, c); else if (p === 'noti') inner = notiHTML(s, c); else if (p === 'chal') inner = chalHTML(s, c); else if (p === 'gaddr') inner = gaddrHTML(s, c); else if (p === 'mind') inner = mindHTML(s, c); else if (p === 'ex') inner = exHTML(s, c); else if (p === 'gm') inner = gameHTML(s, c); else if (p === 'on') inner = onHTML(s, c);
   else inner = { home: homeHTML, perf: perfHTML, more: moreHTML, me: meHTML }[s.tab](s, c);
   var ti = TABS.map(function (t) { return t[0]; }).indexOf(p === 'history' ? 'me' : s.tab);
   var cm = tab && !p ? cmpInfo(s, c) : null;
@@ -8945,6 +8992,8 @@ function celebrate() {
 }
 /* 12/4 수료증 시트 점검: 글자 200%에서 시트가 넘치면 공통 규칙대로 시트 안 글자 전체를 0.1씩(100% 아래로는 안 줄임). 그림 · 배치는 그대로. 구 목록이 있는 시트는 목록 칸을 먼저 줄이고(ohFix), 그래도 넘칠 때만 글자를 줄임 */
 function sheetFit() { var s2 = document.querySelector('#live .sheet'); if (!s2) return; s2.style.removeProperty('--fs'); ohFix(); var f = ctl.fs; while (f > 1 && s2.scrollHeight > s2.clientHeight + 1) { f = Math.max(1, Math.round((f - .1) * 10) / 10); s2.style.setProperty('--fs', f); ohFix(); } }
+/* 12/7 챌린지 점검: 상태 화면(다 채움 · 신청 마침 · 못 채움)이 글자 200%에서 넘치면 공통 규칙대로 화면 글자 전체를 0.1씩(100% 아래로는 안 줄임). 그림 · 달력 칸 · 배치는 그대로 */
+function viewFit() { var v = document.querySelector('#live .view:has(> .chp), #live .view:has(> .gaW)'); if (!v) return; v.style.removeProperty('--fs'); var m = v.querySelector(':scope > .chp, :scope > .gaW') || v, over = function () { return m.scrollHeight > m.clientHeight + 1 || v.scrollHeight > v.clientHeight + 1; }; var f = ctl.fs; while (f > 1 && over()) { f = Math.max(1, Math.round((f - .1) * 10) / 10); v.style.setProperty('--fs', f); } }
 function ohFix() { var g = document.querySelector('#live .ohG'); if (!g) return; var on = g.querySelector('[aria-pressed="true"]'); /* 12/2 24번 점검: 글자가 커서 시트가 넘치면 구 목록 칸만 줄여 아래 버튼 둘이 늘 보이게(목록은 칸 안에서 스크롤) */ var shp = g.closest('.sheet'); g.style.maxHeight = ''; if (shp) { var ov = shp.scrollHeight - shp.clientHeight; if (ov > 0) g.style.maxHeight = Math.max(64, g.clientHeight - ov - 2) + 'px'; }
   g.scrollTop = st.ohScroll || 0;
   if (on) { var gt = g.getBoundingClientRect(), ot = on.getBoundingClientRect(); if (ot.top < gt.top + 8 || ot.bottom > gt.bottom - 36) g.scrollTop += (ot.top - gt.top) - (gt.height - ot.height) / 2; }
@@ -8953,6 +9002,8 @@ function ohFix() { var g = document.querySelector('#live .ohG'); if (!g) return;
 
 var TOPPOL = ['첫 안내창은 모든 회원이 같아요(9번, 12/1 김소리님). 회원 갈래에 따라 다른 것은 안내창을 닫은 뒤 오늘 화면 맨 위 카드 한 자리뿐이에요.', '승인 요청함(11번) · 신청폼 확인 중(19번 뒤, 11번과 같은 화면) → 상태 카드 "보건소에서 확인하고 있어요 / 승인되면 알려 드릴게요". 승인 · 반려 때까지 보이고, 누르면 신청 정보 · 확인 중(19번 화면, 아래 버튼 [확인] → 오늘 화면, 12/2 김소리님). [닫기]를 누르면 다시 안 뜨고 토스트 "안내를 닫았어요. / 신청 상태는 내정보에서 볼 수 있어요", 그 자리에 진행 중인 행사 배너(12/2 김소리님, 예전 닫기 없음).', '교실 있는 구에 살고 신청 안 함(14번) → "남동구 교실 혜택 받기 / 신청하면 모두 무료예요" + [닫기]. 누르면 교실 안내 화면에서 바로 신청(14-1).', '사는 곳 정보가 없는 기존 일반 회원(21번) → "보건소 교실 찾기 / 가까운 교실을 알려 드려요" + [닫기]. 누르면 보건소 고르기 시트(23번, 예전 안내창 [보건소 교실 회원이에요] 버튼과 "남동구 주민이세요?" 카드를 하나로).', '교실 회원(16 · 18번) · 반려 뒤 · 교실 없는 구 신규 가입(9번) → 회원 카드 없음. 진행 중인 행사가 있으면 그 자리에 행사 배너(예: 치매 극복의 날 챌린지), 없으면 비어요. 반려 결과는 바로 앞 신청 정보 화면(20번)에서 이미 봤어요.', '카드는 한 번에 하나만, 모두 같은 틀(흰 카드 · 맬리 40 · 제목 17 · 설명 15 · 닫기 48). [닫기]를 누르면 다시 안 떠요(서버에 저장). 토스트는 두 줄로 다시 하는 곳을 알려요(12/2 21번 점검): 상태 카드 "안내를 닫았어요. / 신청 상태는 내정보에서 볼 수 있어요" · 교실 혜택 카드 "… / 교실 신청은 내정보에서 할 수 있어요" · 교실 찾기 카드 "… / 가까운 교실은 교실 알아보기에서 찾아요".', '회원 카드를 닫으면 그 자리에 진행 중인 행사 배너가 이어서 보여요(한 자리에 하나). 행사 배너의 ×는 그 행사 동안만 닫혀요(토스트 "배너를 닫았어요. / 이 행사 동안 다시 안 보여요"). 회원 카드와 행사 배너의 닫은 기록은 따로 저장(12/1, 예전에는 행사 배너 ×가 눌리지 않던 오류).'];
 var POL = {
+  chal: ['챌린지 화면', ['행사 배너나 알림 목록 행사 알림으로 들어와요. 뒤로 가기는 들어온 화면으로.', '도장: 하루(0시 ~ 24시)에 활동 1개 이상을 결과 화면까지 마치면 1개. 오늘의 활동 · 두뇌활동 탭 활동 모두 세요. 주말 운동회는 챌린지마다 어드민 설정(기본 포함).', '대상은 챌린지마다 어드민에서 정해요(모든 회원 · 교실 회원만 · 고른 보건소, 12/7 김소리님). 대상이 아니면 배너 · 알림 · 화면이 없어요.', '중간에 가입하면 가입한 날부터 셈해요. 가입 전 날짜는 연한 칸(못 한 날로 보지 않음).', '다 채우면 [선물 받기]: 교실 회원은 신청만(보건소가 연락하고 교실에서 드려요), 일반 회원은 받을 곳 적기(12/7 김소리님).', '끝난 다음 날부터 7일 동안 "기간이 끝났어요"로 남고 그 뒤 배너 · 화면이 사라져요. 선물 신청도 이 7일 안에.', '한 번에 챌린지 하나만. 이름 · 기간 · 필요한 날 수 · 선물은 어드민 값.', '오늘 도장을 받았으면 버튼 대신 안내 글. 뒤로 가기와 같은 일을 하는 [닫기] 버튼은 두지 않아요.']],
+  gaddr: ['선물 받을 곳 적기', ['일반 회원 챌린지 선물과 주말 운동회 상품이 같은 화면을 써요.', '받는 분 이름 · 번호는 가입 정보 그대로(이 화면에서 고치지 않음). 주소는 주소 검색으로 고르고, 상세 주소는 30자까지.', '동의 체크는 두지 않아요. 선물을 보내려면 꼭 필요한 정보라 목적 · 항목 · 보관 기간만 알려요(10 법무). 주소를 골라야 [선물 신청하기]가 진해져요.', '선물을 보낸 날 주소를 지우고 보낸 기록만 남겨요. 못 보내도 끝나고 30일 뒤 지워요(10 법무).', '실패하면 버튼 위 빨간 두 줄(01 공통 문구), 적은 내용은 그대로.']],
   home: ['오늘 화면 · 기본', ['교실 회원 · 평일 · 보통날(첫날 아님)의 오늘 화면이에요. 앱을 열면 처음 보는 화면.', '오늘의 활동: 교실 회원은 보건소 프로그램(그 기수의 지금 주차 3가지, 지난 주차는 따라 하지 않음), 일반 회원은 두뇌게임 1 + 마음다루기 1 + 운동 1. 첫날(가입한 날)은 고정 3가지, 토 · 일은 주말 운동회 1개.', '기억 설문은 교실 회원이면 보건소가 정한 검사 달에만 오늘의 활동에 들어가요. 일반 회원은 한 번도 안 했을 때와 3달 뒤 차례에 마음다루기 자리에(오늘-3).', '맨 위 자리는 하나만: 회원 카드 → 행사 배너 → 비움. 행사 배너 ×는 그 행사 동안만 닫혀요.', '[시작하기]는 이 화면의 하나뿐인 초록 버튼(추천 순서 첫 활동). 남은 활동 줄의 [먼저 하기 ›]를 누르면 그 활동부터 할 수 있어요(첫날은 고정 순서).', '[시작하기]를 누르면 남은 활동을 이어서 해요: 결과 화면의 [이어서 하기]로 다음 활동 시작 화면에 바로 가고, 마지막 결과는 [오늘 화면으로 가기]. [닫기]로 나가도 끝낸 활동은 완료로 남아요(1-1 ~ 1-3).', '반쪽 카드: 교실 회원 내 순위 · 보건소 상담실, 일반 회원 내 순위 · 교실 알아보기. 수료증 줄은 교실 회원만.', '이 화면은 목록이라 아래는 밀어서 봐요. 맨 위 고정 줄은 밀어 올렸을 때만 "오늘의 활동 N/3 완료".', '안드로이드 뒤로 가기: 한 번 누르면 "한 번 더 누르면 앱이 닫혀요", 4초 안에 또 누르면 앱 닫힘.']],
   oldbrk: ['기존 교실 회원 · 쉬는 기간의 새 앱 첫날', ['✅ 새 앱은 4기 시작보다 먼저 나와요(12/1 김소리님). 그래서 예전 앱을 쓰던 교실 회원(3기 등)은 업데이트한 날이 쉬는 기간이고, 이 화면이 18번 기본이에요.', '로그인 그대로 → 9번 첫 안내창 → 이 화면(로그인이 풀려 있으면 4번 인증번호 화면에서 번호 · 인증만, 이미 가입한 번호라 가입 화면 없이 안내창). 기본정보 · 약관 · 재동의 없음.', '첫날 3가지는 다른 회원과 같아요. 쉬는 기간이라도 첫날은 첫날.', '맨 위는 "4기 신청하기" 배너(닫기 없음) → 4기 신청 안내 시트. 신청폼으로 이미 신청했으면 배너 없음(✅ 3기 리포트 배너는 리뉴얼 때 없앰, 12/1 김소리님).', '반쪽 카드는 "3기 최종 순위", 목록 줄은 "3기 수료증". 지난 기수 기록이 이어진 것이라 첫날 0점 안내는 쓰지 않아요.', '🟢 휴대폰 권한은 업데이트해도 그대로: 예전에 걸음 권한을 준 분은 걸음 수, 안 준 분만 [연결하기](18-1). 알림을 이미 허용한 분께는 알림 묻기 시트를 띄우지 않아요.', '4기가 시작된 뒤에 처음 업데이트하는 분은 18-2(16번과 같은 교실 회원 첫날).']],
   oldcls: ['기존 교실 회원의 새 앱 첫날', ['예전 앱을 쓰던 교실 회원이 새 앱으로 업데이트한 날이에요. 로그인은 그대로, 번호 · 인증 · 기본정보 · 약관 없이 9번 첫 안내창 → 닫으면 이 화면(정책 03 2-3d).', '화면은 16번(새로 승인된 교실 회원 첫날)과 같아요. 다른 곳은 세 군데: ① 걸음 카드 ② 보건소 상담실 카드 ③ 예전 기록.', '🟢 ① 휴대폰 권한은 앱을 업데이트해도 그대로예요. 예전 앱에서 걸음 권한을 준 분은 첫날부터 걸음 수 카드, 안 준 분만 [연결하기] 카드(18-1). 알림 권한도 같아서 이미 허용한 분께는 첫날 완료 뒤 알림 묻기 시트를 띄우지 않아요.', '② 예전 상담 내역이 이어져 새 답장이 있으면 "새 답장 N개" + 빨간 점(16번은 늘 "궁금한 건 물어봐요").', '③ 게임 점수 · 수료 내역 · 나무 참여일은 이어지고, 4기 순위는 새 기수라 첫 활동 전에는 "첫 활동을 하면 순위가 생겨요". 오늘 화면 수료증 줄은 이번 기수 것만, 예전 기수 수료증은 내정보에서(내정보 점검 때 화면).', '첫날 3가지(진짜 색깔 찾기 → 기억 설문 → 꽃나무 콜라주)는 새 회원과 같아요. 새 앱에서 처음 연 날을 그 계정의 첫날로 저장해요.']],
@@ -9018,6 +9069,8 @@ function polKey() {
   if (st.page === 'noti' && (st.ntScene === 'cat' || /^c_/.test(st.ntScene || ''))) return 'ntcat';
   if (st.page === 'noti') return 'noti';
   if (st.pushK && !st.page && !st.sheet) return 'push';
+  if (st.page === 'chal') return 'chal';
+  if (st.page === 'gaddr') return 'gaddr';
   if (st.page === 'gm' && st.first && !st.first.fin && st.first.i === 0) return 'gm1';
   if (st.page === 'gm') return 'gm';
   if (st.page === 'mind' && st.first && !st.first.fin) { var S7 = mStepsB(mGet(st.mind.code)), k7 = (S7[Math.min(st.mind.b || 0, S7.length - 1)] || [])[0]; return { shoot: 'mind1b', sticker: 'mind1c', record: 'mind1d', done: 'mind1e' }[k7] || 'mind1'; } /* 12/3 30번 점검: 단계마다 디스크립션이 따로(예전에는 5단계 모두 1 / 4 소개 표가 보였음) */
@@ -9111,6 +9164,64 @@ var DESC = {
       ['F08-b2', '상태 카드', '승인 요청함(11번) · 신청폼 확인 중(19번 뒤). [닫기] 있음(12/2)', '정책 03 2-5'],
       ['F08-b3', '교실 찾기 카드', '사는 곳 정보가 없는 기존 일반 회원(21번)', '정책 03 2-5 · 2-6'],
       ['F08-b', '글자 130% 이상', '카드가 위아래로 늘어남(200%에서 제목 · 설명 두 줄). 위아래 안쪽 12는 그대로', '정책 01 글자 크기']
+    ] },
+  chal: { id: 'T02', name: '챌린지 화면', depth: 'Depth 1 · 오늘 화면 맨 위 행사 배너 → 챌린지 · 뒤로 가기로 오늘 화면',
+    chips: ['화면 ID T02 · 목록 오늘-2', '375 × 812 · 한 화면(글자 200%까지 밀지 않아도 다 보여요)', '진입 : 오늘 화면 행사 배너 · 알림 목록 행사 알림(NT-EVT)', '정책 04 4장 · 11 행사', '이 화면 : 진행 중 · 오늘 아직 안 함(5일 중 3일)'],
+    rows: [
+      ['.back button', '머리 버튼', '뒤로 화살표', '왼쪽 위 ‹ 48 × 48. 누르면 오늘 화면(들어온 곳이 알림 목록이면 알림 목록). 휴대폰 뒤로 가기도 같아요', '-', '화면 읽기 "뒤로 가기"'],
+      ['.back .t', '제목', '챌린지', '17 SemiBold · 가운데', '-', '-'],
+      ['.cdH .chk', '텍스트', '기간', '"9월 7일 ~ 18일" 15 Bold 진한 초록 · 왼쪽 24', '어드민에 넣은 시작일 ~ 끝날. 연도는 쓰지 않아요', '-'],
+      ['.cdH h2', '제목', '챌린지 이름', '"치매 극복의 날 챌린지" 24 Bold · 왼쪽 24', '어드민 이름 그대로, 두 줄까지(넘치면 …)', '화면 읽기 제목(heading) · 화면이 열리면 여기부터'],
+      ['.cdNum', '숫자', '모은 도장', '"3/5일" 숫자 32 Bold 진한 초록 + "/5일" 17', '받은 도장 수 / 필요한 날 수. 필요한 날 수를 넘게 해도 숫자는 그대로(5/5)', '화면 읽기 "5일 중 3일"'],
+      ['.cdTx', '텍스트', '남은 날', '"2일 남았어요 · 남은 기간 5일" 16 SemiBold 회색', '남은 기간 = 오늘을 넣은 남은 날(오늘 도장을 받았으면 내일부터). 글자가 커지면 숫자 아래로 줄바꿈', '-'],
+      ['.cdBar', '막대', '진행 막대', '높이 8 · 진한 초록 채움(받은 도장 / 필요한 날 수)', '움직임 없음', '장식(화면 읽기 안 함)'],
+      ['.dzMo', '텍스트', '달', '"9월" 15 회색', '기간이 두 달에 걸치면 달이 바뀌는 줄 위에 한 번 더', '-'],
+      ['.dzRow li', '달력 칸', '날짜', '한 줄 7칸(시작일 요일부터). 위 요일 15 · 아래 날짜 18, 칸 높이 52<br>한 날: 진한 초록 면 + 흰 글자 · 오늘(아직): 초록 테두리 + 요일 자리에 "오늘" · 못 한 날: 연한 회색 면 + 회색 글자 · 남은 날: 흰 칸 · 가입 전: 연한 글자', '도장은 하루(0시 ~ 24시)에 활동 1개 이상을 결과 화면까지 마치면 1개. 오늘의 활동 · 두뇌활동 탭 활동 모두 세요. 주말 운동회는 어드민 설정(기본 포함)', '화면 읽기 "9월 9일 수요일 못 함" 처럼 칸마다'],
+      ['.dzFt', '범례', '칸 뜻', '한 날 · 오늘 · 못 한 날(못 한 날이 있을 때만) 15 SemiBold + 아래 규칙 한 줄 "하루에 활동 1개만 해도 도장 1개 · 5개면 건강 선물" 15', '선물 이름은 어드민 값', '-'],
+      ['.chcta .btn.p', '버튼', '오늘 활동하고 채우기', '초록 주요 버튼 18 · 높이 56 · 화면 맨 아래. 누르면 오늘의 활동 중 안 한 첫 활동 시작 화면, 마치면 남은 활동을 이어서 해요(오늘-1-1 ~ 1-3)', '오늘 도장을 받았으면 버튼 대신 "오늘 도장을 받았어요. 내일 또 만나요"(2-1). 이 화면의 초록 버튼은 하나', '로그 select_content(content_type, item_id, from: challenge)']
+    ],
+    flow: [
+      ['화면 이동', '오늘 활동하고 채우기', '오늘의 활동 다음 차례 시작 화면 → 이어서 하기 → 마지막 [오늘 화면으로 가기] → 오늘 화면', '정책 04'],
+      ['화면 이동', '‹ · 휴대폰 뒤로 가기', '들어온 화면(오늘 화면 · 알림 목록)', '-'],
+      ['화면 이동', '선물 받기(다 채움)', '교실 회원: 바로 신청(2-5) · 일반 회원: 받을 곳 적기(2-6)', '정책 04 · 12/7 김소리님'],
+      ['데이터', '도장 계산', '서버가 그날 활동 완료 기록으로 정해요(한국 시간 0시 기준). 같은 날 여러 개를 해도 1개. 앱은 화면을 열 때마다 새로 받아요', '🔧 개발팀'],
+      ['데이터', '대상', '어드민에서 챌린지마다 대상(모든 회원 · 교실 회원만 · 고른 보건소)을 정해요. 대상이 아니면 배너 · 알림 · 화면이 없어요', '🛠 11 · 12/7 김소리님'],
+      ['데이터', '중간에 가입', '가입한 날부터 셈해요. 가입 전 날짜는 "못 한 날"이 아니라 연한 칸(2-3). 필요한 날 수는 그대로', '🟢'],
+      ['운영', '기간 · 선물', '이름 · 시작일 · 끝날 · 필요한 날 수 · 선물 이름 · 운동회 포함 여부는 어드민 값. 한 번에 챌린지 하나만 진행', '🛠 11'],
+      ['운영', '끝난 뒤', '끝난 다음 날부터 7일 동안 배너 · 화면이 "기간이 끝났어요"로 남고, 그 뒤 사라져요. 다 채운 분의 선물 신청도 이 7일 안에', '🟢'],
+      ['로그', '화면 열림', 'challenge_view(challenge_id, state, stamps, from: banner · notification)', '13'],
+      ['읽기 순서', '화면 읽기 프로그램', '뒤로 가기 → 제목 → 기간 → 챌린지 이름 → 모은 도장 → 남은 날 → 달력(날짜 순서) → 범례 → 버튼', '🟢']
+    ],
+    vars: [
+      ['상태', '오늘 채움(2-1)', '오늘 칸이 초록, 버튼 대신 "오늘 도장을 받았어요. 내일 또 만나요"', '-'],
+      ['상태', '기간 안에 못 채움(2-2)', '남은 날 아래 빨간 글 "남은 N일 매일 해도 N일 모자라요". 버튼은 그대로(하면 도장은 쌓여요)', '-'],
+      ['상태', '다 채움(2-4)', '위에 축하 그림 + "칭찬 도장을 다 모았어요!" + 초록 [선물 받기]', '-'],
+      ['상태', '선물 신청 마침(2-5 · 2-8)', '"선물 신청을 마쳤어요" + 교실 "보건소에서 연락드리고 교실에서 드려요" / 일반 "적어 주신 주소로 2주 안에 보내 드려요". 버튼 없음', '12/7 김소리님'],
+      ['상태', '기간 끝남(2-9)', '"챌린지 기간이 끝났어요" + "5일 중 N일 했어요. 다음 챌린지에서 또 만나요". 버튼 없음', '-'],
+      ['글자 크기', '130 ~ 200%', '글자만 커지고 달력 칸 · 배치는 그대로. 남은 날 글은 숫자 아래로 줄바꿈, 범례는 두 줄', '01']
+    ] },
+  gaddr: { id: 'T02-A', name: '선물 받을 곳 적기', depth: 'Depth 2 · 챌린지 [선물 받기](일반 회원) → 이 화면 · 주말 운동회 [받을 곳 적기]도 같은 화면',
+    chips: ['화면 ID T02-A · 목록 오늘-2-6', '375 × 812 · 한 화면', '진입 : 챌린지 다 채움 [선물 받기] · 운동회 결과 [받을 곳 적기]', '정책 04 · 07 · 10', '이 화면 : 일반 회원 · 주소 고른 뒤'],
+    rows: [
+      ['.back button', '머리 버튼', '뒤로 화살표', '누르면 챌린지 화면(적은 내용은 남지 않아요). 휴대폰 뒤로 가기도 같아요', '-', '화면 읽기 "뒤로 가기"'],
+      ['.gaT', '제목', '선물 받을 주소를 알려 주세요', '26 Bold · 왼쪽 24 · 두 줄', '-', '화면 읽기 제목 · 화면이 열리면 여기부터'],
+      ['.gaWho', '표시', '받는 분', '"받는 분" 15 + "박영자 · 010-1234-5678" 17 SemiBold + "가입할 때 적은 이름과 번호예요" 15 회색', '고칠 수 없어요(이름 · 번호가 바뀌었으면 내정보에서). 번호는 가운데를 가리지 않아요(본인만 봐요)', '-'],
+      ['.gaF[data-act=gafind]', '입력 버튼', '주소', '흰 칸 높이 64 이상 · 테두리 1.5 · 모서리 16. 비었을 때 "주소 찾기" 회색 · 고른 뒤 주소 17 SemiBold · 오른쪽 ›. 누르면 주소 검색 화면(우편번호 서비스) → 고르면 이 칸에', '주소 검색은 앱 안 화면으로 열어요. 다시 누르면 다시 고를 수 있어요', '화면 읽기 "주소, 버튼, 인천 남동구 …"'],
+      ['.gaIn', '입력', '상세 주소', '"동 · 호수" 자리표시(연한 글자) · 30자까지 · 글자 자판 [완료]로 자판 닫기', '안 적어도 신청할 수 있어요(단독 주택)', '-'],
+      ['.gaOk', '안내', '선물 보내는 데만 써요', '연한 회색 칸 · 모서리 16 · 자물쇠 그림 + "선물 보내는 데만 써요" 17 SemiBold + "주소 · 이름 · 번호는 선물을 보낸 뒤 바로 지워요" 15. 누를 수 없어요', '동의 체크를 두지 않아요: 선물을 보내려면 꼭 필요한 정보라 동의 없이 받고 목적 · 항목 · 보관 기간만 알려요(10 법무 상품 받을 곳과 같은 기준, 필요 없는 동의는 받지 않음)', '화면 읽기 안내(note)'],
+      ['.gaCta .btn.p', '버튼', '선물 신청하기', '초록 주요 버튼 · 높이 56 · 맨 아래. 주소를 골라야 진하게(그 전에는 흐리게 보이고 눌러도 반응 없음). 누르면 점 3개(버튼 너비 그대로) → 성공하면 챌린지 화면 "선물 신청을 마쳤어요"(2-8)', '두 번 눌러도 한 번만 보내요. 15초 안에 답이 없으면 실패', '로그 gift_address_submit(result)'],
+      ['.gaEr', '오류 문구', '신청 실패', '버튼 바로 위 빨간 두 줄 "잠시 문제가 생겼어요. / 조금 뒤에 다시 눌러 주세요" 17', '적은 주소는 지우지 않아요(2-7)', '화면 읽기 바로 읽기(alert)']
+    ],
+    flow: [
+      ['화면 이동', '선물 신청하기', '성공: 챌린지 화면(2-8) · 실패: 이 화면 그대로 + 빨간 두 줄', '01 버튼 실패 문구'],
+      ['데이터', '보내는 값', '챌린지 ID · 회원 · 주소 · 상세 주소 · 신청한 시각. 받는 분 이름 · 번호는 서버가 회원 정보로 붙여요', '🔧 개발팀'],
+      ['데이터', '보관 · 파기', '선물을 보낸 날 주소 · 상세 주소를 지우고, 보낸 기록(날짜 · 처리한 사람)만 남겨요. 보내지 못해도 챌린지가 끝나고 30일 뒤 지워요', '🛠 11 · 10 법무'],
+      ['운영', '어드민', '선물 신청자 목록(교실 · 일반 구분) · 보낸 날 표시 · 주소 내려받기(권한 있는 운영자만)', '🛠 11']
+    ],
+    vars: [
+      ['상태', '주소 고르기 전', '주소 칸 "주소 찾기" 회색, 버튼 흐림', '-'],
+      ['상태', '신청 실패(2-7)', '버튼 위 빨간 두 줄. 적은 내용은 그대로', '01'],
+      ['글자 크기', '130 ~ 200%', '글자만 커지고 칸 높이가 따라 늘어요. 한 화면에 다 보여요', '01']
     ] },
   home: { id: 'T01', name: '오늘 화면 · 기본', depth: 'Depth 0 · 하단 탭 [오늘] · 위아래로 밀어 보는 목록 화면',
     chips: ['화면 ID T01 · 목록 오늘-1', '375 × 812 · 아래는 밀어서 봐요', '진입 : 앱을 열 때 · 하단 탭 [오늘] · 활동을 마치고 돌아올 때', '정책 04 오늘 탭', '이 화면 : 교실 회원 · 평일 · 보통날(첫날 아님)'],
@@ -9847,7 +9958,9 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
  *      if (st.onLock && !st.page && !st.sheet && st.tab === 'home' && st.perm && st.perm.step !== 'ok') return 'pstep'; // 36 · 34-3 (topKey 보다 먼저)
  *  [B] `if (st.page === 'on' && st.on) { ... }` 줄을 이렇게 바꿔요(sv0 → sv 묶음을 풀고, 24 · 19 · 21 을 나눔):
  *      if (st.page === 'on' && st.on) { var k = st.on.step; if (k === 'dong' && st.on.redo) return 'dongr'; if (k === 'apv' && st.on.app === 'pend') return 'apvw'; if (k === 'apv' && st.on.app === 'rej') return 'apvr'; return POL[k] ? k : null; }
- *  [C] `if (st.page === 'gm') return 'gm';` 앞에:  if (st.page === 'gm' && st.first && !st.first.fin && st.first.i === 0) return 'gm1';   // 28 (두뇌게임 탭은 그대로 gm)
+ *  [C] `if (st.page === 'gm') return 'gm';` 앞에:  if (st.page === 'chal') return 'chal';
+  if (st.page === 'gaddr') return 'gaddr';
+  if (st.page === 'gm' && st.first && !st.first.fin && st.first.i === 0) return 'gm1';   // 28 (두뇌게임 탭은 그대로 gm)
  *      `if (st.page === 'mind') return 'mind';` 앞에: if (st.page === 'mind' && st.first && !st.first.fin) return 'mind1';               // 33 (마음다루기 탭은 그대로 mind)
  *  ※ 36 · 34-3 은 지금 목록 setup 의 st.onLock 으로 구분해요. onLock 을 빼면 36 은 F20(fndcard) 표가 나와요.
  *  ※ 30 은 POL.hcon 이 생겨 `st.sheet && POL[st.sheet]` 로 저절로 'hcon'. 35 · 34-1 은 원래대로 'pnoti' · 'pstep'.
@@ -10295,6 +10408,16 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
     pol: ['건강 정보 동의를 거절하면 첫날은 2가지(게임 · 꽃나무)로 완료예요(정책 03 5-7).', '[오늘 화면으로 가기] 뒤 오늘 화면 위 고정 줄은 "오늘의 활동 2/2 완료"예요(12/1 김소리님).', '로그: first_day_complete(count: 2).'],
     act: [['[오늘 화면으로 가기]', '오늘 화면(2/2 완료) → 알림 권한 묻기', function () { var b = document.querySelector('#live .s-fin .onbt .btn'); if (b) b.click(); }]] };
 
+  /* ───────── 오늘-2 챌린지 상태 (12/7) ───────── */
+  DSUB['챌린지 · 오늘 채움'] = { par: '챌린지 화면', id: 'T02-a', what: '오늘 활동을 하나 마쳐 오늘 도장을 받은 상태', rows: [['.dzRow li.td', '달력 칸', '오늘', '진한 초록 면 + 흰 글자 "오늘"', '-', '-', 9], ['.chDoneT', '안내', '오늘 도장 받음', '버튼 자리에 체크 + "오늘 도장을 받았어요. 내일 또 만나요" 17 SemiBold 회색 · 가운데', '누를 수 없어요. 예전 [오늘은 채웠어요] 버튼은 뒤로 가기와 같은 일이라 글로 바꿈(12/7)', '-', 11]], pol: ['오늘 도장을 받았으면 버튼을 두지 않아요. 더 하고 싶으면 오늘 화면 · 두뇌활동 탭에서 해요(도장은 하루 1개).'] };
+  DSUB['챌린지 · 기간 안에 못 채움'] = { par: '챌린지 화면', id: 'T02-b', what: '남은 날을 매일 해도 필요한 날 수에 모자라는 상태', rows: [['.cdW8', '안내', '모자람', '남은 날 아래 빨간 15 "남은 N일 매일 해도 N일 모자라요"', '그래도 버튼은 그대로(도장은 계속 쌓이고 결과에 남아요)', '-', 6]], pol: ['모자라도 참여는 막지 않아요. 기간이 끝나면 "N일 했어요"로 남아요.'] };
+  DSUB['챌린지 · 중간에 가입'] = { par: '챌린지 화면', id: 'T02-c', what: '챌린지 기간 중간(10일)에 가입한 일반 회원', rows: [['.dzRow li.pre', '달력 칸', '가입 전', '연한 회색 글자, 면 없음. 화면 읽기 "가입 전"', '못 한 날로 세지 않고 범례에도 "못 한 날"이 없어요(가입 뒤 못 한 날이 생기면 나와요)', '-', 9]], pol: ['가입한 날부터 셈해요. 필요한 날 수는 그대로라 남은 기간이 짧으면 2-2 안내가 나올 수 있어요.'] };
+  DSUB['챌린지 · 다 채움 (교실)'] = { par: '챌린지 화면', id: 'T02-d', what: '필요한 날 수를 다 채운 교실 회원', rows: [['.cdH.full', '머리', '축하', '색종이(열릴 때 한 번, 움직임 줄이기면 없음) + 초록 체크 메달 + "칭찬 도장을 다 모았어요!" 24 Bold + "치매 극복의 날 챌린지 5일을 해냈어요" · 가운데', '-', '-', 4], ['.chcta .btn.p', '버튼', '선물 받기', '초록 주요 버튼. 교실 회원은 누르면 바로 신청(2-5), 일반 회원은 받을 곳 적기(2-6)', '두 번 눌러도 한 번만. 신청은 끝난 뒤 7일까지', '로그 challenge_gift_request(member)', 11]], pol: ['다 채운 뒤에도 도장은 그날그날 쌓여요(숫자는 5/5 그대로).'], act: [['[선물 받기]', '선물 신청 마침(2-5)', function () { var b = document.querySelector('#live [data-act=chgift]'); if (b) b.click(); }]] };
+  DSUB['챌린지 · 선물 신청 마침 (교실)'] = { par: '챌린지 화면', id: 'T02-e', what: '교실 회원이 [선물 받기]를 누른 뒤', rows: [['.cdH.full', '머리', '신청 마침', '"선물 신청을 마쳤어요" + "보건소에서 연락드리고 교실에서 드려요"', '토스트는 띄우지 않아요(화면이 바뀌어 알 수 있어요). 버튼 없음', '-', 4]], pol: ['교실 회원 선물은 보건소가 신청자 목록(어드민)을 보고 연락해 교실에서 드려요. 주소는 받지 않아요(12/7 김소리님).'] };
+  DSUB['챌린지 · 받을 곳 적기 (일반)'] = { par: '챌린지 화면', id: 'T02-f', kind: '다음 화면', what: '일반 회원이 [선물 받기]를 누르면 열리는 받을 곳 적기(T02-A). 디스크립션은 위 표가 이 화면 기준이에요', rows: [], pol: ['디스크립션 · 정책은 T02-A 표를 봐요.'] };
+  DSUB['받을 곳 · 신청 실패'] = { par: '챌린지 · 받을 곳 적기 (일반)', id: 'T02-g', what: '[선물 신청하기]를 눌렀는데 보내지 못한 상태(인터넷 끊김 · 서버 문제)', rows: [['.gaEr', '오류 문구', '신청 실패', '버튼 바로 위 빨간 두 줄 "잠시 문제가 생겼어요. / 조금 뒤에 다시 눌러 주세요" 17', '적은 주소 · 체크는 그대로. 다시 누르면 다시 보내요', '화면 읽기 바로 읽기', 8]], pol: ['01 버튼 실패 문구와 같아요. 토스트로 대신하지 않아요.'] };
+  DSUB['챌린지 · 선물 신청 마침 (일반)'] = { par: '챌린지 화면', id: 'T02-h', what: '일반 회원이 주소를 보낸 뒤', rows: [['.cdH.full', '머리', '신청 마침', '"선물 신청을 마쳤어요" + "적어 주신 주소로 2주 안에 보내 드려요"', '버튼 없음. 주소는 보낸 날 지워요', '-', 4]], pol: ['보내는 데 2주 안쪽(운영팀이 어드민 신청자 목록에서 처리).'] };
+  DSUB['챌린지 · 기간 끝남'] = { par: '챌린지 화면', id: 'T02-i', what: '끝난 다음 날부터 7일 동안 보이는 화면', rows: [['.cdH.end', '머리', '끝남', '"챌린지 기간이 끝났어요" 24 Bold 회색 + "5일 중 N일 했어요. 다음 챌린지에서 또 만나요"', '버튼 없음(뒤로 가기만). 다 채운 분은 이 기간에도 [선물 받기]가 보여요', '-', 4]], pol: ['7일이 지나면 배너 · 화면이 사라지고 행사 알림을 눌러도 "지금은 볼 수 없는 알림이에요" 토스트(16 알림).'] };
   /* ───────── 오늘-1 이어서 하기 (12/7 김소리님) ───────── */
   DSUB['이어서 하기 · 1개 끝'] = { par: '기본 화면', id: 'T01-a', what: '보통날 오늘 화면에서 [시작하기]를 누르고 첫 활동(두뇌게임)을 결과까지 마친 순간. 남은 활동이 있어 바로 다음 활동으로 이어져요',
     rows: [
@@ -10673,7 +10796,7 @@ var SAME = {
 function dsSame() { var c = dsCur(); if (c.sub || !SAME[c.nm]) return null; var m = SAME[c.nm], B = DESC[m[1]]; if (!B) return null; var q = [].find.call(document.querySelectorAll('#fbScreens .sc'), function (x) { return x.dataset.nm === m[0]; }); if (!q) return null; return { nm: m[0], no: q.dataset.no, B: B, what: m[2] }; }
 function dsDiff(rows, base, f) { var J = function (r) { return JSON.stringify(r.slice(0, f)); }, H = {}; base.forEach(function (r) { H[J(r)] = 1; }); return rows.filter(function (r) { return !H[J(r)]; }); }
 function dsParent() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-pressed="true"]'), p = b; /* 12/1: 상태 화면이 다른 번호 화면의 변형이면 DSUB.par로 지정(예: 14-1은 13번 교실 안내 화면) */ var S0 = b && DSUB[b.dataset.nm]; if (S0 && S0.par) { var q = [].find.call(document.querySelectorAll('#fbScreens .sc'), function (x) { return x.dataset.nm === S0.par; }); if (q) return { nm: q.dataset.nm, no: q.dataset.no }; } while (p && (p = p.previousElementSibling)) { if (p.classList.contains('sc') && !p.classList.contains('sub')) return { nm: p.dataset.nm, no: p.dataset.no }; } return {}; }
-function dsRows(k) { var D = DESC[k], c = dsCur(); if (c.sub && OSONLY[c.nm] && OSONLY[c.nm] !== ctl.os) return []; var S = c.sub && DSUB[c.nm], R = S ? S.rows.slice() : D.rows.map(function (r, i) { return r.concat([i + 1]); }), Q = !S && dsSame(); if (Q) R = dsDiff(R, Q.B.rows, 6); var L = document.getElementById('live'), t = L && L.querySelector('.toast');
+function dsRows(k) { var D = DESC[k], c = dsCur(); if (c.sub && OSONLY[c.nm] && OSONLY[c.nm] !== ctl.os) return []; var S = c.sub && DSUB[c.nm] && DSUB[c.nm].kind !== '다음 화면' ? DSUB[c.nm] : null, R = S ? S.rows.slice() : D.rows.map(function (r, i) { return r.concat([i + 1]); }), Q = !S && dsSame(); if (Q) R = dsDiff(R, Q.B.rows, 6); var L = document.getElementById('live'), t = L && L.querySelector('.toast');
   if (t) R.push(['.toast', '토스트', '알림 토스트', '"' + edTxt(t).trim().replace(/\s*\n\s*/g, ' / ') + '" 17 Medium · 흰 글자 · 바탕 --gray-900 · 모서리 끝까지 둥글게 · 4초 뒤 사라짐. 자리: 하단 버튼 위 12. 읽어야 하는 글(제목 · 설명 · 작은 표시 · 도움말 · 오류)과 겹치면 그 글 위 12, 그림 위에는 겹쳐도 됨', '버튼 없음. 누르지 않아도 사라지고, 다른 화면으로 가면 바로 사라짐', '정책 01 토스트(4초)', D.rows.length + 1]); return R; }
 function descKey() { var k = polKey(); return k && DESC[k] ? k : null; }
 function descMarks() {
@@ -10803,7 +10926,7 @@ document.addEventListener('click', function (ev) { if (!DEMO.on) return; var t =
   window.mbDemo = { start: dmStart, end: dmEnd, next: function () { var r = dmNext(); return r[0]; } };
 })();
 function dsEsc(t) { return String(t); }
-function descTable() { var k = descKey(); if (!k) return ''; var D = DESC[k], c = dsCur(), S = c.sub && DSUB[c.nm], P = S ? dsParent() : null, osx = S && OSONLY[c.nm] && OSONLY[c.nm] !== ctl.os, Q = !S && dsSame();
+function descTable() { var k = descKey(); if (!k) return ''; var D = DESC[k], c = dsCur(), S = c.sub && DSUB[c.nm] && DSUB[c.nm].kind !== '다음 화면' ? DSUB[c.nm] : null, P = S ? dsParent() : null, osx = S && OSONLY[c.nm] && OSONLY[c.nm] !== ctl.os, Q = !S && dsSame();
   var tb = function (cap, head, rows, cls) { return (cap ? '<div class="dsCap">' + cap + '</div>' : '') + '<table class="dsTb ' + cls + '"><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table>'; };
   if (Q) { var qr = dsRows(k), qf = dsDiff(D.flow || [], Q.B.flow || [], 4), qv = dsDiff(D.vars || [], Q.B.vars || [], 4); return '<div class="dsHd sub"><div><small>' + D.id + ' · ' + c.no + '</small><b>' + D.name + '</b></div><span>' + Q.no + '번 ' + Q.nm + jwa(Q.nm) + ' 같은 화면</span></div>' + '<div class="dsChips"><span>화면 ID ' + D.id + '</span><span>' + Q.what + '</span><span class="pol">' + Q.no + '번 화면과 다른 곳만 보여요</span><button type="button" class="dsBtn" data-gobase="' + Q.nm + '">' + Q.no + '번 전체 보기</button><button type="button" class="dsBtn' + (DESC_ON ? '' : ' off') + '" data-desc>' + (DESC_ON ? '화면 번호 숨기기' : '화면 번호 보기') + '</button></div>' +
       (qr.length ? tb('', ['No', '구분', '명칭', '설명 / 상태 처리', '예외 · 정책', '비고'], qr.map(function (r) { return '<tr data-dn="' + r[6] + '"><td class="no">' + r[6] + '</td><td class="kd">' + r[1] + '</td><td class="nm"><small>' + D.id + '-' + String(r[6]).padStart(2, '0') + '</small>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td><td>' + r[5] + '</td></tr>'; }).join(''), 't1') : '<p class="dsSubN">화면 요소는 ' + Q.no + '번과 모두 같아요. 다른 것은 위 회색 칸에 적은 상태뿐이에요.</p>') +
@@ -10821,7 +10944,7 @@ function dsBoxUpd() { var b = document.getElementById('dsBox'); if (!b) return; 
     b.addEventListener('click', function (e) { var gb = e.target.closest('[data-gobase]'); if (gb) { var q = [].find.call(document.querySelectorAll('#fbScreens .sc'), function (x) { return x.dataset.nm === gb.dataset.gobase; }); if (q) q.click(); return; } if (e.target.closest('[data-desc]')) { DESC_ON = !DESC_ON; dsBoxUpd(); descMarks(); return; } var tr = e.target.closest('[data-dn]'); if (tr) { var m = document.querySelector('#live .dsN[data-n="' + tr.dataset.dn + '"]'); if (m) { m.classList.remove('fl'); void m.offsetWidth; m.classList.add('fl'); document.getElementById('phone').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } } }); }
   var h = descTable(); if (b.dataset.h !== h) { b.innerHTML = h; b.dataset.h = h; } b.hidden = !h; }
 function descHTML() { return ''; }
-function polHTML() { var k = polKey(), P = k && POL[k]; if (!P) return ''; var c = typeof dsCur === 'function' ? dsCur() : {}, S = c.sub && DSUB[c.nm];
+function polHTML() { var k = polKey(), P = k && POL[k]; if (!P) return ''; var c = typeof dsCur === 'function' ? dsCur() : {}, S = c.sub && DSUB[c.nm] && DSUB[c.nm].kind !== '다음 화면' ? DSUB[c.nm] : null;
   if (S) { var pr = dsParent(); return '<h3 class="rh">이 화면 · ' + P[0] + ' └ ' + c.nm + '</h3><p class="subP">' + c.no + ' 화면은 ' + pr.no + '번 ' + pr.nm + '의 ' + (S.kind ? S.kind + (jwa(S.kind) === '과' ? '이라' : '라') : '상태 화면이라') + ' 이 ' + (S.kind ? '알림' : '상태') + '에만 해당하는 정책만 보여요.</p>' + (S.pol && S.pol.length ? '<ul class="polL">' + S.pol.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') + '<button type="button" class="subGo" data-subgo="' + pr.nm + '">나머지 정책은 ' + pr.no + '번 ' + pr.nm + jwa(pr.nm) + ' 같아요 · ' + pr.no + '번으로 가기 ›</button>'; } var d = descHTML(); return '<h3 class="rh">이 화면 · ' + P[0] + '</h3>' + d + '<details class="polD"' + (POL_OPEN ? ' open' : '') + '><summary>이 화면 정책 <span>' + P[1].length + '가지</span></summary><ul class="polL">' + P[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></details><a class="polA" href="https://app.notion.com/p/4229051affec81c7bf2df3911ddafca5" target="_blank" rel="noopener">노션 정책서 보기 ›</a>'; }
 function draw(changed) {
   (function () { var v = (ctl.ab && ctl.ab.mgTh) || 'E'; MG.forEach(function (m) { IMG['g-mg-' + m[0]] = 'cur/mg/' + m[0] + (v === 'A' ? '' : '_' + v.toLowerCase()) + '.jpg?v=10'; }); })();
@@ -10846,7 +10969,7 @@ function draw(changed) {
   $('tierSeg').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tier === ctl.tier); });
   $('c-applied').disabled = ctl.tier !== 'break'; $('c-applied').checked = ctl.applied;
   renderABList(); $('abList').querySelectorAll('button[data-k]').forEach(function (b) { b.setAttribute('aria-pressed', ctl.ab[b.dataset.k] === b.dataset.v); });
-  renderVotes(); mountLot(); attachView(); fitText(); ohFix(); sheetFit(); requestAnimationFrame(sheetFit);
+  renderVotes(); mountLot(); attachView(); fitText(); ohFix(); sheetFit(); viewFit(); requestAnimationFrame(function () { sheetFit(); viewFit(); });
   $('nowNote').textContent = { class: '진행 중: 탭 4개 모두 열림. 맨 위는 공지(닫기 가능).', break: ctl.applied ? '쉬는 기간 · 4기 신청함: 맨 위 4기 신청 배너가 없어져요(3기 리포트 배너는 리뉴얼 때 없앰, 12/1 김소리님).' : '쉬는 기간: 맨 위 4기 신청 배너. 화면 안에는 신청 버튼 없이 “배너에서 할 수 있어요” 안내만. 기록은 3기 최종 순위가 멈춘 채로 보여요.', free: '일반: 맨 위는 교실 안내(닫기 가능). 기록 · 두뇌활동은 잠금, 교실 알아보기로 이어져요.' }[ctl.tier];
 }
 function placeToast() { var L = document.getElementById('live'); if (!L) return; var T = L.querySelector(':scope > .toast, .toast'); if (!T) return; var lr = L.getBoundingClientRect(), sc = lr.height / L.offsetHeight || 1, top = Infinity; var CO = L.querySelector('.coach .coIn'); if (CO) { var cy = (CO.getBoundingClientRect().bottom - lr.top) / sc + 12, th = T.offsetHeight || 56; if (cy + th <= L.offsetHeight - 12) { T.style.setProperty('top', cy + 'px', 'important'); T.style.setProperty('bottom', 'auto', 'important'); } else { T.style.setProperty('top', 'auto', 'important'); T.style.setProperty('bottom', '12px', 'important'); } return; }
@@ -11117,7 +11240,10 @@ function act(el) {
     case 'notiset': return closeSheet(function () { toast('휴대폰 설정 화면이 열려요'); draw(); }); /* 32-2: 휴대폰 알림 설정을 여는 대신(프로토타입) */
     case 'onfin': ctl.tier = d.t; st.on = null; st.page = null; st.tab = 'home'; anim = 'enter-fade'; return draw(true);
     case 'chal': return goPage('chal');
-    case 'chgift': st.chGot = true; return toast('선물 받기를 신청했어요. 보건소에서 연락드려요');
+    case 'gafind': st.ga = st.ga || {}; st.ga.addr = '인천 남동구 구월남로 232'; st.ga.err = false; return draw(); /* 실제 앱: 주소 검색 화면(우편번호 서비스)을 열고 고른 주소를 채워요 */
+    case 'gaopen': st.back = st.page; st.gaFrom = 'wk'; anim = 'enter-push'; st.page = 'gaddr'; st.ga = { addr: '', det: '', ok: false, sending: false }; return draw(true);
+    case 'gasend': var gd = document.getElementById('gaDet'); st.ga = st.ga || {}; if (gd) st.ga.det = gd.value; if (!st.ga.addr || st.ga.sending) return; st.ga.sending = true; st.ga.err = false; draw(); setTimeout(function () { if (!st.ga) return; st.ga.sending = false; if (st.failSim === 'gaddr') { st.ga.err = true; return draw(); } if (st.gaFrom === 'wk') { st.wkGot = true; st.page = st.back || 'wk'; } else { st.chGot = true; st.page = 'chal'; } st.gaFrom = ''; anim = 'enter-back'; draw(true); }, 900); return;
+    case 'chgift': if (ctl.tier !== 'class') { st.back = st.page; anim = 'enter-push'; st.page = 'gaddr'; st.ga = { addr: '', det: '', ok: false, sending: false }; return draw(true); } st.chGot = true; return draw(true); /* 12/7 김소리님: 교실 회원은 신청만(보건소가 연락 · 교실에서 전달), 일반 회원은 받을 곳 적기. 화면이 바뀌어 알 수 있어 토스트 없음 */
     case 'noti': st.notiSeen = true; return goPage('noti');
     case 'apvgo': /* 12/1 김소리님: 누른 순간의 상태로 길을 정해요. 되돌려진 승인이면 신청 정보(확인 중), 축하를 이미 봤으면 오늘 화면만 */ if (st.apvUndo) { var fN = st.page === 'noti' ? 'list' : 'push'; st.page = 'on'; st.on = { step: 'apv', app: 'pend', ph: '01012342222', code: '', fromNoti: fN }; anim = 'enter-push'; return draw(true); } ctl.tier = 'class'; st.app = 'class'; st.page = null; st.ntScene = null; goTab('home'); if (!st.apvSeen) { st.apvNote = true; st.apvSeen = true; } return draw();
     case 'opengo': /* 12/1 김소리님: 교실 개설 알림 → 그 구 교실 안내 화면에서 바로 신청. 이미 신청 중이면 신청 정보, 교실 회원이면 오늘 화면 */ if (ctl.tier === 'class' || st.app === 'class') { st.page = null; goTab('home'); return draw(); } if (st.app === 'pend') { var fN = st.page === 'noti' ? 'list' : 'push'; st.page = 'on'; st.on = { step: 'apv', app: 'pend', ph: '01012342222', code: '', fromNoti: fN }; anim = 'enter-push'; return draw(true); } if (st.res && st.res.gu && !st.openClosed) return act({ dataset: { act: 'ndre' } }); return act({ dataset: { act: 'ci' } });
@@ -11298,7 +11424,7 @@ var REVIEW = { tab: 'home', now: 4, done: { home: [0, 1, 2, 3], on: [0, 1, 2, 3,
 /* 2026-11-25 연관 화면(같은 화면의 예외 · 상태)은 바로 위 기본 화면 아래에 └ 로 묶어 보여요 */
 var OSONLY = { '뒤로 가기 1번': 'android', '걸음 권한 거부': 'android', '아이폰 · 걸음 수 0': 'ios' }; /* 한 OS에만 있는 상태: 목록에는 늘 보이고, 다른 OS를 고르면 휴대폰 화면에서만 그 상태가 빠져요 */
 var GONE = {}; /* 12/3 김소리님: 28번 빈 자리도 없애고 뒤 번호를 당김(29 → 28 … 35 → 34) */ /* 12/3: 없앤 화면도 번호 자리는 남겨 뒤 번호가 노션 · 디스크립션과 어긋나지 않게 */
-var SUBN = {}; ['이어서 하기 · 1개 끝', '이어서 하기 · 2개 끝', '이어서 하기 · 다 했어요', '알림 목록 · 알림 열기 실패', 'NT-ACT 오늘의 활동', 'NT-PRG 이번 주 교실 프로그램', 'NT-RPL 보건소 답장', 'NT-APV 교실 승인', 'NT-REJ 교실 반려', 'NT-TST 자가진단 차례', 'NT-OPN 교실 개설', 'NT-EVT 행사 시작', '푸시 · 되돌린 승인', '걸음 연결 안내 시트', '휴대폰 걸음 권한 창', '걸음 권한 거부', '아이폰 · 걸음 수 0', '알림 권한 · 설정 열기', '인터넷 없음 · 다시 시도 중', '인터넷 없음 · 또 실패', '스토어 열기 실패', '뒤로 가기 1번', '번호 010 다시 입력', '문자 보내기 실패', '인증 틀림', '인증 5번 틀림', '인증 시간 끝남', '문자 자동 입력', '확인 중 인터넷 끊김', '이름 1글자', '이름 10자 가득', '이름 쓰는 중 · 끝 글자', '이름 오류 · 자음만', '이름 오류 · 숫자', '태어난 해 · 만 14세 미만', '태어난 해 · 1900년 전', '동네 목록 시트', '동네 · 시·군·구 차례', '동네 · 구가 있는 시', '동네 · 읍·면·동 차례', '동네 · 다 고름 (교실 있음)', '동네 · 다 고름 (교실 없음)', '동네 · 목록 불러오기 실패', '동의 시트 · 약관 보기', '동의 시트 · 가입하는 중', '동의 시트 · 가입 실패', '교실 안내 · 신청하는 중', '교실 안내 · 신청 실패', '교실 안내 · 오늘 화면에서 다시', '첫 게임 · 결과 저장 실패', '첫 게임 · 연습', '첫 게임 · 멈춤', '첫 게임 · 결과', '기억 설문 안내 · 동의 저장 실패', '꽃나무 · 저장 실패', '신청 정보 · 시작 실패', '동네 저장 실패', '설문 저장 실패', '휴대폰 알림 권한 창', '오늘 화면 · 기존 교실 회원 · 걸음 권한 없음', '오늘 화면 · 기존 교실 회원 · 4기 시작 뒤', '신청 정보 · 보건소 전화 시트', '알림 목록 · 비어 있음', '알림 목록 · 알림 꺼짐', '알림 목록 · 첫날', '알림 목록 · 다음 날', '알림 목록 · 승인된 날', '알림 목록 · 반려된 날', '알림 목록 · 교실이 생긴 날', '알림 목록 · 모두 읽음', '알림 목록 · 불러오기 실패', '알림 목록 · 일반 회원', '푸시 · 오늘의 활동', '푸시 · 보건소 답장', '푸시 · 답장 여러 개', '푸시 · 교실 승인', '푸시 · 교실 신청 반려', '푸시 · 자가진단 차례', '푸시 · 이번 주 교실 프로그램', '푸시 · 교실 개설'].forEach(function (n) { SUBN[n] = 1; });
+var SUBN = {}; ['챌린지 · 오늘 채움', '챌린지 · 기간 안에 못 채움', '챌린지 · 중간에 가입', '챌린지 · 다 채움 (교실)', '챌린지 · 선물 신청 마침 (교실)', '챌린지 · 받을 곳 적기 (일반)', '받을 곳 · 신청 실패', '챌린지 · 선물 신청 마침 (일반)', '챌린지 · 기간 끝남', '이어서 하기 · 1개 끝', '이어서 하기 · 2개 끝', '이어서 하기 · 다 했어요', '알림 목록 · 알림 열기 실패', 'NT-ACT 오늘의 활동', 'NT-PRG 이번 주 교실 프로그램', 'NT-RPL 보건소 답장', 'NT-APV 교실 승인', 'NT-REJ 교실 반려', 'NT-TST 자가진단 차례', 'NT-OPN 교실 개설', 'NT-EVT 행사 시작', '푸시 · 되돌린 승인', '걸음 연결 안내 시트', '휴대폰 걸음 권한 창', '걸음 권한 거부', '아이폰 · 걸음 수 0', '알림 권한 · 설정 열기', '인터넷 없음 · 다시 시도 중', '인터넷 없음 · 또 실패', '스토어 열기 실패', '뒤로 가기 1번', '번호 010 다시 입력', '문자 보내기 실패', '인증 틀림', '인증 5번 틀림', '인증 시간 끝남', '문자 자동 입력', '확인 중 인터넷 끊김', '이름 1글자', '이름 10자 가득', '이름 쓰는 중 · 끝 글자', '이름 오류 · 자음만', '이름 오류 · 숫자', '태어난 해 · 만 14세 미만', '태어난 해 · 1900년 전', '동네 목록 시트', '동네 · 시·군·구 차례', '동네 · 구가 있는 시', '동네 · 읍·면·동 차례', '동네 · 다 고름 (교실 있음)', '동네 · 다 고름 (교실 없음)', '동네 · 목록 불러오기 실패', '동의 시트 · 약관 보기', '동의 시트 · 가입하는 중', '동의 시트 · 가입 실패', '교실 안내 · 신청하는 중', '교실 안내 · 신청 실패', '교실 안내 · 오늘 화면에서 다시', '첫 게임 · 결과 저장 실패', '첫 게임 · 연습', '첫 게임 · 멈춤', '첫 게임 · 결과', '기억 설문 안내 · 동의 저장 실패', '꽃나무 · 저장 실패', '신청 정보 · 시작 실패', '동네 저장 실패', '설문 저장 실패', '휴대폰 알림 권한 창', '오늘 화면 · 기존 교실 회원 · 걸음 권한 없음', '오늘 화면 · 기존 교실 회원 · 4기 시작 뒤', '신청 정보 · 보건소 전화 시트', '알림 목록 · 비어 있음', '알림 목록 · 알림 꺼짐', '알림 목록 · 첫날', '알림 목록 · 다음 날', '알림 목록 · 승인된 날', '알림 목록 · 반려된 날', '알림 목록 · 교실이 생긴 날', '알림 목록 · 모두 읽음', '알림 목록 · 불러오기 실패', '알림 목록 · 일반 회원', '푸시 · 오늘의 활동', '푸시 · 보건소 답장', '푸시 · 답장 여러 개', '푸시 · 교실 승인', '푸시 · 교실 신청 반려', '푸시 · 자가진단 차례', '푸시 · 이번 주 교실 프로그램', '푸시 · 교실 개설'].forEach(function (n) { SUBN[n] = 1; });
 function rvCls(t, i) { return t === REVIEW.tab && i === REVIEW.now ? ' rvNow' : (REVIEW.done[t] || []).indexOf(i) >= 0 ? ' rvDone' : ''; }
 function rvTag(t, i) { return t === REVIEW.tab && i === REVIEW.now ? '<em class="rvT">점검 중</em>' : (REVIEW.done[t] || []).indexOf(i) >= 0 ? '<em class="rvT ok">✓ 점검</em>' : ''; }
 var CUI = null, CUR_COMBO = null, CM_DRAFT = null;
@@ -11365,7 +11491,7 @@ draw(true); fit();
 (function () {
   var EPART = '허리', FT = [['on', '첫 실행'], ['home', '오늘'], ['perf', '기록'], ['more', '두뇌활동'], ['me', '내정보'], ['nt', '알림'], ['mind', '마음다루기 6종류'], ['ex', '운동 4종류'], ['gm', '두뇌게임'], ['wk', '주말 운동회']], FTAB = 'home', FSEL = null;
   function nextId() { var n = ACT.filter(function (a) { return st.done.indexOf(a.id) < 0; })[0]; return (n || ACT[0]).id; }
-  function base(t, tier) { st.chain = null; /* 12/7: 이어서 하기 상태가 다른 목록 화면으로 남지 않게 */ st.pushHd = false; st.updErr = 0; st.saving = null; st.saveErr = null; st.failSim = null; st.legacy = false; st.ohPicked = false; st.ntOpenFail = false; st.ntOpening = null; st.apvSeen = false; st.apvUndo = false; st.evEnded = false; st.evGone = false; st.ntLoad = false; st.toast = null; st.noticeClosed = false; st.chalClosed = false; st.ntEmpty = false; st.ntRead = null; st.ntErr = false; st.ntScene = null; st.pushK = null; clearPush(); st.appReq = null; if (tier && ctl.tier !== tier) { ctl.tier = tier; if (tier !== 'break') ctl.applied = false; st = clone(BASE); } anim = 'enter-fade'; st.page = null; st.sheet = null; st.mon0 = false; st.apvNote = false; st.wkTry = 0; st.dry = false; st.tie = false; st.hcon = false; st.hshare = false; st.notiOff = false; st.apvWait = false; st.ntPick = null; st.hconNo = false; st.svKeep = null; st.svOld = false; st.wkSun = false; st.wkend = false; st.wkSat = false; st.wkx = null; st.wk = null; st.wkBest = null; st.wkJoin = false; st.tab = t; st.coach = null; st.first = null; st.firstDay = null; st.perm = null; st.net = 0; st.upd = 0; st.onLock = 0; st.res = null; st.app = null; st.coachUpd = 0; }
+  function base(t, tier) { st.chain = null; st.chSt = null; st.chGot = false; st.ga = null; st.gaFrom = ''; st.wkGot = false; /* 12/7: 이어서 하기 상태가 다른 목록 화면으로 남지 않게 */ st.pushHd = false; st.updErr = 0; st.saving = null; st.saveErr = null; st.failSim = null; st.legacy = false; st.ohPicked = false; st.ntOpenFail = false; st.ntOpening = null; st.apvSeen = false; st.apvUndo = false; st.evEnded = false; st.evGone = false; st.ntLoad = false; st.toast = null; st.noticeClosed = false; st.chalClosed = false; st.ntEmpty = false; st.ntRead = null; st.ntErr = false; st.ntScene = null; st.pushK = null; clearPush(); st.appReq = null; if (tier && ctl.tier !== tier) { ctl.tier = tier; if (tier !== 'break') ctl.applied = false; st = clone(BASE); } anim = 'enter-fade'; st.page = null; st.sheet = null; st.mon0 = false; st.apvNote = false; st.wkTry = 0; st.dry = false; st.tie = false; st.hcon = false; st.hshare = false; st.notiOff = false; st.apvWait = false; st.ntPick = null; st.hconNo = false; st.svKeep = null; st.svOld = false; st.wkSun = false; st.wkend = false; st.wkSat = false; st.wkx = null; st.wk = null; st.wkBest = null; st.wkJoin = false; st.tab = t; st.coach = null; st.first = null; st.firstDay = null; st.perm = null; st.net = 0; st.upd = 0; st.onLock = 0; st.res = null; st.app = null; st.coachUpd = 0; }
   var FLOWS = {
     on: [
       ['예전 앱 강제 업데이트', '예전 버전 앱', function () { base('home'); st.upd = 1; }, null, '공통 · 앱 열기와 인증'],
@@ -11529,6 +11655,15 @@ draw(true); fit();
       ['이어서 하기 · 2개 끝', '[이어서 하기] → 마음다루기 결과', function () { base('home'); st.done = ['game']; st.chain = true; st.page = 'mind'; st.fromAct = 'mind'; st.mind = { code: 'CARE00047', step: 0, b: mStepsB(mGet('CARE00047')).length - 1, ver: vv(), feel: null, memo: false }; anim = 'enter-push'; }],
       ['이어서 하기 · 다 했어요', '[이어서 하기] → 마지막 운동 결과', function () { base('home'); st.done = ['game', 'mind']; st.chain = true; st.page = 'ex'; st.fromAct = 'exercise'; st.ex = { code: EKINDS[0][0], step: 7, b: 7, cur: 0, ver: vv(), fb: null }; anim = 'enter-push'; }],
       ['챌린지 화면', '맨 위 행사 배너 누름', function () { base('home'); st.page = 'chal'; anim = 'enter-push'; }],
+      ['챌린지 · 오늘 채움', '오늘 활동을 하나 한 뒤', function () { base('home'); st.chSt = 'T'; st.page = 'chal'; }],
+      ['챌린지 · 기간 안에 못 채움', '남은 날을 다 해도 모자람', function () { base('home'); st.chSt = 'H'; st.page = 'chal'; }],
+      ['챌린지 · 중간에 가입', '챌린지 기간 중에 가입', function () { base('home', 'free'); st.chSt = 'J'; st.page = 'chal'; }],
+      ['챌린지 · 다 채움 (교실)', '5일 다 채움 · [선물 받기]', function () { base('home'); st.chSt = 'B'; st.page = 'chal'; }],
+      ['챌린지 · 선물 신청 마침 (교실)', '[선물 받기] 누른 뒤', function () { base('home'); st.chSt = 'G'; st.chGot = true; st.page = 'chal'; }],
+      ['챌린지 · 받을 곳 적기 (일반)', '일반 회원 [선물 받기]', function () { base('home', 'free'); st.chSt = 'B'; st.back = 'chal'; st.page = 'gaddr'; st.ga = { addr: '인천 남동구 구월남로 232', det: '101동 1001호', ok: true, sending: false }; }],
+      ['받을 곳 · 신청 실패', '[선물 신청하기]를 눌렀는데 못 보냄', function () { base('home', 'free'); st.chSt = 'B'; st.back = 'chal'; st.page = 'gaddr'; st.ga = { addr: '인천 남동구 구월남로 232', det: '101동 1001호', ok: true, sending: false, err: true }; }],
+      ['챌린지 · 선물 신청 마침 (일반)', '주소를 보낸 뒤', function () { base('home', 'free'); st.chSt = 'G'; st.chGot = true; st.page = 'chal'; }],
+      ['챌린지 · 기간 끝남', '끝난 날 다음 날부터 7일', function () { base('home'); st.chSt = 'C'; st.page = 'chal'; }],
       ['일반: 검사 전', '오늘의 활동에 기억 설문', function () { base('home', 'free'); st.qDone = []; st.qLater = []; st.done = []; st.justDone = null; st.bigHold = false; }],
       ['일반: 기억 설문 안내', '오늘의 활동에서', function () { base('home', 'free'); st.qDone = []; st.done = []; st.page = 'on'; st.on = { step: 'sv0', src: 'home' }; }],
       ['일반: 동의 거절 또는 설문 3일 안 함', '마음다루기로 돌아감 · 설문은 두뇌활동 탭에서', function () { base('home', 'free'); st.qDone = []; st.svOld = true; st.done = []; st.justDone = null; st.bigHold = false; }],
