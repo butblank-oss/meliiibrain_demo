@@ -2558,6 +2558,18 @@
 .dev .sGi { width: 40px; height: 40px; flex: none; } .dev .sGi svg { width: 40px; height: 40px; }
 .dev .sGoal b { display: block; font-size: calc(17px * (1 + (var(--fs) - 1) * .5)); font-weight: 700; color: var(--text); }
 .dev .sGoal small { display: block; font-size: calc(15px * (1 + (var(--fs) - 1) * .5)); color: var(--text-2); }
+.dev .sRow li { padding: 0 !important; margin: 0 !important; background: none !important; box-shadow: none !important; }
+.dev .sC { width: 40px; height: 40px; }
+.dev .sRow li.on .sC { filter: drop-shadow(0 2px 3px rgba(217,140,0,.25)); }
+.dev .sRow li.fut .sC { background: #F7F8F9; box-shadow: inset 0 0 0 1.5px #E1E5E9; }
+.dev .sRow li.miss .sC { background: #ECEEF1; box-shadow: none; }
+.dev .sRow li.td .sC { background: #EEF6F2; border: 2px dashed var(--primary, #265F4D); }
+.dev .sRow li .sTag { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); padding: 1px 6px; border-radius: 8px; background: #FF7A1A; color: #fff; font-style: normal; font-size: 11px; font-weight: 700; line-height: 15px; white-space: nowrap; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.dev .sGf { width: 40px; height: 40px; background: linear-gradient(160deg, #FFF3C4, #FFE08A); box-shadow: inset 0 0 0 2px #FFC83D, 0 2px 4px rgba(217,140,0,.2); }
+.dev .sGf svg { width: 24px; height: 24px; }
+.dev .sGf.on { background: radial-gradient(circle at 34% 28%, #FFE68F, #FFC93C 55%, #F4AA0E); }
+.dev .sTr { height: 12px; border-radius: 6px; }
+.dev .sTr i { border-radius: 6px; background: linear-gradient(90deg, #2F7A5E, #3E9A76); }
 .dev .chcta { position: sticky; bottom: 0; padding: 12px 20px 20px; background: var(--bg, #F2F4F6); box-shadow: 0 -12px 16px -8px rgba(242,244,246,1); z-index: 2; }
 .dev .chcta .btn { width: 100%; }
 .dev .chp.full .chb { background: linear-gradient(180deg, #F1FAF4, #fff) !important; }
@@ -7413,8 +7425,9 @@ function chalTexts(D) { var C = D.C;
       : '<button class="btn p" type="button" data-act="actsheet" data-id="' + ((ACT.filter(function (a) { return st.done.indexOf(a.id) < 0; })[0] || ACT[0]).id) + '">오늘 활동하고 채우기</button>' }; }
 /* 12/7 김소리님: 챌린지 달력을 출석 도장판처럼(카카오뱅크 출석체크 참고). 날짜 칸 = 도장 칸, 초록 그대로 + 금빛 도장, 오늘 도장은 쾅 찍히는 움직임. 4가지 시안(chalStp) */
 var STP_GIFT = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="13" width="22" height="15" rx="2.5" fill="#FFC83D"/><rect x="5" y="13" width="22" height="4" fill="#F0A81A"/><rect x="3.5" y="9" width="25" height="6" rx="2" fill="#FFB020"/><rect x="14" y="9" width="4" height="19" fill="#2F8F6B"/><path d="M16 9c-2.4-4.2-7.6-5-7.6-1.9 0 2.1 3.3 1.9 7.6 1.9zM16 9c2.4-4.2 7.6-5 7.6-1.9 0 2.1-3.3 1.9-7.6 1.9z" fill="#2F8F6B"/></svg>';
-var STP_CHK = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#FFC83D"/><circle cx="20" cy="20" r="19" fill="none" stroke="#D18700" stroke-width="2"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#E9A21A" stroke-width="1.6" stroke-dasharray="2.4 2.2"/><path d="M12.5 20.5l5 5 10-10.5" fill="none" stroke="#6B4400" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-var STP_STAR = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#FFC83D"/><circle cx="20" cy="20" r="19" fill="none" stroke="#D18700" stroke-width="2"/><path d="M20 9.5l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2L20 26l-6.4 3.4 1.2-7.2-5.2-5.1 7.2-1z" fill="#6B4400"/></svg>';
+var STP_BASE = '<defs><radialGradient id="stpG" cx="34%" cy="28%" r="78%"><stop offset="0" stop-color="#FFE68F"/><stop offset=".55" stop-color="#FFC93C"/><stop offset="1" stop-color="#F4AA0E"/></radialGradient></defs><circle cx="20" cy="21.4" r="18.4" fill="#D98C00"/><circle cx="20" cy="19.6" r="18.4" fill="url(#stpG)"/><circle cx="20" cy="19.6" r="14.4" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.3" stroke-dasharray="2 2.3"/><ellipse cx="13.2" cy="11.2" rx="5.2" ry="2.4" fill="#fff" opacity=".5" transform="rotate(-32 13.2 11.2)"/>';
+var STP_CHK = '<svg viewBox="0 0 40 41" aria-hidden="true">' + STP_BASE + '<path d="M12.8 20.4l4.9 4.9 9.6-10.2" fill="none" stroke="#7A4A00" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var STP_STAR = '<svg viewBox="0 0 40 41" aria-hidden="true">' + STP_BASE + '<g transform="translate(11.5 11) scale(.53)"><rect x="5" y="13" width="22" height="15" rx="2.5" fill="#fff"/><rect x="3.5" y="9" width="25" height="6" rx="2" fill="#fff"/><rect x="14" y="9" width="4" height="19" fill="#2F8F6B"/><path d="M16 9c-2.4-4.2-7.6-5-7.6-1.9 0 2.1 3.3 1.9 7.6 1.9zM16 9c2.4-4.2 7.6-5 7.6-1.9 0 2.1-3.3 1.9-7.6 1.9z" fill="#2F8F6B"/></g></svg>';
 function chalStp(D, C, v) {
   var wk = ['일', '월', '화', '수', '목', '금', '토'], head = '', rows = '', row = '', cnt = 0, k = 0;
   for (var h = 0; h < 7; h++) head += '<span>' + wk[new Date(2026, C.m - 1, C.d0 + h).getDay()] + '</span>';
@@ -7424,10 +7437,10 @@ function chalStp(D, C, v) {
     if (isD) nd++;
     var giftHere = isD && nd === C.need, wd = wk[new Date(2026, C.m - 1, dd).getDay()];
     var lab = C.m + '월 ' + dd + '일 ' + wd + '요일 ' + (isD ? '도장 받음' + (giftHere ? ', 선물 도장' : '') : pre ? '가입 전' : past ? '못 함' : isT ? '오늘, 아직 안 함' : '남은 날');
-    var pop = isD && isT && st.stampPop ? ' pop' : '';
+    var pop = (isD && isT && st.stampPop ? ' pop' : '') + (giftHere ? ' gft' : '');
     var mark = isD ? (v === 'B' ? '<span class="sMal">' + mal('cheer', 40) + '</span>' : (giftHere && v !== 'B' ? STP_STAR : STP_CHK)) : isT ? '<b>오늘</b>' : pre ? '' : '';
     var num = '<span class="sN">' + dd + '</span>';
-    row += '<li class="' + cls + (isT ? ' isT' : '') + pop + '" aria-label="' + lab + '"><span class="sC">' + (v === 'B' ? num + mark : (isD ? mark : '')) + '</span>' + (v === 'B' ? '' : '<span class="sL">' + (isT ? '오늘' : dd) + '</span>') + '</li>';
+    row += '<li class="' + cls + (isT ? ' isT' : '') + pop + '" aria-label="' + lab + '"><span class="sC">' + (v === 'B' ? num + mark : (isD ? mark : '')) + (giftHere && v !== 'B' ? '<em class="sTag" aria-hidden="true">선물</em>' : '') + '</span>' + (v === 'B' ? '' : '<span class="sL">' + (isT ? '오늘' : dd) + '</span>') + '</li>';
     cnt++; if (cnt % 7 === 0 || dd === D.end) { rows += '<ol class="sRow">' + row + '</ol>'; row = ''; }
   }
   var slots = '';
@@ -7477,10 +7490,10 @@ function chalHTML(s, c) {
       : D.ended ? '<div class="cdH end"><span class="chk">' + C.k + '</span><h2>챌린지 기간이 끝났어요</h2><p class="cdS">' + C.need + '일 중 ' + D.n + '일 했어요. 다음 챌린지에서 또 만나요</p></div>'
       : '<div class="cdH"><span class="chk">' + C.k + '</span><h2>' + C.name + '</h2></div>';
     var sum = '<div class="cdTop"><b class="cdNum">' + D.n + '<small>/' + C.need + '일</small></b><span class="cdTx">' + (D.full ? '다 채웠어요' : D.ended ? '기간이 끝났어요' : D.left + '일 남았어요 · 남은 기간 ' + D.daysLeft + '일') + '</span></div><div class="cdBar"><i style="width:' + pct + '%"></i></div>' + (D.hard ? '<em class="cdW8">남은 ' + D.daysLeft + '일 매일 해도 ' + (D.left - D.daysLeft) + '일 모자라요</em>' : '');
-    var sv2 = c.ab.chalStp || 'A'; if (sv2 !== 'E') { body = hero + chalStp(D, C, sv2); if (st.stampPop) setTimeout(function () { st.stampPop = false; }, 50); } else
+    var sv2 = c.ab.chalStp || 'D'; if (!/^[DE]$/.test(sv2)) sv2 = 'D'; if (sv2 !== 'E') { body = hero + chalStp(D, C, sv2); if (st.stampPop) setTimeout(function () { st.stampPop = false; }, 50); } else
     body = hero + '<div class="card cdB2">' + sum + '<p class="dzMo">' + C.m + '월</p><div class="dzCal">' + cal + '</div><div class="dzFt"><span class="dzLi"><i class="on"></i>한 날</span><span class="dzLi"><i class="td"></i>오늘</span>' + (D.done.filter(function (x) { return x < D.today; }).length < D.today - Math.max(C.d0, D.join || 0) ? '<span class="dzLi"><i class="miss"></i>못 한 날</span>' : '') + '<span class="dzRu">하루에 활동 1개만 해도 도장 1개 · ' + C.need + '개면 ' + C.gift + '</span></div></div>';
   }
-  return backBar('챌린지') + '<div class="chp v' + v + (v === 'D' ? ' st' + (c.ab.chalStp || 'A') : '') + (D.full ? ' full' : '') + '">' + body + '</div><div class="chcta">' + T.cta + '</div>';
+  return backBar('챌린지') + '<div class="chp v' + v + (v === 'D' ? ' st' + (/^[DE]$/.test(c.ab.chalStp || '') ? c.ab.chalStp : 'D') : '') + (D.full ? ' full' : '') + '">' + body + '</div><div class="chcta">' + T.cta + '</div>';
 }
 /* 12/7 오늘-2 점검(김소리님): 일반 회원 챌린지 선물 받을 곳 적기. 주말 운동회 [받을 곳 적기]도 같은 화면을 써요 */
 function gaddrHTML(s, c) { var g = s.ga || {}, can = !!g.addr, gw = s.gaFrom === 'wk' ? '상품' : '선물';
@@ -9032,7 +9045,7 @@ var AB = [
   ['ndBen', '교실 안내 · 좋은 점 3가지', '', '', 'A', '', [['A', '가로 3칸 타일 (아이콘 + 두 줄)'], ['B', '짧은 체크 목록 (카드 없이)'], ['C', '토스페이처럼 혜택 1·2·3 카드 + 티켓']]],
   ['svDes', '기억 설문 화면 결', '소개 화면 결', '홈 카드 결', 'A', '', [['A', '초록 그라데이션 + 설문 미리보기 카드 + 정보 칸 3개'], ['B', '회색 바탕 + 홈처럼 흰 카드 3장 (진행 단계 · 정보 · 3달 뒤 비교)']]],
   ['chalPg', '챌린지 화면 디자인', '도장판', '진행 막대', 'D', '', [['A', '도장판 · 동그라미 도장 + 기간 달력'], ['B', '진행 막대 · 큰 숫자 + 끝에 선물 (토스형)'], ['C', '길 따라가기 · 맬리가 칸을 건너 선물까지'], ['D', '달력 도장 · 기간 달력에 직접 도장']]],
-  ['chalStp', '챌린지 · 출석 도장 모양 (12/7)', '', '', 'A', '', [['A', '금빛 동그라미 도장 · 위에 도장 5칸 (카카오뱅크형)'], ['B', '맬리 얼굴 도장이 날짜 칸에 쾅 · 진행 막대 끝에 선물'], ['C', '출석 도장 카드 · 위는 도장 5칸, 아래는 날짜 도장 (쿠폰 모양)'], ['D', '동그라미 도장 + 맨 아래 선물 목표 칸'], ['E', '지금 모양 (초록 네모 칸)']]],
+  ['chalStp', '챌린지 · 출석 도장 모양 (12/7)', '', '', 'D', '', [['D', '진행 막대 + 금빛 동그라미 도장 + 선물 목표 칸 (12/7 김소리님)'], ['E', '예전 모양 (초록 네모 칸)']]],
   ['chalCf', '챌린지 조건 (예시)', '5일 (기간 12일)', '2주 중 10일', 'A', '', [['A', '5일 · 치매 극복의 날 (기간 12일)'], ['B', '2주 중 10일']]],
   ['chalSt', '챌린지 상태 (예시)', '진행 중', '다 채움', 'A', '', [['A', '진행 중 (오늘 아직)'], ['B', '다 채움 · 선물 받기'], ['C', '기간 끝남 · 못 채움']]],
   ['chal', '챌린지 배너', '지금 모양 (글자 두 줄)', '날짜 스티커 5개 + 선물', 'D', '', [['A', '지금 모양 (카드)'], ['B', '간단 한 줄 · 5일 진행 점 + 남은 날'], ['C', '배경에 흡수 · 글자 왼쪽 + 큰 그림 오른쪽'], ['D', '배경에 흡수 · 은은한 빛 + 색종이 장면']]],
@@ -9279,12 +9292,13 @@ var DESC = {
       ['.back .t', '제목', '챌린지', '17 SemiBold · 가운데', '-', '-'],
       ['.cdH .chk', '텍스트', '기간', '"9월 7일 ~ 18일" 15 Bold 진한 초록 · 왼쪽 24', '어드민에 넣은 시작일 ~ 끝날. 연도는 쓰지 않아요', '-'],
       ['.cdH h2', '제목', '챌린지 이름', '"치매 극복의 날 챌린지" 24 Bold · 왼쪽 24', '어드민 이름 그대로, 두 줄까지(넘치면 …)', '화면 읽기 제목(heading) · 화면이 열리면 여기부터'],
-      ['.cdNum', '숫자', '모은 도장', '"3/5일" 숫자 32 Bold 진한 초록 + "/5일" 17', '받은 도장 수 / 필요한 날 수. 필요한 날 수를 넘게 해도 숫자는 그대로(5/5)', '화면 읽기 "5일 중 3일"'],
-      ['.cdTx', '텍스트', '남은 날', '"2일 남았어요 · 남은 기간 5일" 16 SemiBold 회색', '남은 기간 = 오늘을 넣은 남은 날(오늘 도장을 받았으면 내일부터). 글자가 커지면 숫자 아래로 줄바꿈', '-'],
-      ['.cdBar', '막대', '진행 막대', '높이 8 · 진한 초록 채움(받은 도장 / 필요한 날 수)', '움직임 없음', '장식(화면 읽기 안 함)'],
+      ['.cdNum', '숫자', '모은 도장', '"3/5개" 숫자 32 Bold 진한 초록 + "/5개" 17', '받은 도장 수 / 필요한 도장 수. 더 받아도 숫자는 그대로(5/5)', '화면 읽기 "도장 5개 중 3개"'],
+      ['.cdTx', '텍스트', '남은 도장', '"2개 더 모으면 선물 · 남은 기간 5일" 16 SemiBold 회색. 다 모으면 "다 모았어요"', '남은 기간 = 오늘을 넣은 남은 날(오늘 도장을 받았으면 내일부터). 글자가 커지면 숫자 아래로 줄바꿈', '-'],
+      ['.sBar', '막대', '진행 막대 + 선물', '높이 12 · 모서리 6 · 진한 초록 채움(받은 도장 / 필요한 도장 수). 오른쪽 끝 선물 동그라미 40(연한 금빛 + 2D 선물 상자), 다 모으면 금빛으로 채워져요', '움직임 없음', '장식(화면 읽기 안 함)'],
       ['.dzMo', '텍스트', '달', '"9월" 15 회색', '기간이 두 달에 걸치면 달이 바뀌는 줄 위에 한 번 더', '-'],
-      ['.dzRow li', '달력 칸', '날짜', '한 줄 7칸(시작일 요일부터). 위 요일 15 · 아래 날짜 18, 칸 높이 52<br>한 날: 진한 초록 면 + 흰 글자 · 오늘(아직): 초록 테두리 + 요일 자리에 "오늘" · 못 한 날: 연한 회색 면 + 회색 글자 · 남은 날: 흰 칸 · 가입 전: 연한 글자', '도장은 하루(0시 ~ 24시)에 활동 1개 이상을 결과 화면까지 마치면 1개. 오늘의 활동 · 두뇌활동 탭 활동 모두 세요. 주말 운동회는 어드민 설정(기본 포함)', '화면 읽기 "9월 9일 수요일 못 함" 처럼 칸마다'],
-      ['.dzFt', '범례', '칸 뜻', '한 날 · 오늘 · 못 한 날(못 한 날이 있을 때만) 15 SemiBold + 아래 규칙 한 줄 "하루에 활동 1개만 해도 도장 1개 · 5개면 건강 선물" 15', '선물 이름은 어드민 값', '-'],
+      ['.sRow li', '도장 칸', '날짜 도장', '요일은 맨 위 한 줄(시작일 요일부터, 15). 한 줄 7칸, 칸마다 동그라미 40 + 아래 날짜 14(오늘은 "오늘" 진한 초록)<br>한 날: 금빛 동전 도장(아래 테 · 점선 안쪽 원 · 윤기) + 진한 갈색 체크 · 오늘(아직): 연한 초록 면 + 초록 점선 테두리 · 못 한 날: 회색 면 + 회색 날짜 · 남은 날: 아주 연한 회색 면 + 연한 테두리 · 가입 전: 빈 칸 + 연한 날짜<br>도장 수가 다 차는 날(5번째)은 도장 안에 선물 상자 + 위에 주황 "선물" 꼬리표<br>오늘 도장은 화면이 열릴 때 0.6초 동안 기울어진 채 커졌다가 찍히고 금빛 테가 한 번 퍼져요(쾅). 움직임 줄이기면 바로 찍힌 모습', '도장은 하루(0시 ~ 24시)에 활동 1개 이상을 결과 화면까지 마치면 1개. 오늘의 활동 · 두뇌활동 탭 활동 모두 세요. 주말 운동회는 어드민 설정(기본 포함)', '화면 읽기 "9월 9일 수요일 못 함" 처럼 칸마다'],
+      ['.sGoal', '안내 칸', '선물 목표', '연한 금빛 칸 · 모서리 16 · 2D 선물 상자 40 + "도장 5개면 건강 선물" 17 Bold + "하루에 활동 1개만 해도 도장 1개" 15', '선물 이름 · 개수는 어드민 값. 다 모으면 위 축하 영역이 대신해서 숨겨요', '-'],
+      ['.dzFt', '범례', '칸 뜻', '작은 금빛 도장 "도장 받은 날" · 점선 "오늘" · 회색 "못 한 날"(못 한 날이 있을 때만) 15 SemiBold', '-', '-'],
       ['.chcta .btn.p', '버튼', '오늘 활동하고 채우기', '초록 주요 버튼 18 · 높이 56 · 화면 맨 아래. 누르면 오늘의 활동 중 안 한 첫 활동 시작 화면, 마치면 남은 활동을 이어서 해요(오늘-1-1 ~ 1-3)', '오늘 도장을 받았으면 버튼 대신 "오늘 도장을 받았어요. 내일 또 만나요"(2-1). 이 화면의 초록 버튼은 하나', '로그 select_content(content_type, item_id, from: challenge)']
     ],
     flow: [
@@ -10516,9 +10530,9 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
     act: [['[오늘 화면으로 가기]', '오늘 화면(2/2 완료) → 알림 권한 묻기', function () { var b = document.querySelector('#live .s-fin .onbt .btn'); if (b) b.click(); }]] };
 
   /* ───────── 오늘-2 챌린지 상태 (12/7) ───────── */
-  DSUB['챌린지 · 오늘 채움'] = { par: '챌린지 화면', id: 'T02-a', what: '오늘 활동을 하나 마쳐 오늘 도장을 받은 상태', rows: [['.dzRow li.td', '달력 칸', '오늘', '진한 초록 면 + 흰 글자 "오늘"', '-', '-', 9], ['.chDoneT', '안내', '오늘 도장 받음', '버튼 자리에 체크 + "오늘 도장을 받았어요. 내일 또 만나요" 17 SemiBold 회색 · 가운데', '누를 수 없어요. 예전 [오늘은 채웠어요] 버튼은 뒤로 가기와 같은 일이라 글로 바꿈(12/7)', '-', 11]], pol: ['오늘 도장을 받았으면 버튼을 두지 않아요. 더 하고 싶으면 오늘 화면 · 두뇌활동 탭에서 해요(도장은 하루 1개).'] };
+  DSUB['챌린지 · 오늘 채움'] = { par: '챌린지 화면', id: 'T02-a', what: '오늘 활동을 하나 마쳐 오늘 도장을 받은 상태', rows: [['.sRow li.isT', '도장 칸', '오늘', '금빛 도장 + 아래 "오늘". 화면이 열릴 때 쾅 찍히는 움직임(0.6초, 움직임 줄이기면 없음)', '오늘 처음 연 한 번만 움직여요. 다시 열면 찍힌 모습 그대로', '-', 9], ['.chDoneT', '안내', '오늘 도장 받음', '버튼 자리에 체크 + "오늘 도장을 받았어요. 내일 또 만나요" 17 SemiBold 회색 · 가운데', '누를 수 없어요. 예전 [오늘은 채웠어요] 버튼은 뒤로 가기와 같은 일이라 글로 바꿈(12/7)', '-', 11]], pol: ['오늘 도장을 받았으면 버튼을 두지 않아요. 더 하고 싶으면 오늘 화면 · 두뇌활동 탭에서 해요(도장은 하루 1개).'] };
   DSUB['챌린지 · 기간 안에 못 채움'] = { par: '챌린지 화면', id: 'T02-b', what: '남은 날을 매일 해도 필요한 날 수에 모자라는 상태', rows: [['.cdW8', '안내', '모자람', '남은 날 아래 빨간 15 "남은 N일 매일 해도 N일 모자라요"', '그래도 버튼은 그대로(도장은 계속 쌓이고 결과에 남아요)', '-', 6]], pol: ['모자라도 참여는 막지 않아요. 기간이 끝나면 "N일 했어요"로 남아요.'] };
-  DSUB['챌린지 · 중간에 가입'] = { par: '챌린지 화면', id: 'T02-c', what: '챌린지 기간 중간(10일)에 가입한 일반 회원', rows: [['.dzRow li.pre', '달력 칸', '가입 전', '연한 회색 글자, 면 없음. 화면 읽기 "가입 전"', '못 한 날로 세지 않고 범례에도 "못 한 날"이 없어요(가입 뒤 못 한 날이 생기면 나와요)', '-', 9]], pol: ['가입한 날부터 셈해요. 필요한 날 수는 그대로라 남은 기간이 짧으면 2-2 안내가 나올 수 있어요.'] };
+  DSUB['챌린지 · 중간에 가입'] = { par: '챌린지 화면', id: 'T02-c', what: '챌린지 기간 중간(10일)에 가입한 일반 회원', rows: [['.sRow li.pre', '도장 칸', '가입 전', '빈 칸 + 연한 날짜, 동그라미 없음. 화면 읽기 "가입 전"', '못 한 날로 세지 않고 범례에도 "못 한 날"이 없어요(가입 뒤 못 한 날이 생기면 나와요)', '-', 9]], pol: ['가입한 날부터 셈해요. 필요한 날 수는 그대로라 남은 기간이 짧으면 2-2 안내가 나올 수 있어요.'] };
   DSUB['챌린지 · 다 채움 (교실)'] = { par: '챌린지 화면', id: 'T02-d', what: '필요한 날 수를 다 채운 교실 회원', rows: [['.cdH.full', '머리', '축하', '색종이(열릴 때 한 번, 움직임 줄이기면 없음) + 초록 체크 메달 + "칭찬 도장을 다 모았어요!" 24 Bold + "치매 극복의 날 챌린지 5일을 해냈어요" · 가운데', '-', '-', 4], ['.chcta .btn.p', '버튼', '선물 받기', '초록 주요 버튼. 교실 회원은 누르면 바로 신청(2-5), 일반 회원은 받을 곳 적기(2-6)', '두 번 눌러도 한 번만. 신청은 끝난 뒤 7일까지', '로그 challenge_gift_request(member)', 11]], pol: ['다 채운 뒤에도 도장은 그날그날 쌓여요(숫자는 5/5 그대로).'], act: [['[선물 받기]', '선물 신청 마침(2-5)', function () { var b = document.querySelector('#live [data-act=chgift]'); if (b) b.click(); }]] };
   DSUB['챌린지 · 선물 신청 마침 (교실)'] = { par: '챌린지 화면', id: 'T02-e', what: '교실 회원이 [선물 받기]를 누른 뒤', rows: [['.cdH.full', '머리', '신청 마침', '"선물 신청을 마쳤어요" + "보건소에서 연락드리고 교실에서 드려요"', '토스트는 띄우지 않아요(화면이 바뀌어 알 수 있어요). 버튼 없음', '-', 4]], pol: ['교실 회원 선물은 보건소가 신청자 목록(어드민)을 보고 연락해 교실에서 드려요. 주소는 받지 않아요(12/7 김소리님).'] };
   DSUB['챌린지 · 받을 곳 적기 (일반)'] = { par: '챌린지 화면', id: 'T02-f', kind: '다음 화면', what: '일반 회원이 [선물 받기]를 누르면 열리는 받을 곳 적기(T02-A). 디스크립션은 위 표가 이 화면 기준이에요', rows: [], pol: ['디스크립션 · 정책은 T02-A 표를 봐요.'] };
