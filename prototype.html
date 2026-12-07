@@ -3149,7 +3149,7 @@
 /* 12/3 31번 점검: 첫날 완료 카드 글도 글자 크기를 따라 커져요(예전 16 · 13 고정). 이름 17 · 분류 15 · 카드 머리 17 / 15 */
 .dev .s-fin .otH b, .dev .s-fin .inSt b { font-size: min(calc(17px * var(--fs)), 26px); line-height: 1.35; }
 .dev .s-fin .otH span, .dev .s-fin .inSt em { font-size: min(calc(15px * var(--fs)), 22px); line-height: 1.4; }
-.dev .s-fin .onTst { height: auto !important; padding-bottom: 20px; } .dev .s-fin .onTc.c1 { position: relative; top: auto !important; margin: 150px 22px 0; } /* 카드가 글자 크기만큼 길어지면 아래 제목도 그만큼 내려가게(예전: 높이 470 고정이라 130% 이상에서 카드가 제목과 겹침) */
+.dev .s-fin .onTst { height: auto !important; padding-bottom: 20px; } .dev .s-fin .onTc.c1 { position: relative; top: auto !important; left: auto; right: auto; /* 12/7 김소리님(31번이 오른쪽으로 밀림): 떠 있는 카드용 left · right 22가 남아 22만큼 밀렸던 것 */ margin: 150px 22px 0; } /* 카드가 글자 크기만큼 길어지면 아래 제목도 그만큼 내려가게(예전: 높이 470 고정이라 130% 이상에서 카드가 제목과 겹침) */
 
 /* 소개 새 구성 (2026-11-18) */
 .dev .inHi { font-size: 17px; font-weight: 700; color: var(--primary, #265F4D); margin: 0 0 6px; animation: onTup .5s .1s cubic-bezier(.2,.8,.2,1) both; }
