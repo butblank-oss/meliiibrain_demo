@@ -2613,6 +2613,8 @@
 .dev .chp.stD .sRow li:not(.on):not(.pre) .sNo { margin: -6px 0 0 -2px; }
 .dev .sToday { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); padding: 1px 6px; border-radius: 8px; background: var(--primary, #265F4D); color: #fff; font-style: normal; font-size: 11px; font-weight: 700; line-height: 15px; white-space: nowrap; z-index: 3; -webkit-mask: none; }
 .dev .dzLi i.sLgP { width: auto; height: auto; font-style: normal; font-size: 14px; font-weight: 500; color: #6B7684; background: none; border: 0; box-shadow: none; }
+/* 12/8 김소리님: 줄 사이 넓힘(오늘 꼬리표 자리까지), 동그라미 38로 칸 사이 6 */ .dev .chp.stD .sCal, .dev .chp.stF .sCal { gap: 20px; } .dev .chp.stD .sHead, .dev .chp.stF .sHead { margin-bottom: 10px; } .dev .chp.stF .sC { width: 38px; height: 38px; } .dev .chp.stD .sC { width: 40px; height: 40px; }
+.dev .cdTx .nw { white-space: nowrap; }
 .dev .chcta { position: sticky; bottom: 0; padding: 12px 20px 20px; background: var(--bg, #F2F4F6); box-shadow: 0 -12px 16px -8px rgba(242,244,246,1); z-index: 2; }
 .dev .chcta .btn { width: 100%; }
 .dev .chp.full .chb { background: linear-gradient(180deg, #F1FAF4, #fff) !important; }
@@ -7496,15 +7498,15 @@ function chalStp(D, C, v) {
   for (k = 0; k < C.need; k++) { var on = k < D.n, last = k === C.need - 1;
     slots += '<li class="' + (on ? 'on' : '') + (last ? ' gift' : '') + '">' + (on ? (last ? STP_STAR : STP_CHK) : last ? STP_GIFT : '<span>' + (k + 1) + '</span>') + '</li>'; }
   var pct = Math.round(D.n / C.need * 100);
-  var left = D.full ? '다 모았어요' : D.ended ? '기간이 끝났어요' : D.left + '개 더 모으면 선물 · 남은 기간 ' + D.daysLeft + '일';
+  var left = D.full ? '다 모았어요' : D.ended ? '기간이 끝났어요' : (v === 'D' || v === 'F') ? '<span class="nw">도장 ' + C.need + '개면 챌린지 성공!</span> · <span class="nw">남은 기간 ' + D.daysLeft + '일</span>' /* 12/8 김소리님: 위 숫자 줄과 선물 목표 칸을 한 줄로 합침 */ : D.left + '개 더 모으면 선물 · 남은 기간 ' + D.daysLeft + '일';
   var warn = D.hard ? '<em class="cdW8">남은 ' + D.daysLeft + '일 매일 해도 ' + (D.left - D.daysLeft) + '일 모자라요</em>' : '';
   var sum;
   if (v === 'A' || v === 'C') sum = '<div class="sTop"><b class="cdNum">' + D.n + '<small>/' + C.need + '개</small></b><span class="cdTx">' + left + '</span></div><ol class="sSlots" aria-label="도장 ' + C.need + '개 중 ' + D.n + '개, 다 모으면 ' + C.gift + '">' + slots + '</ol>' + warn;
   else sum = '<div class="sTop"><b class="cdNum">' + D.n + '<small>/' + C.need + '개</small></b><span class="cdTx">' + left + '</span></div><div class="sBar"><span class="sTr"><i style="width:' + pct + '%"></i></span><span class="sGf' + (D.full ? ' on' : '') + '">' + STP_GIFT + '</span></div>' + warn;
   var cal = '<p class="dzMo">' + C.m + '월</p><div class="sHead">' + head + '</div><div class="sCal">' + rows + '</div>';
-  if ((v === 'D' || v === 'F') && !D.full) cal += '<div class="sGoal' + (D.full ? ' on' : '') + '"><span class="sGi">' + STP_GIFT + '</span><span><b>도장 ' + C.need + '개면 ' + C.gift + '</b><small>' + (D.full ? '선물을 받을 수 있어요' : '하루에 활동 1개만 해도 도장 1개') + '</small></span></div>';
+  if (false && (v === 'D' || v === 'F') && !D.full) cal += '<div class="sGoal' + (D.full ? ' on' : '') + '"><span class="sGi">' + STP_GIFT + '</span><span><b>도장 ' + C.need + '개면 ' + C.gift + '</b><small>' + (D.full ? '선물을 받을 수 있어요' : '하루에 활동 1개만 해도 도장 1개') + '</small></span></div>';
   var hasMiss = D.done.filter(function (x) { return x < D.today; }).length < D.today - Math.max(C.d0, D.join || 0);
-  var lg = '<div class="dzFt"><span class="dzLi"><i class="sLgOn">' + (v === 'D' ? '<img src="' + STP_MDONE + '" alt="">' : v === 'F' ? STP_SCHK : STP_CHK) + '</i>도장 받은 날</span><span class="dzLi"><i class="sLgT"></i>오늘</span>' + (hasMiss ? '<span class="dzLi"><i class="sLgM"></i>못 한 날</span>' : '') + (D.join && (v === 'D' || v === 'F') ? '<span class="dzLi"><i class="sLgP">' + C.d0 + '</i>가입 전</span>' : '') + (v === 'D' || v === 'F' ? '' : '<span class="dzRu">하루에 활동 1개만 해도 도장 1개 · ' + C.need + '개면 ' + C.gift + '</span>') + '</div>';
+  var lg = '<div class="dzFt"><span class="dzLi"><i class="sLgOn">' + (v === 'D' ? '<img src="' + STP_MDONE + '" alt="">' : v === 'F' ? STP_SCHK : STP_CHK) + '</i>도장 받은 날</span><span class="dzLi"><i class="sLgT"></i>오늘</span>' + (hasMiss ? '<span class="dzLi"><i class="sLgM"></i>못 한 날</span>' : '') + (D.join && (v === 'D' || v === 'F') ? '<span class="dzLi"><i class="sLgP">' + C.d0 + '</i>가입 전</span>' : '') + ('<span class="dzRu">하루에 활동 1개만 해도 도장 1개' + ((v === 'D' || v === 'F') ? '' : ' · ' + C.need + '개면 ' + C.gift) + '</span>') + '</div>';
   if (v === 'C') return '<div class="card sCard"><div class="sCh"><span class="sTt">' + ic('check') + '출석 도장 카드</span>' + sum + '</div><div class="sCut" aria-hidden="true"></div><div class="sCb">' + cal + lg + '</div></div>';
   return '<div class="card cdB2 sB' + v + '">' + sum + cal + lg + '</div>';
 }
@@ -9342,12 +9344,11 @@ var DESC = {
       ['.cdH .chk', '텍스트', '기간', '"9월 7일 ~ 18일" 15 Bold 진한 초록 · 왼쪽 24', '어드민에 넣은 시작일 ~ 끝날. 연도는 쓰지 않아요', '-'],
       ['.cdH h2', '제목', '챌린지 이름', '"치매 극복의 날 챌린지" 24 Bold · 왼쪽 24', '어드민 이름 그대로, 두 줄까지(넘치면 …)', '화면 읽기 제목(heading) · 화면이 열리면 여기부터'],
       ['.cdNum', '숫자', '모은 도장', '"3/5개" 숫자 32 Bold 진한 초록 + "/5개" 17', '받은 도장 수 / 필요한 도장 수. 더 받아도 숫자는 그대로(5/5)', '화면 읽기 "도장 5개 중 3개"'],
-      ['.cdTx', '텍스트', '남은 도장', '"2개 더 모으면 선물 · 남은 기간 5일" 16 SemiBold 회색. 다 모으면 "다 모았어요"', '남은 기간 = 오늘을 넣은 남은 날(오늘 도장을 받았으면 내일부터). 글자가 커지면 숫자 아래로 줄바꿈', '-'],
+      ['.cdTx', '텍스트', '목표 · 남은 기간', '"도장 5개면 챌린지 성공! · 남은 기간 5일" 16 SemiBold 회색(두 말 덩어리는 줄 안에서 끊지 않음). 다 모으면 "다 모았어요"', '남은 기간 = 오늘을 넣은 남은 날(오늘 도장을 받았으면 내일부터). 글자가 커지면 숫자 아래로 줄바꿈', '-'],
       ['.sBar', '막대', '진행 막대 + 선물', '높이 12 · 모서리 6 · 진한 초록 채움(받은 도장 / 필요한 도장 수). 오른쪽 끝 2D 선물 상자 그림 36(동그라미 바탕 없음), 다 모으면 아래에 금빛 그림자', '움직임 없음', '장식(화면 읽기 안 함)'],
       ['.dzMo', '텍스트', '달', '"9월" 15 회색', '기간이 두 달에 걸치면 달이 바뀌는 줄 위에 한 번 더', '-'],
-      ['.sRow li', '도장 칸', '날짜 도장', '요일은 맨 위 한 줄(시작일 요일부터, 15). 한 줄 7칸, 칸마다 맬리 모양 칸 42, 날짜는 칸 안에 16 Bold(아래 날짜 줄 없음, 줄 사이 12)<br>한 날: 웃는 맬리(색 그대로, 날짜 없음) · 오늘(아직): 연한 초록 맬리 그림자 + 초록 날짜 + 위에 초록 "오늘" 꼬리표 · 못 한 날: 회색 맬리 그림자 + 진회색 날짜 · 남은 날: 아주 연한 회색 그림자 + 검은 날짜 · 가입 전: 그림자 없이 날짜만(회색 #6B7684). 테두리 · 점선 없음<br>단순 동그라미(F)를 고르면: 한 날 진한 초록 동그라미 + 흰 날짜 + 오른쪽 아래 금빛 체크 · 오늘 초록 테두리 · 못 한 날 회색 면 · 남은 날 흰 동그라미 · 가입 전 날짜만<br>도장 수가 다 차는 날(5번째)은 맬리 대신 2D 선물 상자 그림(칸 크기 그대로, 꼬리표 없음)<br>오늘 도장은 화면이 열릴 때 0.6초 동안 기울어진 채 커졌다가 찍히고 금빛 테가 한 번 퍼져요(쾅). 움직임 줄이기면 바로 찍힌 모습', '도장은 하루(0시 ~ 24시)에 활동 1개 이상을 결과 화면까지 마치면 1개. 오늘의 활동 · 두뇌활동 탭 활동 모두 세요. 주말 운동회는 어드민 설정(기본 포함)', '화면 읽기 "9월 9일 수요일 못 함" 처럼 칸마다'],
-      ['.sGoal', '안내 칸', '선물 목표', '연한 금빛 칸 · 모서리 16 · 2D 선물 상자 40 + "도장 5개면 건강 선물" 17 Bold + "하루에 활동 1개만 해도 도장 1개" 15', '선물 이름 · 개수는 어드민 값. 다 모으면 위 축하 영역이 대신해서 숨겨요', '-'],
-      ['.dzFt', '범례', '칸 뜻', '작은 맬리 20 "도장 받은 날" · 연한 초록 그림자 "오늘" · 회색 그림자 "못 한 날"(못 한 날이 있을 때만) · 회색 숫자 "가입 전"(중간에 가입했을 때만) 15 SemiBold', '-', '-'],
+      ['.sRow li', '도장 칸', '날짜 도장', '요일은 맨 위 한 줄(시작일 요일부터, 15). 한 줄 7칸, 칸마다 맬리 모양 칸 40(단순 동그라미는 38), 날짜는 칸 안에 16 Bold(아래 날짜 줄 없음, 줄 사이 20: 오늘 꼬리표 자리까지)<br>한 날: 웃는 맬리(색 그대로, 날짜 없음) · 오늘(아직): 연한 초록 맬리 그림자 + 초록 날짜 + 위에 초록 "오늘" 꼬리표 · 못 한 날: 회색 맬리 그림자 + 진회색 날짜 · 남은 날: 아주 연한 회색 그림자 + 검은 날짜 · 가입 전: 그림자 없이 날짜만(회색 #6B7684). 테두리 · 점선 없음<br>단순 동그라미(F)를 고르면: 한 날 진한 초록 동그라미 + 흰 날짜 + 오른쪽 아래 금빛 체크 · 오늘 초록 테두리 · 못 한 날 회색 면 · 남은 날 흰 동그라미 · 가입 전 날짜만<br>도장 수가 다 차는 날(5번째)은 맬리 대신 2D 선물 상자 그림(칸 크기 그대로, 꼬리표 없음)<br>오늘 도장은 화면이 열릴 때 0.6초 동안 기울어진 채 커졌다가 찍히고 금빛 테가 한 번 퍼져요(쾅). 움직임 줄이기면 바로 찍힌 모습', '도장은 하루(0시 ~ 24시)에 활동 1개 이상을 결과 화면까지 마치면 1개. 오늘의 활동 · 두뇌활동 탭 활동 모두 세요. 주말 운동회는 어드민 설정(기본 포함)', '화면 읽기 "9월 9일 수요일 못 함" 처럼 칸마다'],
+      ['.dzFt', '범례', '칸 뜻', '작은 맬리 20 "도장 받은 날" · 연한 초록 그림자 "오늘" · 회색 그림자 "못 한 날"(못 한 날이 있을 때만) · 회색 숫자 "가입 전"(중간에 가입했을 때만) 15 SemiBold + 아래 규칙 한 줄 "하루에 활동 1개만 해도 도장 1개" 15', '목표 문구는 위 숫자 줄에 한 번만(선물 목표 칸은 두지 않음)', '-'],
       ['.chcta .btn.p', '버튼', '오늘 활동하고 채우기', '초록 주요 버튼 18 · 높이 56 · 화면 맨 아래. 누르면 오늘의 활동 중 안 한 첫 활동 시작 화면, 마치면 남은 활동을 이어서 해요(오늘-1-1 ~ 1-3). 여기서 시작하면 마지막 결과 버튼이 [챌린지로 돌아가기]이고, [닫기] · 휴대폰 뒤로 가기도 이 화면으로 돌아와요. 돌아오면 오늘 도장이 쾅(2-1)', '오늘 도장을 받았으면 버튼 대신 "오늘 도장을 받았어요. 내일 또 만나요"(2-1). 이 화면의 초록 버튼은 하나', '로그 select_content(content_type, item_id, from: challenge)']
     ],
     flow: [
