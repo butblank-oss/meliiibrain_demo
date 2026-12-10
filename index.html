@@ -12523,6 +12523,14 @@ draw(true); fit();
   num(); new MutationObserver(function () { num(); }).observe(box, { childList: true, subtree: true });
 })();
 
+/* 12/10 김소리님: 클로드 옆 창(좁은 화면)에서도 #on-24-3 같은 바로가기로 그 화면이 열려요. 넓은 화면은 아래 3단 배치 안의 바로가기가 맡아요 */
+(function () {
+  if (WIDE.matches) return;
+  function go() { var p = /^#(on|home|perf|more|me|nt|mind|ex|gm|wk)-([0-9]+(?:-[0-9]+)*)$/.exec(location.hash); if (!p) return; var t = document.querySelector('#fbTabs [data-ft="' + p[1] + '"]'); if (t) t.click(); setTimeout(function () { var b = [].filter.call(document.querySelectorAll('#fbScreens .sc'), function (x) { return x.dataset.no === p[2]; })[0]; if (b) b.click(); }, 150); }
+  window.addEventListener('hashchange', go);
+  if (/^#(on|home|perf|more|me|nt|mind|ex|gm|wk)-[0-9]/.test(location.hash)) setTimeout(go, 900);
+})();
+
 /* ===== 3단 배치: 왼쪽 화면 목록 · 가운데 폰 + 도구줄 + 이전/다음 · 오른쪽 탭 (2026-11-20) ===== */
 (function () {
   if (!WIDE.matches) return;
@@ -12606,16 +12614,16 @@ draw(true); fit();
   stg.classList.add('L3'); upd(); fit();
   /* 12/9 김소리님: 화면 바로가기 링크. 주소 끝에 #screen=on/15 (탭/목록 번호) 또는 #screen=on/기관 회원 환영 (화면 이름)을 붙이면 그 화면이 바로 열려요. 화면을 고를 때마다 주소도 그 화면으로 바뀌어 그대로 복사해 쓸 수 있어요 */
   (function () {
-    function want() { var m = /[?#&]screen=([^&]+)/.exec(location.search + location.hash); if (!m) return null; var v = decodeURIComponent(m[1].replace(/\+/g, ' ')), i = v.indexOf('/'); return i < 0 ? { t: null, k: v } : { t: v.slice(0, i), k: v.slice(i + 1) }; }
+    function want() { var p = /^#(on|home|perf|more|me|nt|mind|ex|gm|wk)-([0-9]+(?:-[0-9]+)*)$/.exec(location.hash); if (p) return { t: p[1], k: p[2] }; /* 12/10: 클로드 옆 창(아티팩트)은 #이름 하나만 넘겨줘서 #on-24-3 같은 바로가기도 받아요 */ var m = /[?#&]screen=([^&]+)/.exec(location.search + location.hash); if (!m) return null; var v = decodeURIComponent(m[1].replace(/\+/g, ' ')), i = v.indexOf('/'); return i < 0 ? { t: null, k: v } : { t: v.slice(0, i), k: v.slice(i + 1) }; }
     function find(k) { var L = [].slice.call(document.querySelectorAll('#fbScreens .sc')); return L.filter(function (x) { return x.dataset.no === k; })[0] || L.filter(function (x) { return x.dataset.nm === k; })[0]; }
     var W0 = want(), busy = W0 ? 1 : 0; /* 첫 화면이 그려질 때 목록 첫 줄을 누르며 주소를 덮어쓰지 않게, 열고 싶은 화면을 먼저 기억해 둬요 */
     function go(w0) { var w = w0 && w0.k ? w0 : want(); if (!w) return; busy = 1; var t = w.t && document.querySelector('#fbTabs [data-ft="' + w.t + '"]'); if (t) t.click(); setTimeout(function () { var b = find(w.k); if (!b && !w.t) { var T = [].slice.call(document.querySelectorAll('#fbTabs [data-ft]')), j = 0; (function nx() { if (j >= T.length) { busy = 0; return; } T[j++].click(); setTimeout(function () { var c = find(w.k); if (c) { c.click(); c.scrollIntoView({ block: 'center' }); busy = 0; } else nx(); }, 40); })(); return; } if (b) { b.click(); b.scrollIntoView({ block: 'center' }); } busy = 0; }, 80); }
-    function mark(b) { if (busy || !b) return; var t = document.querySelector('#fbTabs [data-ft][aria-selected="true"], #fbTabs [data-ft].on, #fbTabs [data-ft][aria-pressed="true"]'), ft = t ? t.dataset.ft : ''; var h = location.hash.replace(/(^#|&)screen=[^&]*/, '').replace(/^[#&]+/, ''); var nw = '#screen=' + (ft ? ft + '/' : '') + encodeURIComponent(b.dataset.no || b.dataset.nm).replace(/%2F/g, '/') + (h ? '&' + h : ''); try { history.replaceState(null, '', nw); } catch (e) {} }
+    function mark(b) { if (busy || !b) return; var t = document.querySelector('#fbTabs [data-ft][aria-selected="true"], #fbTabs [data-ft].on, #fbTabs [data-ft][aria-pressed="true"]'), ft = t ? t.dataset.ft : ''; var h = location.hash.replace(/(^#|&)screen=[^&]*/, '').replace(/^[#&]+/, '').replace(/^(on|home|perf|more|me|nt|mind|ex|gm|wk)-[0-9-]+$/, ''); var nw = '#screen=' + (ft ? ft + '/' : '') + encodeURIComponent(b.dataset.no || b.dataset.nm).replace(/%2F/g, '/') + (h ? '&' + h : ''); try { history.replaceState(null, '', nw); } catch (e) {} }
     document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('#fbScreens .sc'); if (b) setTimeout(function () { mark(b); }, 0); }, true);
     window.addEventListener('hashchange', function () { go(); });
     if (W0) setTimeout(function () { go(W0); }, 350);
   })();
-  setTimeout(function () { if (/[?#&](tab|screen)=/.test(location.search + location.hash)) return; var t = document.querySelector('#fbTabs [data-ft="' + REVIEW.tab + '"]'); if (t) t.click(); setTimeout(function () { var b = document.querySelector('#fbScreens [data-fi="' + REVIEW.now + '"]'); if (b) { b.click(); b.scrollIntoView({ block: 'nearest' }); } }, 60); }, 300);
+  setTimeout(function () { if ((/[?#&](tab|screen)=/.test(location.search + location.hash) || /^#(on|home|perf|more|me|nt|mind|ex|gm|wk)-[0-9]/.test(location.hash))) return; var t = document.querySelector('#fbTabs [data-ft="' + REVIEW.tab + '"]'); if (t) t.click(); setTimeout(function () { var b = document.querySelector('#fbScreens [data-fi="' + REVIEW.now + '"]'); if (b) { b.click(); b.scrollIntoView({ block: 'nearest' }); } }, 60); }, 300);
 })();
 
 
@@ -12633,7 +12641,7 @@ draw(true); fit();
   var bOut = document.createElement('button'); bOut.type = 'button'; bOut.id = 'mbAppOut'; bOut.textContent = '화면 목록'; bOut.setAttribute('aria-label', '실제 앱 보기 끄고 화면 목록으로'); bOut.onclick = function () { setForce(false); };
   function addBtns() { if (!document.getElementById('mbAppIn')) document.body.appendChild(bIn); if (!document.getElementById('mbAppOut')) document.body.appendChild(bOut); }
   function fit() { addBtns(); var ph = document.getElementById('phone'); if (!ph) return; var a = on();
-    if (!window.__appStart && a && !/[?#&](tab|screen)=/.test(location.search + location.hash)) { window.__appStart = 1; try { var t = document.querySelector('#fbTabs [data-ft=on]'); if (t) t.click(); var f1 = [].find.call(document.querySelectorAll('#fbScreens .sc[data-fi]'), function (x) { return x.dataset.nm === '첫 화면'; }); if (f1) f1.click(); } catch (e) {} } /* 12/9 검수: 목록 순서가 바뀐 뒤 data-fi="1"이 '스토어 열기 실패'(오류 상태)여서 처음 열면 빨간 실패 문구 화면이 보이던 것 → 실제 앱처럼 보기에서만, 이름으로 '첫 화면'을 열어요. 컴퓨터 화면은 검수 중인 화면으로 */
+    if (!window.__appStart && a && !(/[?#&](tab|screen)=/.test(location.search + location.hash) || /^#(on|home|perf|more|me|nt|mind|ex|gm|wk)-[0-9]/.test(location.hash))) { window.__appStart = 1; try { var t = document.querySelector('#fbTabs [data-ft=on]'); if (t) t.click(); var f1 = [].find.call(document.querySelectorAll('#fbScreens .sc[data-fi]'), function (x) { return x.dataset.nm === '첫 화면'; }); if (f1) f1.click(); } catch (e) {} } /* 12/9 검수: 목록 순서가 바뀐 뒤 data-fi="1"이 '스토어 열기 실패'(오류 상태)여서 처음 열면 빨간 실패 문구 화면이 보이던 것 → 실제 앱처럼 보기에서만, 이름으로 '첫 화면'을 열어요. 컴퓨터 화면은 검수 중인 화면으로 */
  document.body.classList.toggle('appmode', a);
     if (!a) { ph.style.transform = ''; ph.style.left = ''; ph.style.top = ''; return; }
     var ps = document.getElementById('phones'), lv = document.getElementById('live'); if (ps) ps.style.zoom = ''; if (lv) lv.style.transform = ''; ph.style.height = '';
