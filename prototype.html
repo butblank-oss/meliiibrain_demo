@@ -5868,7 +5868,7 @@ td b { font-weight: 600; color: var(--text-accent); }
 #live .coach button.coX { background: none; border: 0; font-family: inherit; min-height: 48px; padding: 0 16px; margin-top: 4px !important; align-self: center; }
 /* 2026-12-01 10번 점검: 선택 카드 › 누르는 너비 48(예전 40), 카드 글은 뜻 묶음에서 줄 바꿈 */
 #live .sheet .agCard { padding-right: 0; } #live .sheet .agCard .agCb { gap: 8px; } #live .sheet .agCard .agCb::after { inset: 0 48px 0 0; } #live .sheet .agCard .agCv { width: 48px !important; margin-right: 0; margin-left: -18px; } #live .sheet .agCard .tw { white-space: nowrap; display: inline !important; }
-/* 12/10 줄바꿈 규칙: 어절 단위로 이어 쓰고(줄 끝을 채움), 붙어야 하는 짧은 묶음(시간 · 숫자+단위 · '할 수 있어요' 같은 끝말)만 묶어요 */ #live p.flow { word-break: keep-all; text-wrap: pretty; }
+/* 12/10 줄바꿈 규칙: 어절 단위로 이어 쓰고(줄 끝을 채움), 붙어야 하는 짧은 묶음(시간 · 숫자+단위 · '할 수 있어요' 같은 끝말)만 묶어요 */ #live { word-break: keep-all; } #live p, #live h1, #live h2, #live h3, #live li, #live dd { text-wrap: pretty; } #live .fl { white-space: normal !important; text-wrap: wrap !important; } #live .ohR p.ohP { text-wrap: pretty !important; } /* 12/10 김소리님 줄바꿈 규칙: 어절 단위로 줄 끝까지 채우고, 7글자 이하의 짧은 묶음(시간 · 숫자+단위 · 끝말 · 이름)만 붙여요. 긴 묶음(.tw · .nw · .kw)은 자동으로 풀려요(.fl) */
 /* 2026-12-01 김소리님: 승인 요청 알림은 토스트 · 안내창 문구 없이 오늘 화면 맨 위 상태 카드로(승인될 때까지 계속 보임, 닫기 없음) */
 .dev .notice.apv { } .dev .notice.apv .t { font-size: calc(17px * (1 + (var(--fs) - 1) * 0.75)); } .dev .notice.apv .s { font-size: calc(15px * (1 + (var(--fs) - 1) * 0.8)); color: var(--text-2); }
 #live .onv.s-sv0 .sxAg { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; margin-bottom: 16px; background: none; border: 0; padding: 0 4px; font: inherit; text-align: left; font-size: min(calc(17px * var(--fs)), 26px); color: var(--text-2); }
@@ -12949,5 +12949,11 @@ document.addEventListener('pointerdown', function (e) {
   window.ufOpen = open;
   document.addEventListener('click', function (e) { if (e.target.closest('#ufOpen')) open(); });
 })();
+
+/* 12/10 김소리님 줄바꿈 규칙: 묶음(.tw · .nw · .kw)이 띄어쓰기를 뺀 8글자 이상이면 풀어서 어절 단위로 이어 써요 */
+(function () { function fx() { var L = document.getElementById('live'); if (!L) return; [].forEach.call(L.querySelectorAll('.tw, .nw, .kw'), function (e) { var n = (e.textContent || '').replace(/\s/g, '').length; if ((n > 7) !== e.classList.contains('fl')) e.classList.toggle('fl', n > 7); if (n > 7 && e.childNodes.length === 1 && e.firstChild.nodeType === 3) { var v = e.firstChild.nodeValue, k = v.replace(/\s+$/, '').lastIndexOf(' '); if (k > 0) e.firstChild.nodeValue = v.slice(0, k) + '\u00a0' + v.slice(k + 1); } }); /* 풀린 묶음은 마지막 두 어절을 붙여 끝말이 혼자 떨어지지 않게 */ }
+  var t = 0; function q() { if (t) return; t = requestAnimationFrame(function () { t = 0; fx(); }); }
+  function start() { var L = document.getElementById('live'); if (!L) return setTimeout(start, 200); new MutationObserver(q).observe(L, { childList: true, subtree: true, characterData: true }); fx(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start(); })();
 </script>
 </body></html>
