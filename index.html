@@ -5154,7 +5154,7 @@ td b { font-weight: 600; color: var(--text-accent); }
 .askc .m { flex: 1; min-width: 0; }
 .askc .t { font-size:calc(19px * (1 + (var(--fs) - 1) * 0.6)); font-weight: 700; color: #18503F; }
 .askc .d { font-size:calc(15px * (1 + (var(--fs) - 1) * 0.7)); color: var(--text-2); margin-top: 2px; }
-.askc .h { font-size: 15px; font-weight: 700; color: #1E8A68; margin-top: 6px; }
+.askc .h { font-size: min(calc(15px * var(--fs)), 22px); font-weight: 700; color: #1E8A68; margin-top: 6px; }
 .phone { position: relative; }
 #celebrate { position: absolute; inset: 8px; border-radius: 36px; overflow: hidden; z-index: 50; background: rgba(0,0,0,.6); display: none; }
 #celebrate.on { display: block; }
@@ -5226,7 +5226,7 @@ td b { font-weight: 600; color: var(--text-accent); }
 .futc .btn { margin-top: 20px; }
 .ftr { margin-top: 4px; font-size:calc(15px * (1 + (var(--fs) - 1) * 0.7)); line-height: 22px; color: var(--text-2); } .ftr b { color: var(--text-accent); font-weight: 600; }
 .futc.fb .vchart, .monc .vchart { margin-top: 20px; }
-.vc .proj span { background: none !important; padding: 0 !important; right: 50% !important; transform: translateX(50%); font-size: 15px !important; font-weight: 600 !important; }
+.vc .proj span { background: none !important; padding: 0 !important; right: 50% !important; transform: translateX(50%); font-size: calc(15px * (1 + (var(--fs) - 1) * 0.6)) !important; font-weight: 600 !important; }
 .ftiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
 
 .ft { border-radius: 16px; background: var(--surface-sub); padding: 14px; display: flex; flex-direction: column; gap: 6px; }
@@ -6658,9 +6658,9 @@ td b { font-weight: 600; color: var(--text-accent); }
 /* 2026-11-27 7번 사는 동네: 입력 화면과 같은 간격 · 크기(고른 값 26, 안내 17), 목록 시트 글자 17 · 150% 이상은 2열(이름이 글자 중간에서 끊기지 않게) */
 #live .s-dong .dfds { margin-top: 0 !important; }
 #live .s-dong .dfdV b { font-size: min(calc(26px * var(--fs)), 34px) !important; }
-#live .s-dong .dHint.sm{font-size:17px !important;line-height:1.35;padding:8px 12px;margin-top:12px !important;border-radius:12px;gap:6px}#live .s-dong .dHint.sm .i{width:18px;height:18px;margin-top:1px}
+#live .s-dong .dHint.sm{font-size:min(calc(17px * var(--fs)), 26px) !important;line-height:1.35;padding:8px 12px;margin-top:12px !important;border-radius:12px;gap:6px}#live .s-dong .dHint.sm .i{width:18px;height:18px;margin-top:1px}
 #live .s-dong .dHint { font-size: min(calc(17px * var(--fs)), 26px) !important; margin-top: 16px !important; }
-#live .s-dong .dHint.one span { white-space: nowrap; } /* 12/8 김소리님: 명단 회원 안내는 글자 크기와 상관없이 한 줄 카드 */
+#live .s-dong .dHint.one span { white-space: normal; } /* 12/8 김소리님: 명단 회원 안내는 글자 크기와 상관없이 한 줄 카드 */
 #live .sheet .dpkG button { font-size: min(calc(17px * var(--fs)), 26px) !important; overflow-wrap: normal !important; word-break: keep-all !important; }
 #live .sheet .dpkG { padding-top: 8px !important; }
 #live .sheet .dpkG.w2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
@@ -10041,7 +10041,7 @@ var DESC = {
       ['.s-dong .onSt', '진행', '단계 표시', '"3 / 3" 15 Semibold · --gray-700 + 3칸 막대 모두 초록', '누를 수 없음', '화면 읽기 \'3단계 중 3단계\''],
       ['.s-dong .onh2', '텍스트', '제목', '지금 고를 것으로 바뀜: "사는 곳의 시·도를 / 골라 주세요" → "시·군·구를 / 골라 주세요" → "읍·면·동을 / 골라 주세요" → 다 고르면 "사는 곳이 / 맞는지 확인해 주세요". Bold 26 · 줄 높이 35 · --gray-900 · 왼쪽 정렬', '입력 화면 공통 간격: 제목 위 24 · 제목과 칸 사이 32. 글자 크기는 입력 화면과 같이 150% 이상은 모두 150%(11/27)', '-'],
       ['.s-dong .dfd', '고르기 칸', '시·도 · 시·군·구 · 읍·면·동 칸', '처음엔 시·도 칸 하나. 고르면 다음 칸이 맨 위에 하나씩 나타남(위에서 살짝 내려옴). 칸 = 위 이름 15 Semibold(지금 고를 칸은 --green-900, 나머지 --gray-700) + 고른 값 26 Bold(안 골랐으면 "골라 주세요" --gray-400) + 오른쪽 ⌄ + 밑줄(지금 고를 칸 --green-900). 칸 높이 48 이상, 칸 사이 24', '칸을 누르면 그 단계 목록 시트(7-1). 앞 칸을 바꾸면 뒤 칸은 비워짐. 구가 있는 시(수원시 등)는 시·군·구 칸 하나에서 시 → 구를 이어서 골라 "수원시 장안구"로 보임(7-3). 구까지 고르기 전에 시트를 닫으면 그 칸은 "골라 주세요"로 돌아감', '화면 읽기 \'시·도, 인천\' · \'읍·면·동, 골라 주세요\'. 눌러서 고르는 칸이라 키보드는 올라오지 않음'],
-      ['.s-dong .dHint', '안내 카드', '왜 묻는지 · 기관 있는지', '민트 카드(--surface-mint, 모서리 16, 안쪽 14 · 16) + 위치 아이콘 + 17 Medium --text-accent. 고르기 전: "동네 기관 소식을 알려 드릴 때 써요"(왜 묻는지). 다 고르면 나뉨(11/27 김소리님): 기관 있는 구 "남동구 보건소와 함께하고 있어요"(7-5), 기관 없는 구 "가까운 기관이 생기면 알려 드릴게요"(7-6)', '주소는 위 칸에 보이니 동까지 되풀이하지 않고 구 이름만. "근처 기관을 알려 드릴게요"처럼 지금 당장 알려 줄 것 같은 말은 쓰지 않음. 기관 있는 구면 다음 동의 시트에 선택 카드 \'{기관 짧은 이름} 회원도 함께 신청할게요(예: 남동구 보건소)\'. 칸이 3개가 되면 글자 크기와 상관없이 작은 카드로 남김(글자 17 고정, 안쪽 8 · 12, 모서리 12, 칸과 사이 12, 7-8과 같음). 카드를 빼지 않고 제목 · 칸 크기는 그대로(11/27 김소리님)', '그림(위치 아이콘)은 화면 읽기에서 건너뜀'],
+      ['.s-dong .dHint', '안내 카드', '왜 묻는지 · 기관 있는지', '민트 카드(--surface-mint, 모서리 16, 안쪽 14 · 16) + 위치 아이콘 + 17 Medium --text-accent(글자 설정을 따라 커져요. 이 화면은 입력 화면 공통 크기까지). 고르기 전: "동네 기관 소식을 알려 드릴 때 써요"(왜 묻는지). 다 고르면 나뉨(11/27 김소리님): 기관 있는 구 "남동구 보건소와 함께하고 있어요"(7-5), 기관 없는 구 "가까운 기관이 생기면 알려 드릴게요"(7-6)', '주소는 위 칸에 보이니 동까지 되풀이하지 않고 구 이름만. "근처 기관을 알려 드릴게요"처럼 지금 당장 알려 줄 것 같은 말은 쓰지 않음. 기관 있는 구면 다음 동의 시트에 선택 카드 \'{기관 짧은 이름} 회원도 함께 신청할게요(예: 남동구 보건소)\'. 칸이 3개가 되면 글자 크기와 상관없이 작은 카드로 남김(글자 17 고정, 안쪽 8 · 12, 모서리 12, 칸과 사이 12, 7-8과 같음). 카드를 빼지 않고 제목 · 칸 크기는 그대로(11/27 김소리님)', '그림(위치 아이콘)은 화면 읽기에서 건너뜀'],
       ['.s-dong .onbt .btn', '버튼', '다음', '하단 고정 56 · 모서리 16 · 좌우 20. 읍·면·동까지 고르면 --green-900 → 동의 바텀시트(8번). 아니면 흐리게, 눌러도 반응 없음', '이 화면의 버튼은 이것 하나. 동네는 동의를 마친 뒤 이름 · 태어난 해와 한 번에 서버로 보냄', '-']
     ],
     flow: [
