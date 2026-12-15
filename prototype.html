@@ -7247,7 +7247,6 @@ function lvHero(score, label) {
 var RK_NM = ['오*숙', '이*자', '강*이', '김*순', '박*미', '정*리', '최*희', '한*옥', '윤*자', '임*순'];
 function rkPeer(k, my, ms, gp) { /* 12/15 기록 점검: 카드 · 앞뒤 시트 · 전체 순위가 같은 등수에 같은 사람 · 같은 점수를 보여 주게 한 곳에서 만들어요 */ if (k === my) return ['나 (' + (st.firstDay ? '김순자' : '박영자') + ')', ms]; return [k === my - 1 ? '강*이' : k === my + 1 ? '김*순' : RK_NM[((k % 10) + 10) % 10], k < my ? ms + gp + (my - 1 - k) * 3 : ms - 5 - (k - my - 1) * 4]; }
 function rkTop(i) { return [RK_NM[i - 1], 1000 - i * 3 - (i > 1 ? 10 : 0)]; }
-function rkRow(r) { return '<div class="rr"><span class="rb rb' + r[0] + '">' + r[0] + '</span><span class="nm">' + r[1] + '</span><span class="sc">' + r[2].toLocaleString() + '<small>점</small></span></div>'; }
 var RKTIP = '';
 var RKORG = [['인천평화의료사협', 702], ['남동구 보건소', 688], ['대한불교조계종', 655]]; /* 12/15 김소리님: 기관끼리 순위. 기관 점수 = 그 기관 회원들의 이번 달 점수 평균(인원이 달라도 공정하게). 기관 이름은 짧은 이름(ORGS와 같은 기관) */
 function rkIco(k) { /* 2D 색 면 작은 아이콘 */ var S = { cup: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h14v7a7 7 0 0 1-14 0z" fill="#FFC531"/><path d="M5 7h4v3a3 3 0 0 1-4-1zM27 7h-4v3a3 3 0 0 0 4-1z" fill="#F2A900"/><rect x="14" y="18" width="4" height="5" fill="#F2A900"/><rect x="10" y="23" width="12" height="4" rx="2" fill="#E08A00"/></svg>', bar: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="16" width="6" height="11" rx="2" fill="#7CD4B3"/><rect x="13" y="9" width="6" height="18" rx="2" fill="#34B27D"/><rect x="21" y="4" width="6" height="23" rx="2" fill="#FF7A6B"/></svg>', crown: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10l6 5 6-9 6 9 6-5-3 15H7z" fill="#FFC531"/><rect x="7" y="24" width="18" height="4" rx="2" fill="#E08A00"/><circle cx="16" cy="6" r="2.5" fill="#FF7A6B"/></svg>', org: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13l10-8 10 8v14H6z" fill="#7CD4B3"/><rect x="13" y="18" width="6" height="9" rx="1" fill="#1F7A58"/><rect x="14.5" y="8" width="3" height="7" fill="#fff"/><rect x="12.5" y="10" width="7" height="3" fill="#fff"/></svg>' }; return '<span class="rkI">' + S[k] + '</span>'; }
@@ -7456,7 +7455,7 @@ function wkPol() {
 }
 function MYF(s) { return 3120 - s.done.length * 18; }
 function pqCard(s, c) { return (c.ab.perfQ === 'B' ? (function () { var q = qQueue(s), k = s.qDone.length; return '<div class="card reco tst pq"><div class="tsh"><span class="lab">자가진단</span><span class="tchip">' + (c.tier === 'class' ? '8월 검사 ' : '마친 검사 ') + '<b>' + k + '</b>/7</span></div>' + stkRow(TESTS.map(function (x) { var d = s.qDone.indexOf(x[0]) >= 0, nx = q[0] === x[0]; return '<span class="' + (d ? 'on' : nx ? 'nx' : '') + '"><img src="' + timg(x[0]) + '" alt="">' + (d ? '<em>' + ic('check') + '</em>' : '') + '</span>'; })) + '<div class="tbtn"><div class="tmt" style="flex:1;align-self:center">' + (q.length ? '다음 차례: ' + tNm(q[0]) : (c.tier === 'class' ? '이번 검사를 모두 마쳤어요' : '7가지 모두 마쳤어요 · 검사마다 3달 뒤 다시')) + '</div>' + (q.length ? '<button class="sb s" type="button" data-act="tab" data-to="more">하러 가기</button>' : '<button class="sb s" type="button" data-act="qres">결과 보기</button>') + '</div></div>'; })() : ''); } /* 12/15 기록 점검: 자가진단 요약 카드를 기관 · 일반 회원 모두에(정책 08 6장) */
-function stepCard(m, n, pct, sub) { return '<div class="card c20 stpc"><div class="sbw" style="display:flex;justify-content:space-between;align-items:baseline"><span class="lab">' + m + ' 하루 평균 걸음</span><span class="cap">' + dot(sub) + '</span></div><div class="big"><b>' + n + '</b><u>보</u></div><div class="bar"><i style="width:' + pct + '%"></i></div><div class="cap" style="padding-top:6px">목표 10,000보의 ' + pct + '%</div></div>'; } /* 12/15: 하루 평균 걸음 카드도 모든 회원 같은 자리(달력 아래) */
+function stepMonCard(m, n, pct, sub) { /* 12/15: 오늘 탭 stepCard()와 이름이 겹쳐 오늘 화면 걸음 카드가 undefined로 나오던 것 → 이름 나눔 */ return '<div class="card c20 stpc"><div class="sbw" style="display:flex;justify-content:space-between;align-items:baseline"><span class="lab">' + m + ' 하루 평균 걸음</span><span class="cap">' + dot(sub) + '</span></div><div class="big"><b>' + n + '</b><u>보</u></div><div class="bar"><i style="width:' + pct + '%"></i></div><div class="cap" style="padding-top:6px">목표 10,000보의 ' + pct + '%</div></div>'; } /* 12/15: 하루 평균 걸음 카드도 모든 회원 같은 자리(달력 아래) */
 function perfHTML(s, c) {
   var T = c.tier, dc = s.done.length, my = s.tie && T === 'class' ? 1 : 160 - dc * 4;
   var mlabel = { class: st.mon0 ? '2026년 10월' : '2026년 9월', break: '2026년 10월', free: '2026년 11월' }[T], wlabel = { class: '9월 21일 ~ 27일', break: '11월 9일 ~ 15일', free: '11월 9일 ~ 15일' }[T];
@@ -7475,7 +7474,7 @@ function perfHTML(s, c) {
       calHTML(c, '10월', 4, 31, 1) +
       '<div class="card c20"><div class="sum"><div class="m"><span class="lab">이번 달 요약</span><div class="h20">10월엔 아직 참여 전이에요</div><div class="cap">오늘의 활동을 마치면 참여한 날 · 활동 · 리듬이 여기에 모여요</div></div>' + (c.ab.chars === 'B' ? clot('joy', 64) : mal('watering', 64)) + '</div></div>' +
       pqCard(s, c) +
-      stepCard('10월', '1,204', 12, '약 0.8km · 48kcal') +
+      stepMonCard('10월', '1,204', 12, '약 0.8km · 48kcal') +
       linkList([{ act: 'qres', t: '자가진단 결과', s: '마지막 검사 8월 12일' }, { act: 'cert', t: '수료증 받기까지', s: '18일 더 참여하면 돼요', chip: '기수 종료 후' }]);
   } else if (T === 'class') {
     out = rankCard('남동구 보건소 순위', '9월 기준', my, 948, 788 + dc * 12, '<div class="up">' + ic('up') + '8월보다 ' + (172 - my) + '계단 올랐어요</div><div class="cap rkscope">남동구 보건소 회원끼리 겨뤄요</div>' + distHTML(true, false, '948', '@T') + '<div class="axis"><span>낮음</span><span>948명의 활동 점수</span><span>높음</span></div><div class="two" style="grid-template-columns:1fr"><button class="btn s md" type="button" data-act="rank">내 순위</button></div>') +
@@ -7488,14 +7487,14 @@ function perfHTML(s, c) {
       (c.ab.topAct === 'B' ? '<div class="card reco tst topa"><div class="tsh"><span class="lab">9월에 가장 많이 한 활동</span></div><div class="pod">' + [['g05', '알쏭달쏭 숫자 더하기', 8, 2], ['g09', '진짜 색깔 찾기', 11, 1], ['g00', '초성 퀴즈', 6, 3]].map(function (g) { return '<div class="pd r' + g[3] + '"><span class="pst"><img src="' + GT(g[0]) + '" alt=""><i>' + g[3] + '</i></span><b>' + g[1] + '</b><small>' + g[2] + '번</small></div>'; }).join('') + '</div></div>' : '<div class="card c20"><span class="lab">가장 많이 한 활동</span><div class="top1">' + gimg('g09', 's64') + '<div class="m"><div class="a">진짜 색깔 찾기</div><div class="cap">' + dot('주의력 · 9월에 11번') + '</div></div><div class="r"><b>450<small>점</small></b><div class="cap">최고 기록</div></div></div></div>') +
       
       pqCard(s, c) +
-      stepCard('9월', '3,061', 31, '약 2km · 122kcal') +
+      stepMonCard('9월', '3,061', 31, '약 2km · 122kcal') +
       linkList([{ act: 'qres', t: '자가진단 결과', s: '마지막 검사 8월 12일' }, { act: 'cert', t: '수료증 받기까지', s: '18일 더 참여하면 돼요', chip: '기수 종료 후' }]);
   } else if (T === 'break') {
     out = rankCard('3기 최종 순위', '쉬는 동안 멈춤', 160, 948, 788, '<div class="hr"></div><div class="hd18">4기 순위는 <span class="nw">2027년 2월 1일에</span> 시작해요</div>' + (c.applied ? '<div class="cap">4기에 신청했어요. 개강일부터 함께해요</div>' : '<button class="sb t b4Go" type="button" data-act="b4">4기 신청하기</button>')) +
       '<div class="card c20 monc"><span class="lab">3기 월별 활동 점수</span>' + lineChart([['5월', 540], ['6월', 655], ['7월', 702], ['8월', 638], ['9월', 760], ['10월', 788]], '10월', 0) + '</div>' +
       calHTML(c, '10월', 4, 31, 0) +
       '<div class="mini">' + [['참여한 날', '142', '일', '3기 평일 174일 중 82%'], ['활동 완료', '486', '번', '3기 오늘의 활동 522개 중'], ['연속 참여', '19', '일', '가장 길게 이어간 날'], ['해본 활동', '12', '종', '모든 두뇌활동 중']].map(function (k) { return '<div class="card"><span class="lab">' + k[0] + '</span><div class="v">' + k[1] + '<small>' + k[2] + '</small></div><span class="cap">' + k[3] + '</span></div>'; }).join('') + '</div>' +
-      stepCard('10월', '3,412', 34, '약 2.3km · 136kcal') +
+      stepMonCard('10월', '3,412', 34, '약 2.3km · 136kcal') +
       linkList([{ act: 'qres', t: '자가진단 결과', s: '마지막 검사 8월 12일' }, { act: 'cert', t: '3기 수료증', s: '11월 1일에 발급됐어요' }]);
   } else {
     out = rankCard('맬리 전체 순위', '11월 기준', MYF(s), 12480, 412 + dc * 12, '<div class="up">' + ic('up') + '10월보다 ' + (3398 - MYF(s)) + '계단 올랐어요</div><div class="cap rkscope">맬리를 쓰는 모든 회원과 겨뤄요</div>' + distHTML(true, false, '12,480', '@T') + '<div class="axis"><span>낮음</span><span>12,480명의 활동 점수</span><span>높음</span></div><div class="two" style="grid-template-columns:1fr"><button class="btn s md" type="button" data-act="rank">내 순위</button></div>') +
@@ -7508,7 +7507,7 @@ function perfHTML(s, c) {
       
       '<div class="card c20"><span class="lab">가장 많이 한 활동</span><div class="top1">' + gimg('g09', 's64') + '<div class="m"><div class="a">진짜 색깔 찾기</div><div class="cap">' + dot('주의력 · 11월에 7번') + '</div></div><div class="r"><b>380<small>점</small></b><div class="cap">최고 기록</div></div></div></div>' +
       pqCard(s, c) +
-      stepCard('11월', '2,480', 25, '약 1.6km · 99kcal') +
+      stepMonCard('11월', '2,480', 25, '약 1.6km · 99kcal') +
       linkList([{ act: 'qres', t: '자가진단 결과', s: '마지막 검사 11월 3일' }, { act: 'ci', t: '함께하는 기관 찾기', s: '다니는 곳을 찾아봐요' }]);
   }
   var hero = T === 'free' ? lvBanner(23, st.dry) : T === 'class' ? lvBanner(64, st.dry) : T === 'break' ? lvBanner(142, st.dry) : '';
