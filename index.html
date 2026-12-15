@@ -7023,7 +7023,7 @@ function chart(data, onKey, unit) {
 /* 2026-11-25 C안: 분포 그래프 '나' 막대 위에 바로 앞 순위까지 남은 점수 (이름은 안 보임) */
 function distHTML(on, off, n, tip) { var s = '', ME = st.tie ? 18 : 14; for (var k = 0; k < 19; k++) s += '<i class="' + (on && k === ME ? 'on' : '') + '" style="height:' + Math.round(16 + 48 * Math.exp(-Math.pow((k - 9) / 4.6, 2))) + 'px">' + (on && k === ME ? (tip ? '<b class="dtip">나 · ' + tip + '</b>' : '<b>나</b>') : '') + '</i>'; return '<div class="dist ' + (off ? 'off' : '') + (tip ? ' hasTip' : '') + '" role="img" aria-label="' + (n || '948') + '명의 활동 점수 분포' + (tip ? ', 나는 ' + tip : '') + '">' + s + '</div>'; }
 function calHTML(c, label, blanks, days, today) {
-  var A = c.ab.cal === 'A', h = ['일', '월', '화', '수', '목', '금', '토'].map(function (d) { return '<div class="h">' + d + '</div>'; }).join('');
+  var A = false /* 12/15 김소리님: 참여 달력은 채워지는 원 하나로 확정(저장된 예전 조합 값이 남아 있어도 같은 모양) */, h = ['일', '월', '화', '수', '목', '금', '토'].map(function (d) { return '<div class="h">' + d + '</div>'; }).join('');
   for (var b = 0; b < blanks; b++) h += '<span></span>';
   for (var d = 1; d <= days; d++) {
     var fut = today && d > today, wd = (blanks + d - 1) % 7, we = wd === 0 || wd === 6, n = fut || we || (st.mon0 && d === today) ? 0 : dayN(d), wf = we && !fut && dayW(d), cls = fut ? 'f' : (we ? (A ? 'n0 we' + (wf ? ' wa' : '') : (wf ? 'n3 we' : 'we')) : 'n' + n) + (d === today ? ' t' : ''); /* 12/15 김소리님: 기존 앱처럼 원이 채워지는 모양. 주말은 1가지만 해도 꽉 채워요(점 배지 없음) */ /* 12/9: 1차는 주말 쉬는 날(운동회 3차) → 주말 칸은 표시 없음 */
@@ -9441,7 +9441,6 @@ function renderDev(s, c, anim) {
 
 var AB = [
   ['title', '오늘 제목', '기관 이름 (v1)', '박영자님, 반가워요 (DS 견본)', 'B'],
-  ['cal', '참여 달력', '처음 시안 (채운 원 · 민트 테두리 · 민트 면)', '1/3씩 채워지는 원 (v1)', 'A'],
   ['wkEv', '주말 운동회 · 한 판 종목 수', '', '', 'B', '', [['A', '매주 3종 + 하트 그리기 (약 5분)'], ['B', '9종 모두 (약 10분, 지금 만들어진 그대로)'], ['C', '1종만 (약 1분)']]],
   ['wkRk', '주말 운동회 · 순위 범위', '', '', 'A', '', [['A', '전체 순위 + 우리 기관 탭 (상품은 전체 기준)'], ['B', '전체 순위 하나만'], ['C', '일반 회원 · 기관 회원 따로 (상품도 따로)']]],
   ['wkDay', '주말 운동회 · 열리는 날', '', '', 'A', '', [['A', '토 · 일 합쳐 한 회차 (일요일 밤 9시 마감)'], ['B', '일요일 하루만']]],
