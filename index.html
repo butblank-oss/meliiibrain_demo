@@ -11535,8 +11535,8 @@ function dsPlace() {
   ms.forEach(function (n) {
     var el = n.parentElement, er = el.getBoundingClientRect(); if (!er.width && !er.height) return;
     var sc = el.offsetWidth ? er.width / el.offsetWidth : 1, S = 22 * sc, clips = [];
-    for (var q = el; q && q !== document.body; q = q.parentElement) { var cs = getComputedStyle(q); if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') { clips.push(q.getBoundingClientRect()); } if (q === live) break; }
-    clips.push(lr);
+    for (var q = el; q && q !== document.body; q = q.parentElement) { var cs = getComputedStyle(q); if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') { var cr = q.getBoundingClientRect(); clips.push(/auto|scroll/.test(cs.overflowY) ? { left: cr.left, right: cr.right, top: -1e9, bottom: 1e9 } : cr); } if (q === live) break; } /* 12/15: 스크롤 상자는 좌우로만 따져요(아래쪽 카드 번호가 모두 화면 밖 자리로 밀리던 것) */
+    clips.push({ left: lr.left, right: lr.right, top: -1e9, bottom: 1e9 }); for (var q2 = live.parentElement; q2 && q2 !== document.body; q2 = q2.parentElement) { var cs2 = getComputedStyle(q2); if (cs2.overflowX !== 'visible' || cs2.overflowY !== 'visible') { var c2 = q2.getBoundingClientRect(); clips.push({ left: c2.left, right: c2.right, top: -1e9, bottom: 1e9 }); } } /* 12/15: 휴대폰 화면 테두리 밖으로 번호가 반쯤 잘리지 않게 */
     var C = [[er.left - S - 3 * sc, er.top], [er.left - S * 0.5, er.top - S * 0.5], [er.left, er.top - S - 3 * sc], [er.right - S * 0.5, er.top - S * 0.5], [er.right + 3 * sc, er.top], [er.right - S - 4 * sc, er.top + 4 * sc], [er.left + 4 * sc, er.top + 4 * sc], [er.left - S - 3 * sc, er.bottom - S], [er.left + 4 * sc, er.bottom + 3 * sc]];
     var best = null, bs = 1e12;
     C.forEach(function (c, i) {
@@ -11550,6 +11550,8 @@ function dsPlace() {
     var bl = parseFloat(getComputedStyle(el).borderLeftWidth) || 0, bt = parseFloat(getComputedStyle(el).borderTopWidth) || 0;
     n.style.left = ((best.left - er.left) / sc - bl) + 'px'; n.style.top = ((best.top - er.top) / sc - bt) + 'px'; n.style.right = 'auto'; placed.push(best);
   });
+  /* 12/15 김소리님(번호가 가려져요): 번호가 그 요소나 위 상자의 '넘치면 숨김'에 잘리면 그 상자만 넘쳐도 보이게(스크롤 목록은 그대로) */
+  ms.forEach(function (n) { var nr = n.getBoundingClientRect(); for (var q = n.parentElement; q && q !== live; q = q.parentElement) { var cs = getComputedStyle(q); if (/auto|scroll/.test(cs.overflowY + cs.overflowX)) break; if (cs.overflow !== 'visible' || cs.overflowX !== 'visible') { var qr = q.getBoundingClientRect(); if (nr.left < qr.left - 0.5 || nr.top < qr.top - 0.5 || nr.right > qr.right + 0.5 || nr.bottom > qr.bottom + 0.5) { q.style.overflow = 'visible'; q.classList.add('dsOv'); } } } });
 }
 /* 12/4 김소리님: 시연 모드. 진행 중 기관 회원 · 아이폰 · 글자 100%로 첫 화면 → 가입 → 첫날 3가지 → 알림 허용 → 두뇌활동 게임 → 기록 순위까지, 다음에 누를 곳을 노란 테두리와 아래 한 줄로 알려 줘요 */
 var DEMO = { on: false }, DEMO_PH = '98765678';
