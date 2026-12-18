@@ -7059,7 +7059,7 @@ body.edMode #live *{cursor:text!important}body.edMode #live :is(p,h1,h2,h3,b,spa
 .dev .qlv.l2 { background: #FFF0E0; color: #A85300; }
 .dev :is(.sheet, .qdPg) .qdB .qdSc b.l2 { color: #A85300; }
 .dev em.hk2 { color: #A85300; }
-.dev :is(.sheet, .qdPg) .qdSc .qdGood { margin-left: 10px; white-space: nowrap; } /* 12/18 김소리님: 점수 바로 옆에 '낮을수록 좋아요'(줄이 넘치면 통째로 다음 줄) */
+.dev :is(.sheet, .qdPg) .qdB .qdSc { flex-wrap: wrap; row-gap: 2px; } .dev :is(.sheet, .qdPg) .qdSc .qdGood { margin-left: 0; padding-left: 0; white-space: nowrap; } .dev :is(.sheet, .qdPg) .qdB .qdSc { column-gap: 10px; } /* 줄이 넘치면 flex 줄바꿈으로 왼쪽 끝에 맞춰 내려가요(사이 간격은 gap 6 + 4) */ /* 12/18 김소리님: 점수 바로 옆에 '낮을수록 좋아요'(줄이 넘치면 통째로 다음 줄) */
 .dev :is(.sheet, .qdPg) .qdLvIn li.l2.on .n { color: #A85300; }
 .dev .qdBar i.l2, .dev .qdLg i.l2, .dev .qdLv i.l2 { background: #F5A100; }
 .dev .sxLvC.l2 { background: #FFF0E0; color: #A85300; } .dev .sxBt .l2.on { background: #F5A100 !important; } .dev .sxLd .l2 i { background: #F5A100; }
