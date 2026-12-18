@@ -6998,6 +6998,25 @@ body.edMode #live *{cursor:text!important}body.edMode #live :is(p,h1,h2,h3,b,spa
 .dev .sheet .qcX small { font-size: 1em; color: var(--text-3); font-weight: 400; }
 .dev .sheet .qcD .qcUp { color: var(--text-accent); }
 .dev .sheet .qcHint { margin: 4px 0 0; font-size: calc(15px * (1 + (var(--fs) - 1) * 0.7)); color: var(--text-3); }
+/* 12/18 김소리님 B안(토스식): 문장 크게 · 구역은 굵은 회색 띠(8) · 흰 바탕에 촘촘하게 */
+.dev .sheet .qdB .qdH { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 12px; } .dev .sheet .qdB .qdH h3 { white-space: nowrap; }
+.dev .sheet .qdB .qdI { width: 32px; height: 32px; border-radius: 9px; }
+.dev .sheet .qdB .qdH h3 { margin: 0; font-size: calc(15px * (1 + (var(--fs) - 1) * 0.7)) !important; font-weight: 600; color: var(--text-2); line-height: 1.3; }
+.dev .sheet .qdB .qdD { margin: 0 0 0 auto; font-size: calc(15px * (1 + (var(--fs) - 1) * 0.7)); color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dev .sheet .qdB .qdM { margin: 0; font-size: calc(24px * (1 + (var(--fs) - 1) * 0.6)); line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; color: var(--text); word-break: keep-all; }
+.dev .sheet .qdB .qdSc { display: flex; align-items: center; gap: 6px; margin: 10px 0 14px; }
+.dev .sheet .qdB .qdSc b { font-size: calc(22px * (1 + (var(--fs) - 1) * 0.6)); font-weight: 700; letter-spacing: -0.02em; color: var(--text-accent, #1E7A56); line-height: 1.2; }
+.dev .sheet .qdB .qdSc b.l1 { color: var(--warning, #8F5F00); } .dev .sheet .qdB .qdSc b.l2 { color: #B42328; }
+.dev .sheet .qdB .qdSc .of { font-size: calc(15px * (1 + (var(--fs) - 1) * 0.7)); color: var(--text-3); }
+.dev .sheet .qdB .qdSc .qlv { margin-left: 2px; }
+.dev .sheet .qdB .qdCmp, .dev .sheet .qdB .qdInfo { position: relative; margin: 20px 0 0; padding: 28px 0 0; border-top: 0; background: none; border-radius: 0; }
+.dev .sheet .qdB .qdCmp::before, .dev .sheet .qdB .qdInfo::before { content: ''; position: absolute; top: 0; left: -24px; right: -24px; height: 8px; background: var(--gray-100, #F2F4F6); }
+.dev .sheet .qdB .qdCt, .dev .sheet .qdB .qdInfo .qdCt { margin: 0 0 12px; font-size: calc(17px * (1 + (var(--fs) - 1) * 0.7)); font-weight: 700; color: var(--text); }
+.dev .sheet .qdB .qdInfo dl { gap: 8px; }
+.dev .sheet .qdB .qdInfo dt { font-size: calc(15px * (1 + (var(--fs) - 1) * 0.7)); color: var(--text-3); min-width: 3.4em; }
+.dev .sheet .qdB .qdInfo dd { font-size: calc(15px * (1 + (var(--fs) - 1) * 0.7)); color: var(--text); text-align: left; }
+.dev .sheet .qdB .qdInfo p { border-top: 0; padding-top: 0; margin-top: 10px; color: var(--text-3); }
+.dev .sheet .qdB .qcD { margin-top: 8px; }
 /* 12/18 두뇌활동 3 점검: 점수 단위는 숫자의 68% · 600 · --text-2(디자인 시스템 .unit), 글자 크기를 따라 커져요 */
 .dev .rcpg .rcSc b { font-variant-numeric: tabular-nums; }
 .dev .rcpg .rcSc small { font-size: calc(17px * (1 + (var(--fs) - 1) * 0.6) * 0.68); font-weight: 600; color: var(--text-2); }
@@ -7891,11 +7910,12 @@ function qdetHTML(n) {
   var seg = r.R.map(function (x, i) { var a = w(x[0]), b = i < r.R.length - 1 ? w(r.R[i + 1][0]) : 100; return '<i class="l' + (r.L ? r.L[i] : i) + ((r.L ? r.L[i] : i) === lv ? ' on' : '') + '" style="left:' + a + '%;width:' + (b - a) + '%"></i>'; }).join('');
   var lvl = r.R.map(function (x, i) { var li = r.L ? r.L[i] : i, on = li === lv; return '<li class="' + (on ? 'on' : '') + '"><i class="l' + li + '"></i><span class="n">' + qLvN(r, li) + (on ? '<em>지금</em>' : '') + '</span><span class="rg">' + x[0] + ' ~ ' + x[1] + u + '</span></li>'; }).join('');
   var row = function (k, v, cl) { return '<div class="qdR"><span class="k">' + k + '</span><span class="v' + (cl ? ' ' + cl : '') + '">' + v + '</span></div>'; };
-  return '<div class="qdBody"><div class="qdH"><img class="qdI" src="' + timg(n) + '" alt=""><div class="qdHt"><h3 id="sh-t">' + tNm(n) + '</h3><p class="qdD">검사일 : ' + qYmd(d) + '</p></div></div>' +
-    '<div class="qdSc" role="img" aria-label="' + r.mx + u + ' 만점에 ' + r.sc + u + ', ' + qLvN(r, lv) + '"><b>' + r.sc + '</b><span class="u">' + u + '</span><span class="qlv l' + lv + '">' + qLvN(r, lv) + '</span></div>' +
+  /* 12/18 김소리님: B안(토스식) 채택. 머리(검사 이름 · 검사일) → 지금 상태 문장 크게 → 점수 · 단계 → 단계 막대 → 굵은 회색 띠 → 지난번과 비교 → 띠 → 검사 안내 */
+  return '<div class="qdBody qdB"><div class="qdH"><img class="qdI" src="' + timg(n) + '" alt=""><h3 id="sh-t">' + tNm(n) + '</h3><span class="qdD">' + qYmd(d) + '</span></div>' +
+    '<p class="qdM">' + r.m[lv].replace(/([.?]) /g, '$1<br>').replace(/\.$/, '') + '</p>' +
+    '<div class="qdSc" role="img" aria-label="' + r.mx + u + ' 만점에 ' + r.sc + u + ', ' + qLvN(r, lv) + '"><b class="l' + lv + '">' + r.sc + u + '</b><span class="of">' + r.mx + u + ' 중</span><span class="qlv l' + lv + '">' + qLvN(r, lv) + '</span></div>' +
     '<div class="qdBar" aria-hidden="true">' + seg + '<em class="l' + lv + '" style="left:' + w(r.sc) + '%"></em></div>' +
-    '<ul class="qdLv qdLvIn" aria-label="단계">' + r.R.map(function (x, i) { var li = r.L ? r.L[i] : i, on = li === lv, a = w(x[0]), b2 = i < r.R.length - 1 ? w(r.R[i + 1][0]) : 100; return '<li class="l' + li + (on ? ' on' : '') + '" style="flex:' + (b2 - a) + ' 1 0%"><span class="n">' + qLvN(r, li) + '</span><span class="rg">' + x[0] + ' ~ ' + x[1] + u + '</span></li>'; }).join('') + '</ul>' + /* 12/18 김소리님 댓글: 단계 이름 · 점수 범위를 막대 바로 아래 각 구간 자리에 합쳐 보여 줘요(따로 목록 없음) */
-    '<p class="qdM">' + r.m[lv].replace(/([.?]) /g, '$1<br>') + '</p>' +
+    '<ul class="qdLv qdLvIn" aria-label="단계">' + r.R.map(function (x, i) { var li = r.L ? r.L[i] : i, on = li === lv, a = w(x[0]), b2 = i < r.R.length - 1 ? w(r.R[i + 1][0]) : 100; return '<li class="l' + li + (on ? ' on' : '') + '" style="flex:' + (b2 - a) + ' 1 0%"><span class="n">' + qLvN(r, li) + '</span><span class="rg">' + x[0] + ' ~ ' + x[1] + u + '</span></li>'; }).join('') + '</ul>' +
     (function () { var hp = qHasPrev(n), pd = qPrevDate(d), df = Math.round((r.sc - r.pv) * 10) / 10, mo = function (x) { return x.replace(/ \d+일$/, ''); }, nx = qNext(ctl, n, d), now = st.qDone.indexOf(n) < 0;
       /* 12/18 김소리님 댓글: 한 그래프에 지난번 · 이번을 꺾은선으로, 다음 검사는 점선으로 미리 보여 줘요(첫 검사도 이번 + 다음 점선). 줄면 '-1점 좋아졌어요', 낮을수록 좋다는 걸 늘 함께 */
       var hi = 26, lo = 74, y1 = df === 0 ? 50 : (r.pv > r.sc ? hi : lo), y2 = hp ? (df === 0 ? 50 : (r.sc > r.pv ? hi : lo)) : 50, X = hp ? [17, 50, 83] : [30, 70], xc = hp ? X[1] : X[0], xn = X[X.length - 1];
@@ -7908,7 +7928,7 @@ function qdetHTML(n) {
         '<span class="qcP me" style="left:' + xc + '%;top:' + y2 + '%"></span><b class="qcS me" style="left:' + xc + '%;top:' + y2 + '%">' + r.sc + u + '</b><span class="qcP nx" style="left:' + xn + '%;top:' + y2 + '%"></span></div>' +
         '<div class="qcX" aria-hidden="true">' + (hp ? '<span style="left:' + X[0] + '%">' + mo(pd) + '<small>지난번</small></span>' : '') + '<span class="me" style="left:' + xc + '%">' + mo(d) + '<small>이번</small></span>' + nLb.replace('<span class="nx', '<span style="left:' + xn + '%" class="nx') + '</div></div>' +
         (hp ? '<p class="qcD">' + dtx + '</p>' : '') + '<p class="qcHint">' + hint + (now || ctl.tier === 'class' ? '' : '<br>다음 검사는 검사 후 3달 뒤예요') + '</p></div>'; })() +
-    '<div class="qdInfo" role="note" aria-label="검사 안내"><b class="qdIt">검사 안내</b><dl><div><dt>검사명</dt><dd>' + (r.of || n).replace(/-/g, '\u2011') + '</dd></div><div><dt>문항</dt><dd>' + QQN[n] + (r.wk ? ' · ' + r.wk + ' 기준' : '') + '</dd></div></dl><p>진단을 대신하는 검사는 아니에요.</p></div></div>' +
+    '<div class="qdInfo" role="note" aria-label="검사 안내"><h4 class="qdCt">검사 안내</h4><dl><div><dt>검사명</dt><dd>' + (r.of || n).replace(/-/g, '\u2011') + '</dd></div><div><dt>문항</dt><dd>' + QQN[n] + (r.wk ? ' · ' + r.wk + ' 기준' : '') + '</dd></div></dl><p>진단을 대신하는 검사는 아니에요.</p></div></div>' +
     '<div class="qdFt">' + (lv === 2 ? '<button class="btn p" type="button" data-act="callhc">기관에 전화하기</button><button class="btn g" type="button" data-act="close">닫기</button>' : '<button class="btn g" type="button" data-act="close">닫기</button>') + '</div>'; /* 12/18 김소리님: 큰 글자에서 글은 시트 안에서 밀어 보고, 버튼은 늘 바로 누를 수 있게 맨 아래 고정 */
 }
 
@@ -9940,13 +9960,13 @@ var DESC = {
       ['C03 · 글자 200%', '큰 글자', '이름 · 설명은 줄이 늘고 점수는 오른쪽 그대로. 밀어서 봐요(목록 화면)', '정책 01']
     ] },
   qdet: { id: 'C04', name: '검사 결과 시트', depth: 'Depth 1 · 아래에서 올라오는 시트(화면 가장자리 12 · 모서리 24 · 뒤 어둡게 20%)',
-    chips: ['화면 ID C04 · 목록 두뇌활동-4', '12/18 김소리님 다시 구성', '정책 05 3장', '이 화면 : 기관 회원 · 9월 24일 · 처음 한 검사'],
+    chips: ['화면 ID C04 · 목록 두뇌활동-4', '12/18 김소리님 B안(토스식) : 문장 크게 · 굵은 회색 띠로 구역 나눔', '정책 05 3장', '이 화면 : 기관 회원 · 9월 24일 · 처음 한 검사'],
     rows: [
-      ['.sheet .qdH', '머리', '검사 그림 · 이름 · 날짜', '검사 그림 48(모서리 12) + 이름 "마음 살펴보기" 20 Bold + 아래 "검사일 : 2026.09.02" 15 회색. 왼쪽 정렬(12/18 김소리님)', '날짜 = 이 결과를 낸 날(서버 값)', '화면 읽기: 시트가 열리면 제목부터', 1],
-      ['.sheet .qdSc', '점수', '점수 + 단계 칩', '숫자 40 Bold + 단위 27 회색 + 단계 칩 15 Bold. 걷는 힘은 "초"', '칩 이름은 검사마다 달라요(아래 노출 문구 표 ①)', '화면 읽기 "15점 만점에 4점, 안정"', 2],
-      ['.sheet .qdBar', '막대', '점수 막대', '높이 12 막대. 구간은 모두 회색(--gray-200), 지금 구간만 단계 색(안정 --mint-500 · 살펴봐요 주황 · 상담 권유 --error). 내 점수 자리 흰 동그라미 20(테두리 지금 단계 색)', '장식이라 화면 읽기는 건너뜀', '-', 3],
-      ['.sheet .qdLv', '막대 아래', '단계 이름 · 범위', '막대 각 구간 바로 아래에 단계 이름 15 SemiBold + 범위 "0 ~ 7점" 15 회색(구간 너비 비율로 나눔, 따로 목록 없음). 지금 단계는 단계 색으로 굵게', '좁은 구간은 글이 두 줄로 내려가요(글자 200%)', '-', 4],
-      ['.sheet .qdM', '설명', '한 줄 풀이', '17 SemiBold 검정, 문장마다 줄바꿈', '노출 문구 표 ②', '-', 5],
+      ['.sheet .qdH', '머리', '검사 이름 · 검사일', '검사 그림 32(모서리 9) + 이름 "마음 살펴보기" 15 SemiBold 회색 + 오른쪽 날짜 "2026.09.02" 15 연회색. 한 줄(글자가 커지면 날짜가 아래 줄로)', '날짜 = 이 결과를 낸 날(서버 값)', '화면 읽기: 시트가 열리면 검사 이름부터', 1],
+      ['.sheet .qdM', '제목', '지금 상태 문장', '시트에서 가장 큰 글: 24 Bold 검정(문장마다 줄바꿈). 예: "마음이 편안한 상태예요"', '노출 문구 표 ②. 점수보다 먼저 보여요(12/18 김소리님 B안: 토스식)', '-', 2],
+      ['.sheet .qdSc', '점수', '점수 · 단계', '"4점" 22 Bold 단계 색(안정 초록 · 살펴봐요 갈색 · 상담 권유 빨강) + "15점 중" 15 회색 + 단계 칩 15', '칩 이름은 검사마다 달라요(노출 문구 표 ①)', '화면 읽기 "15점 만점에 4점, 안정"', 3],
+      ['.sheet .qdBar', '막대', '단계 막대', '높이 12. 구간은 모두 회색(--gray-200), 지금 구간만 단계 색(안정 --mint-500 · 살펴봐요 주황 · 상담 권유 --error). 내 점수 자리 흰 동그라미 20(테두리 지금 단계 색)', '장식이라 화면 읽기는 건너뜀', '-', 4],
+      ['.sheet .qdLv', '막대 아래', '단계 이름 · 범위', '막대 각 구간 바로 아래에 단계 이름 15 + 범위 "0 ~ 7점" 15 회색(구간 너비 비율). 지금 단계는 단계 색으로 굵게', '좁은 구간은 글이 두 줄로(글자 200%)', '-', 5],
       ['.sheet .qdCmp', '그래프', '지난번과 비교', '가로줄 위 16 + 이름 "지난번과 비교" 15 회색. 한 그래프에 꺾은선(높이 96): 왼쪽 점 지난번(흰 점 · 회색 테), 오른쪽 점 이번(검정 점), 점 위 점수 17 Bold, 아래 "6월 / 지난번" · "9월 / 이번" 15. 높은 점수가 위(두 점 높이 26% · 74% 고정, 같으면 가운데). 그래프 아래 초록 "-1점 좋아졌어요" 17 + "점수가 낮을수록 좋아요" 15 회색', '처음 한 검사면 제목 "내 기록" + 이번 점 + 다음 검사 점선만(12/18 김소리님 댓글). 늘었으면 "+1점 늘었어요"(평가 말 없음). 노출 문구 표 ③', '화면 읽기 "지난번 6월 2일 5점, 이번 9월 2일 4점, 1점 줄어 좋아졌어요. 점수가 낮을수록 좋아요"', 6],
       ['.sheet .qcP.nx', '그래프', '다음 검사(점선)', '꺾은선 오른쪽 끝에 점선 + 빈 점선 동그라미로 다음 검사를 미리 보여 줘요. 아래 라벨 "12월 / 다음 검사"(일반은 "12월 2일"), 이번 차례에 아직 안 했으면 초록 "지금 / 할 수 있어요". 그래프 아래 "점수가 낮을수록 좋아요" + 일반 회원만 둘째 줄 "다음 검사는 검사 후 3달 뒤예요"(기관은 둘째 줄 없음, 12/18 김소리님)', '첫 검사도 이번 점 + 다음 점선만 보여요(제목 "내 기록"). 따로 "다음 검사" 줄은 없어요(12/18 김소리님 댓글)', '-', 7],
       ['.sheet .qdInfo', '안내 박스', '검사 안내', '시트 아래 회색 면 하나(--gray-100 · 모서리 12 · 안쪽 16): 제목 "검사 안내" 15 Bold + 줄 "검사명 · 한국형 노인우울척도 단축형(SGDS-K)" · "문항 · 15문항 · 지난 1주일 기준"(이름 15 회색 · 값 15) + 가는 선 아래 "진단을 대신하는 검사는 아니에요."', '모든 검사 같은 틀(12/18 김소리님). 시트 안 면 하나라 카드 안 카드가 아니에요', '화면 읽기: 안내(note) "검사 안내"', 8],
@@ -10821,7 +10841,7 @@ var DSUB = {
   '두뇌활동 불러오는 중': { par: '기본 화면', id: 'C01-d', what: '서버에서 추천 · 최근 활동 · 검사 상태를 받는 중(0.3초 넘게 걸릴 때만)', rows: [['.mSk', '스켈레톤', '불러오는 중', '제목 "두뇌활동"은 그대로, 아래는 실제 모양의 회색 자리: 오늘의 추천 카드(칩 · 그림 · 두 줄 · 버튼) → 최근 그림 4칸 → 분류 탭 → 게임 카드 2칸', '0.3초 안에 오면 보여 주지 않아요. 10초 넘게 답이 없으면 1-5. 자리는 1.2초 간격으로 은은하게 깜빡(움직임 줄이기면 멈춤)', '화면 읽기 "두뇌활동을 불러오는 중이에요"(상태)', 3]], pol: ['0.3초 넘게 걸리면 실제 카드 모양의 스켈레톤을 보여 줘요(디자인 시스템 12장). 10초 넘으면 불러오기 실패.'], act: [] },
   '검사 결과 · 지난번 기록 있음': { par: '검사 결과 시트', id: 'C04-a', what: '같은 검사를 전에 한 기록이 있을 때(두 번째 검사부터)', rows: [['.sheet .qdCmp', '그래프', '지난번과 비교', '꺾은선 "6월 5점" → "9월 4점" + 아래 초록 "-1점 좋아졌어요" + "점수가 낮을수록 좋아요"', '늘었으면 "+1점 늘었어요"(평가 말 없음)', '화면 읽기 한 문장', 6]], pol: ['지난번 = 이번 바로 전에 같은 검사를 한 기록 1개(서버 값). 날짜와 점수를 나란히 보여 줘요.', '점수가 낮을수록 좋다는 걸 늘 함께 적어요. 줄면 "-N점 좋아졌어요", 늘면 "+N점 늘었어요"(나빠졌어요 같은 말은 쓰지 않음), 같으면 "지난번과 같아요"(12/18 김소리님).'], act: [] },
   '검사 결과 · 일반 회원': { par: '검사 결과 시트', id: 'C04-b', what: '일반 회원(쉬는 기간 기관 회원도 같음)', rows: [['.sheet .qdT', '표', '다음 검사', '"12월 24일부터" + 아래 "검사 후 3달 뒤"', '검사한 날 + 3달, 같은 날짜(그 달에 없으면 말일)', '-', 7]], pol: ['일반 회원은 검사마다 마지막으로 한 날부터 3달 뒤 같은 날짜에 다시 할 수 있어요. 근거를 함께 적어 날짜가 왜 그날인지 알게 해요.'], act: [] },
-  '검사 결과 · 상담 권유': { par: '검사 결과 시트', id: 'C04-c', what: '마음 살펴보기 8점 이상(예: 9점)', rows: [['.sheet .qdSc', '점수', '점수 + 칩', '"9점" + 주황 칩 "상담 권유"', '보건소 서식 말 그대로', '-', 2], ['.sheet .qdM', '설명', '풀이', '"혹시 마음이 불안하신가요? / 기관 담당자와 상담해 보세요."', '12/18 김소리님 확정', '-', 5], ['.sheet .btn', '버튼', '[기관에 전화하기] · [닫기]', '초록 [기관에 전화하기] + 아래 [닫기]', '기관 대표 전화가 없으면 [닫기]만', '-', 9]], pol: ['8점 이상은 "혹시 마음이 불안하신가요? / 기관 담당자와 상담해 보세요"(12/18 김소리님 확정). 시트 아래 "진단을 대신하는 검사는 아니에요"는 모든 검사 같아요.'], act: [] },
+  '검사 결과 · 상담 권유': { par: '검사 결과 시트', id: 'C04-c', what: '마음 살펴보기 8점 이상(예: 9점)', rows: [['.sheet .qdSc', '점수', '점수 + 칩', '"9점" 빨강 + 빨강 칩 "상담 권유"', '-', '-', 3], ['.sheet .qdM', '설명', '풀이', '"혹시 마음이 불안하신가요? / 기관 담당자와 상담해 보세요."', '12/18 김소리님 확정', '-', 2], ['.sheet .btn', '버튼', '[기관에 전화하기] · [닫기]', '초록 [기관에 전화하기] + 아래 [닫기]', '기관 대표 전화가 없으면 [닫기]만', '-', 9]], pol: ['8점 이상은 "혹시 마음이 불안하신가요? / 기관 담당자와 상담해 보세요"(12/18 김소리님 확정). 시트 아래 "진단을 대신하는 검사는 아니에요"는 모든 검사 같아요.'], act: [] },
   '두뇌 건강 검사 처음': { own: true, par: '기본 화면', id: 'C02', what: '이번 검사 차례(기관이 정한 달 · 일반은 3달 뒤)에 두뇌 건강 검사를 하나도 안 했을 때. 예: 첫날 마음 살펴보기를 [다음에 할게요]로 넘긴 사람, 기관의 새 검사 달이 시작된 날', rows: [['.reco', '카드', '추천 카드 · 첫 검사', '위 칩 "9월 검사 0 / 6 완료"(일반 회원 "검사 0 / 6 완료", 아래 검사 머리와 같은 말 · 같은 숫자) + 마음 살펴보기(SGDS-K) · 약 3분. 순서상 맨 앞이라 늘 마음 살펴보기부터', '[알아보기]: 건강 정보 동의를 아직 안 했으면 첫 실행 27번과 같은 안내 화면부터. [다음에]: 기억력 살펴보기로 넘어가고 마음 살펴보기는 맨 뒤로', '-', 3], ['.reco .tstk', '버튼 목록', '검사 동그라미', '6개 모두 흐린 회색 그림, 마음 살펴보기만 초록 테두리(지금 차례)', '흐린 동그라미를 누르면 그 검사가 지금 차례로', '-', 4], ['.selfc .gsh', '섹션 머리', '두뇌 건강 검사 머리', '"9월 검사 0 / 6 완료"', '-', '-', 12], ['.selfc .lrow', '목록 줄', '검사 줄', '첫 줄만 민트 바탕 "마음 · 지금 차례예요", 나머지 5줄 "○○ · 아직 안 했어요" + 회색 [알아보기]. [결과 보기]는 없음', '-', '-', 13]], pol: ['검사를 하나도 안 했을 때의 기본 화면이에요. 추천 카드는 늘 마음 살펴보기(SGDS-K)부터(보건소 요청, 12/18).', '칩과 검사 머리는 "N / 6 완료"로 같은 숫자를 써요(12/18 두뇌활동 2 점검).', '최근에 한 활동은 게임만 보여요(검사를 안 했으니 검사 그림 없음). 최근 한 달 활동이 하나도 없으면 1-3처럼 섹션째 빠져요.'], act: [['[알아보기]', '마음 살펴보기 안내(동의 전) 또는 1번 문항'], ['[다음에]', '추천이 기억력 살펴보기로 바뀜(토스트 없음)'], ['흐린 동그라미', '그 검사가 지금 차례로']] },
   '두뇌활동 불러오기 실패': { par: '기본 화면', id: 'C01-e', what: '서버에서 받지 못함(서버 문제 · 10초 답 없음)', rows: [['.mfsIn', '실패 화면', '공통 · 불러오기 실패', '공통 불러오기 실패 화면을 그대로 써요(정책 01, 모든 화면 같은 모양 · 같은 문구). 이 화면에서는 하단 탭은 그대로', '-', '화면 읽기: 문구를 바로 읽음(알림)', 3], ['.mfsBt .btn', '버튼', '다시 불러오기', '공통 그대로. 성공하면 기본 화면', '-', '-', 4]], pol: ['받지 못하면 공통 불러오기 실패 화면(정책 01)을 그대로 써요. 하단 탭은 그대로.'], act: [['[다시 불러오기]', '다시 받아서 기본 화면을 보여 줘요', function () { var b = document.querySelector('#live .mfsBt .btn'); if (b) b.click(); }]] },
   '하루 활동 시트 · 주말': { par: '하루 활동 시트', id: 'B03-a', what: '달력에서 토 · 일 날짜를 누른 상태(주말에 두뇌활동을 한 날)', rows: [['.sheet h3', '제목', '날짜', '"9월 6일 · 주말" 20 Bold 검정 · 왼쪽', '-', '-', 1], ['.sheet h3 + p', '설명', '쉬는 날', '제목 8 아래 "주말은 쉬는 날이에요" 17 회색', '평일 시트의 "3가지 중 N가지" 자리에 쉬는 날 안내', '-', 2], ['.sheet .card', '목록', '주말 활동', '설명 20 아래, 바탕 상자 없이 한 줄(높이 60): 체크 28 + "두뇌활동 탭 활동" 17 Medium 회색 + 아래 "2개 했어요" 15 회색. 목록 12 아래 "주말에 한 활동은 월간 점수에 들어가지 않아요" 17 회색. 그 24 아래 회색 면 [닫기] 56', '개수 = 그날 두뇌활동 탭에서 끝까지 한 활동 수(게임 · 마음 · 운동 · 검사, 연습 포함). 하나도 안 했으면 회색 빈 원 + "이날은 쉬었어요"(탓하는 말 없이). 달력 칸은 1개 이상이면 꽉 찬 원, 0개면 숫자만. 줄은 누르지 않아요', '화면 읽기: "두뇌활동 탭 활동, 2개 했어요"', 3]], pol: ['주말은 오늘의 활동이 없어서 3가지 목록 대신 두뇌활동 탭에서 한 개수만 보여요.', '주말 활동은 월간 점수 · 순위 · 참여한 날에 들어가지 않아요. 요일 리듬의 토 · 일 막대에만 들어가요.', '가입한 날이 토 · 일이면 그날은 평일처럼 오늘의 활동 3가지가 있어서 평일 시트(기록-1-1)가 열려요(03 정책).'] },
