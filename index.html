@@ -6965,7 +6965,7 @@ body.edMode #live *{cursor:text!important}body.edMode #live :is(p,h1,h2,h3,b,spa
 .dev .sheet .qdH, .dev .sheet .qdSc, .dev .sheet .qdBar, .dev .sheet .qdLv, .dev .sheet .qdM, .dev .sheet .qdT, .dev .sheet .qdOf { flex: none; } /* 큰 글자에서 시트가 길어지면 막대가 눌려 얇아지지 않게(시트 안에서 밀어 봐요) */
 
 /* 12/18 김소리님 댓글: 지난번 · 이번 꺾은선 */
-.dev .sheet .qcPl { position: relative; height: 96px; margin: 4px 0 0; border-bottom: 1px solid var(--border); }
+.dev .sheet .qcPl { position: relative; height: 96px; margin: calc(28px * (1 + (var(--fs) - 1) * 0.7)) 0 0; border-bottom: 1px solid var(--border); }
 .dev .sheet .qcPl svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .dev .sheet .qcPl line { stroke: var(--text); stroke-width: 2.5; }
 .dev .sheet .qcP { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--surface); border: 3px solid var(--gray-400, #B0B8C1); box-sizing: border-box; }
@@ -6978,6 +6978,13 @@ body.edMode #live *{cursor:text!important}body.edMode #live :is(p,h1,h2,h3,b,spa
 .dev .sheet .qcX small { font-size: 1em; color: var(--text-3); font-weight: 400; }
 .dev .sheet .qcD .qcUp { color: var(--text-accent); }
 .dev .sheet .qcHint { margin: 4px 0 0; font-size: calc(15px * (1 + (var(--fs) - 1) * 0.7)); color: var(--text-3); }
+/* 12/18 김소리님 댓글: 다음 검사 점선 · 날짜 라벨을 점 자리에 */
+.dev .sheet .qcPl line.dash { stroke: var(--gray-400, #B0B8C1); stroke-dasharray: 5 5; }
+.dev .sheet .qcP.nx { border: 2px dashed var(--gray-400, #B0B8C1); background: var(--surface); }
+.dev .sheet .qcX { position: relative; display: block; height: calc(2.8em * (1 + (var(--fs) - 1) * 0.7)); }
+.dev .sheet .qcX span { position: absolute; transform: translateX(-50%); white-space: nowrap; align-items: center; }
+.dev .sheet .qcX span.nx { color: var(--text-2); } .dev .sheet .qcX span.nx.up { color: var(--text-accent); font-weight: 600; }
+.dev .sheet .qcHint { word-break: keep-all; line-height: 1.45; }
 /* 12/18 김소리님 댓글: 단계 이름 · 범위를 막대 구간 바로 아래에 */
 .dev .sheet .qdBar { margin-bottom: 8px; }
 .dev .sheet .qdLv.qdLvIn { flex-direction: row; gap: 0; }
@@ -7865,14 +7872,18 @@ function qdetHTML(n) {
     '<div class="qdBar" aria-hidden="true">' + seg + '<em style="left:' + w(r.sc) + '%"></em></div>' +
     '<ul class="qdLv qdLvIn" aria-label="단계">' + r.R.map(function (x, i) { var li = r.L ? r.L[i] : i, on = li === lv, a = w(x[0]), b2 = i < r.R.length - 1 ? w(r.R[i + 1][0]) : 100; return '<li class="l' + li + (on ? ' on' : '') + '" style="flex:' + (b2 - a) + ' 1 0%"><span class="n">' + qLvN(r, li) + '</span><span class="rg">' + x[0] + ' ~ ' + x[1] + u + '</span></li>'; }).join('') + '</ul>' + /* 12/18 김소리님 댓글: 단계 이름 · 점수 범위를 막대 바로 아래 각 구간 자리에 합쳐 보여 줘요(따로 목록 없음) */
     '<p class="qdM">' + r.m[lv].replace(/([.?]) /g, '$1<br>') + '</p>' +
-    (function () { var hp = qHasPrev(n), pd = qPrevDate(d), df = Math.round((r.sc - r.pv) * 10) / 10, mo = function (x) { return x.replace(/ \d+일$/, ''); };
-      /* 12/18 김소리님 댓글: 지난번 · 이번을 한 그래프에 꺾은선으로, 줄면 '-1점 좋아졌어요'로 표시하고 낮을수록 좋다는 걸 알려 줘요 */
-      var hi = 26, lo = 74, y1 = df === 0 ? 50 : (r.pv > r.sc ? hi : lo), y2 = df === 0 ? 50 : (r.sc > r.pv ? hi : lo);
+    (function () { var hp = qHasPrev(n), pd = qPrevDate(d), df = Math.round((r.sc - r.pv) * 10) / 10, mo = function (x) { return x.replace(/ \d+일$/, ''); }, nx = qNext(ctl, n, d), now = st.qDone.indexOf(n) < 0;
+      /* 12/18 김소리님 댓글: 한 그래프에 지난번 · 이번을 꺾은선으로, 다음 검사는 점선으로 미리 보여 줘요(첫 검사도 이번 + 다음 점선). 줄면 '-1점 좋아졌어요', 낮을수록 좋다는 걸 늘 함께 */
+      var hi = 26, lo = 74, y1 = df === 0 ? 50 : (r.pv > r.sc ? hi : lo), y2 = hp ? (df === 0 ? 50 : (r.sc > r.pv ? hi : lo)) : 50, X = hp ? [17, 50, 83] : [30, 70], xc = hp ? X[1] : X[0], xn = X[X.length - 1];
       var dtx = df < 0 ? '<b class="qcUp">' + df + u + ' 좋아졌어요</b>' : df === 0 ? '<b>지난번과 같아요</b>' : '<b>+' + df + u + '</b> 늘었어요';
-      if (!hp) return ''; /* 12/18 김소리님 댓글: 첫 검사면 지난번과 비교 칸을 아예 빼요 */ return '<div class="qdCmp"><h4 class="qdCt">지난번과 비교</h4>' + (hp ? '<div class="qcLn" role="img" aria-label="지난번 ' + pd + ' ' + r.pv + u + ', 이번 ' + d + ' ' + r.sc + u + ', ' + (df < 0 ? (-df) + u + ' 줄어 좋아졌어요' : df === 0 ? '같아요' : df + u + ' 늘었어요') + '. ' + (r.u ? '시간이 짧을수록' : '점수가 낮을수록') + ' 좋아요"><div class="qcPl" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="25" y1="' + y1 + '" x2="75" y2="' + y2 + '" vector-effect="non-scaling-stroke"/></svg>' +
-        '<span class="qcP" style="left:25%;top:' + y1 + '%"></span><span class="qcP me" style="left:75%;top:' + y2 + '%"></span><b class="qcS" style="left:25%;top:' + y1 + '%">' + r.pv + u + '</b><b class="qcS me" style="left:75%;top:' + y2 + '%">' + r.sc + u + '</b></div>' +
-        '<div class="qcX" aria-hidden="true"><span>' + mo(pd) + '<small>지난번</small></span><span class="me">' + mo(d) + '<small>이번</small></span></div></div><p class="qcD">' + dtx + '</p><p class="qcHint">' + (r.u ? '시간이 짧을수록' : '점수가 낮을수록') + ' 좋아요</p>' : '<p class="qcF">첫 검사라 다음부터 비교해 드려요.</p>') + '</div>'; })() +
-    (function () { var x = qNext(ctl, n, d); return '<div class="qdT">' + row('다음 검사', x[0] + (x[1] ? '<small class="qdNs">' + x[1] + '</small>' : ''), x[2]) + '</div>'; })() +
+      var hint = (r.u ? '시간이 짧을수록' : '점수가 낮을수록') + ' 좋아요';
+      var nLb = now ? '<span class="nx up">지금<small>할 수 있어요</small></span>' : '<span class="nx">' + nx[0].replace('부터', '') + '<small>다음 검사</small></span>';
+      var aria = (hp ? '지난번 ' + pd + ' ' + r.pv + u + ', ' : '') + '이번 ' + d + ' ' + r.sc + u + (hp ? ', ' + (df < 0 ? (-df) + u + ' 줄어 좋아졌어요' : df === 0 ? '같아요' : df + u + ' 늘었어요') : '') + ', 다음 검사 ' + (now ? '지금 할 수 있어요' : nx[0]) + '. ' + hint;
+      return '<div class="qdCmp"><h4 class="qdCt">' + (hp ? '지난번과 비교' : '내 기록') + '</h4><div class="qcLn" role="img" aria-label="' + aria + '"><div class="qcPl" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">' + (hp ? '<line x1="' + X[0] + '" y1="' + y1 + '" x2="' + xc + '" y2="' + y2 + '" vector-effect="non-scaling-stroke"/>' : '') + '<line class="dash" x1="' + xc + '" y1="' + y2 + '" x2="' + xn + '" y2="' + y2 + '" vector-effect="non-scaling-stroke"/></svg>' +
+        (hp ? '<span class="qcP" style="left:' + X[0] + '%;top:' + y1 + '%"></span><b class="qcS" style="left:' + X[0] + '%;top:' + y1 + '%">' + r.pv + u + '</b>' : '') +
+        '<span class="qcP me" style="left:' + xc + '%;top:' + y2 + '%"></span><b class="qcS me" style="left:' + xc + '%;top:' + y2 + '%">' + r.sc + u + '</b><span class="qcP nx" style="left:' + xn + '%;top:' + y2 + '%"></span></div>' +
+        '<div class="qcX" aria-hidden="true">' + (hp ? '<span style="left:' + X[0] + '%">' + mo(pd) + '<small>지난번</small></span>' : '') + '<span class="me" style="left:' + xc + '%">' + mo(d) + '<small>이번</small></span>' + nLb.replace('<span class="nx', '<span style="left:' + xn + '%" class="nx') + '</div></div>' +
+        (hp ? '<p class="qcD">' + dtx + '</p>' : '') + '<p class="qcHint">' + hint + (now ? '' : '<br>' + (ctl.tier === 'class' ? '다음 검사 달은 기관이 정해요' : '다음 검사는 검사 후 3달 뒤예요')) + '</p></div>'; })() +
     '<p class="qdOf">' + (r.wk ? r.wk + '으로 스스로 살펴보는 검사로, 진단을 대신하지 않아요.' : '요즘 내 상태를 스스로 살펴보는 검사예요.') + '<br>공식 검사 이름: ' + (r.of || n).replace(/-/g, '\u2011') + '</p></div>' +
     '<div class="qdFt">' + (lv === 2 ? '<button class="btn p" type="button" data-act="callhc">기관에 전화하기</button><button class="btn g" type="button" data-act="close">닫기</button>' : '<button class="btn g" type="button" data-act="close">닫기</button>') + '</div>'; /* 12/18 김소리님: 큰 글자에서 글은 시트 안에서 밀어 보고, 버튼은 늘 바로 누를 수 있게 맨 아래 고정 */
 }
@@ -9889,8 +9900,8 @@ var DESC = {
       ['.sheet .qdBar', '막대', '점수 막대', '높이 12 막대를 단계 색으로 나누고 내 점수 자리에 흰 동그라미 20', '장식이라 화면 읽기는 건너뜀', '-', 3],
       ['.sheet .qdLv', '막대 아래', '단계 이름 · 범위', '막대 각 구간 바로 아래에 단계 이름 15 SemiBold + 범위 "0 ~ 7점" 15 회색(구간 너비 비율로 나눔, 따로 목록 없음). 지금 단계는 단계 색으로 굵게', '좁은 구간은 글이 두 줄로 내려가요(글자 200%)', '-', 4],
       ['.sheet .qdM', '설명', '한 줄 풀이', '17 SemiBold 검정, 문장마다 줄바꿈', '노출 문구 표 ②', '-', 5],
-      ['.sheet .qdCmp', '그래프', '지난번과 비교', '가로줄 위 16 + 이름 "지난번과 비교" 15 회색. 한 그래프에 꺾은선(높이 96): 왼쪽 점 지난번(흰 점 · 회색 테), 오른쪽 점 이번(검정 점), 점 위 점수 17 Bold, 아래 "6월 / 지난번" · "9월 / 이번" 15. 높은 점수가 위(두 점 높이 26% · 74% 고정, 같으면 가운데). 그래프 아래 초록 "-1점 좋아졌어요" 17 + "점수가 낮을수록 좋아요" 15 회색', '처음 한 검사면 이 칸을 통째로 빼요(12/18 김소리님). 늘었으면 "+1점 늘었어요"(평가 말 없음). 노출 문구 표 ③', '화면 읽기 "지난번 6월 2일 5점, 이번 9월 2일 4점, 1점 줄어 좋아졌어요. 점수가 낮을수록 좋아요"', 6],
-      ['.sheet .qdT', '표', '다음 검사', '가로줄 한 줄: 왼쪽 "다음 검사" 15 회색, 오른쪽 값 17 SemiBold + 아래 근거 15 회색', '노출 문구 표 ④(회원 구분 · 이번에 했는지에 따라)', '-', 7],
+      ['.sheet .qdCmp', '그래프', '지난번과 비교', '가로줄 위 16 + 이름 "지난번과 비교" 15 회색. 한 그래프에 꺾은선(높이 96): 왼쪽 점 지난번(흰 점 · 회색 테), 오른쪽 점 이번(검정 점), 점 위 점수 17 Bold, 아래 "6월 / 지난번" · "9월 / 이번" 15. 높은 점수가 위(두 점 높이 26% · 74% 고정, 같으면 가운데). 그래프 아래 초록 "-1점 좋아졌어요" 17 + "점수가 낮을수록 좋아요" 15 회색', '처음 한 검사면 제목 "내 기록" + 이번 점 + 다음 검사 점선만(12/18 김소리님 댓글). 늘었으면 "+1점 늘었어요"(평가 말 없음). 노출 문구 표 ③', '화면 읽기 "지난번 6월 2일 5점, 이번 9월 2일 4점, 1점 줄어 좋아졌어요. 점수가 낮을수록 좋아요"', 6],
+      ['.sheet .qcP.nx', '그래프', '다음 검사(점선)', '꺾은선 오른쪽 끝에 점선 + 빈 점선 동그라미로 다음 검사를 미리 보여 줘요. 아래 라벨 "12월 / 다음 검사"(일반은 "12월 2일"), 이번 차례에 아직 안 했으면 초록 "지금 / 할 수 있어요". 그래프 아래 "점수가 낮을수록 좋아요" + 둘째 줄 "다음 검사 달은 기관이 정해요"(기관) · "다음 검사는 검사 후 3달 뒤예요"(일반)', '첫 검사도 이번 점 + 다음 점선만 보여요(제목 "내 기록"). 따로 "다음 검사" 줄은 없어요(12/18 김소리님 댓글)', '-', 7],
       ['.sheet .qdOf', '안내', '검사 안내 · 공식 이름', '15 회색, 왼쪽. 마음 살펴보기: "지난 1주일 동안의 느낌으로 스스로 살펴보는 검사로, 진단을 대신하지 않아요." 다른 검사: "요즘 내 상태를 스스로 살펴보는 검사예요." + "공식 검사 이름: …"', '"지난 1주일"은 서식 안내문 그대로', '-', 8],
       ['.sheet .btn', '버튼', '[닫기] · [기관에 전화하기]', '기본은 회색 [닫기] 56 하나. 상담 단계면 초록 [기관에 전화하기] + 아래 [닫기]. 맨 아래 고정이라 늘 보여요', '[닫기] · 가림막 · 끌어 내리기 · 뒤로 가기로 닫혀요. 연 자리로 돌아가요', '기관 대표 전화가 없으면 [닫기]만', 9]
     ],
@@ -9906,11 +9917,11 @@ var DESC = {
       ['① 단계 칩', '스트레스 · 잠 · 음주 · 걷는 힘 · 기억력', '괜찮아요 · 살펴봐요 · 상담해 보세요(우리가 정한 이름, 공식 결과표를 받으면 그 말로 바꿈)', '정책 05 3장'],
       ['② 풀이', '마음 살펴보기 8점 이상', '"혹시 마음이 불안하신가요? / 기관 담당자와 상담해 보세요."(12/18 김소리님 확정)', '정책 05 3장'],
       ['② 풀이', '마음 살펴보기 0 ~ 7점', '"마음이 편안한 상태예요."(12/18 김소리님 확정)', '정책 05 3장'],
-      ['③ 비교', '처음 한 검사(지난번 null)', '지난번과 비교 칸을 통째로 빼요(안내 문구도 없음)', 'C04 기본'],
+      ['③ 비교', '처음 한 검사(지난번 null)', '제목 "내 기록", 이번 점 + 다음 검사 점선. 변화 줄 없음', 'C04 기본'],
       ['③ 비교', '지난번 기록 있음', '꺾은선 + 줄면 초록 "-1점 좋아졌어요" · 늘면 "+1점 늘었어요"(검정, 평가 말 없음) · 같으면 "지난번과 같아요". 아래 늘 "점수가 낮을수록 좋아요"(걷는 힘은 "시간이 짧을수록 좋아요", 단위 초)', 'C04-a'],
-      ['④ 다음 검사', '일반 회원 · 이번에 함', '"12월 24일부터" + 근거 "검사 후 3달 뒤"', 'C04-b'],
-      ['④ 다음 검사', '기관 회원 · 이번에 함', '"12월" + 근거 "기관이 정한 다음 검사 달"(날짜는 기관이 정해 앱이 셈하지 않음)', 'C04 기본'],
-      ['④ 다음 검사', '이번 차례에 아직 안 함', '초록 "지금 할 수 있어요"(근거 없음)', 'C04-a'],
+      ['④ 다음 검사', '일반 회원 · 이번에 함', '그래프 점선 끝 "12월 24일 / 다음 검사" + 아래 "다음 검사는 검사 후 3달 뒤예요"', 'C04-b'],
+      ['④ 다음 검사', '기관 회원 · 이번에 함', '그래프 점선 끝 "12월 / 다음 검사" + 아래 "다음 검사 달은 기관이 정해요"(날짜는 앱이 셈하지 않음)', 'C04 기본'],
+      ['④ 다음 검사', '이번 차례에 아직 안 함', '점선 끝 초록 "지금 / 할 수 있어요"(둘째 줄 없음)', 'C04-a'],
       ['상담 단계', '점수가 상담 단계', '칩 주황 + 초록 [기관에 전화하기] + [닫기]', 'C04-c']
     ] },
   more: { id: 'C01', name: '두뇌활동 화면 · 기본', depth: 'Depth 0 · 하단 탭 [두뇌활동] · 위아래로 밀어 보는 목록 화면',
