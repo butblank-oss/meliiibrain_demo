@@ -13426,6 +13426,8 @@ document.addEventListener('pointerdown', function (e) {
   function fit() { var w = view.clientWidth - 48, iw = parseFloat(inner.style.width); setZ(w / iw); }
   function close() { root.classList.remove('on'); }
   window.ufOpen = open;
+  /* 12/18: 바로가기(#more-1 등)를 누르면 유저 플로우 창을 닫고 그 화면을 보여 줘요(창이 열려 있으면 뒤에서만 바뀌어 안 움직이는 것처럼 보였어요) */
+  window.addEventListener('hashchange', function () { if (/^#((on|home|perf|more|me|nt|mind|ex|gm|wk)-[0-9]|screen=)/.test(location.hash)) { close(); try { if (window.DEMO && DEMO.on) dmEnd(); } catch (e) {} } });
   document.addEventListener('click', function (e) { if (e.target.closest('#ufOpen')) open(); });
 })();
 
