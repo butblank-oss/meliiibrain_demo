@@ -7000,11 +7000,10 @@ body.edMode #live *{cursor:text!important}body.edMode #live :is(p,h1,h2,h3,b,spa
 .dev :is(.sheet, .qdPg) .qcHint { margin: 4px 0 0; font-size: calc(15px * (1 + (var(--fs) - 1) * 0.7)); color: var(--text-3); }
 /* 12/18 김소리님: 검사 결과 한 페이지 */
 .dev .qdPg { padding: 8px 24px 0; }
-.dev .qdPg .qdBody { margin: 0 -24px; padding: 0 24px 24px; overflow: visible; }
-.dev .view:has(> .qdPg) { background: var(--surface, #fff); display: flex; flex-direction: column; overflow: hidden !important; padding-bottom: 0 !important; }
-.dev .view:has(> .qdPg) > .qdPg { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
-.dev .view:has(> .qdPg) > .back { flex: none; }
-.dev .view:has(> .qdPg) > .qdFt { flex: none; padding: 12px 20px 28px; background: var(--surface, #fff); box-shadow: 0 -1px 0 var(--border); }
+.dev .qdPg .qdBody { margin: 0 -24px !important; padding: 0 24px 24px !important; overflow: visible !important; overscroll-behavior: auto !important; flex: none !important; } /* 시트용 안쪽 스크롤(overscroll contain)이 페이지 스크롤을 막던 것 */
+.dev .view:has(> .qdPg) { background: var(--surface, #fff); padding-bottom: 0 !important; } /* 12/18 김소리님: 스크롤은 화면(.view) 하나로(안쪽 스크롤 상자를 두지 않음) */
+.dev .view:has(> .qdPg) > .qdPg { padding-bottom: 24px; }
+.dev .view:has(> .qdPg) > .qdFt { position: sticky; bottom: 0; z-index: 2; padding: 12px 20px 28px; background: var(--surface, #fff); box-shadow: 0 -1px 0 var(--border); }
 .dev .qdPg .qdB .qdH h3 { display: none; } .dev .qdPg .qdB .qdH .qdD { margin-left: 0; } .dev .qdPg .qdB .qdD::before { content: '검사일 '; }
 /* 12/18 김소리님 B안(토스식): 문장 크게 · 구역은 굵은 회색 띠(8) · 흰 바탕에 촘촘하게 */
 .dev :is(.sheet, .qdPg) .qdB .qdH { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 16px; } /* 12/18 간격 규칙(디자인 시스템 시트): 아이콘 줄 → 제목 16 · 제목 → 내용 20 · 묶음 안 12 · 막대 → 이름 8 */ .dev :is(.sheet, .qdPg) .qdB .qdH h3 { white-space: nowrap; }
