@@ -9862,7 +9862,7 @@ var AB = [
 ];
 /* 김소리님 확정값 (11/20 투표 DB 기준). 모든 사람과 피그마 캡처가 같은 화면을 보게 기본으로 넣음 */
 var FIX = { hTone: 'A', gicon: 'A', actSheet: 'C', agOpt: 'A', b4: 'A', cal: 'B', certStk: 'A', chal: 'D', chalPg: 'D', chars: 'B', dHero: 'B', fav: 'A', fut: 'B', gTip: 'C', glist: 'B', half: 'A', heroStk: 'G', me: 'A', navGlass: 'B', onLand: 'A', perfQ: 'B', period: 'B', scrim: 'B', stepPos: 'A', stepSize: 'C', title: 'B', topAct: 'A', wkEv: 'B', wkRk: 'A', wkDay: 'A', mgTh: 'F', moreOrd: 'A' };
-try { var _f = JSON.parse(localStorage.getItem('mally4fix') || '{}'); Object.keys(_f).forEach(function (k) { FIX[k] = _f[k]; }); } catch (e) {}
+try { var _f = JSON.parse(localStorage.getItem('mally4fix') || '{}'); Object.keys(_f).forEach(function (k) { FIX[k] = _f[k]; }); } catch (e) {} FIX.mgTh = 'F'; /* 12/22 김소리님: 운동 게임 썸네일 F안 확정, 예전에 저장된 E안을 덮어요 */
 var TABNM = { home: '오늘', perf: '기록', more: '두뇌활동', me: '내정보', nt: '알림', 'p:chal': '챌린지', 'p:wk': '주말 운동회', 'p:on': '첫 실행', 'p:gm': '두뇌게임', 'p:mind': '마음다루기', 'p:ex': '운동', 'p:CI': '기관 찾기', 'p:chat': '기관 상담실', 'p:noti': '알림', 'p:history': '진행 내역' };
 var ABTABS = ['home', 'perf', 'more', 'me', 'p:on', 'p:gm', 'p:chal', 'p:wk'];
 /* 지금 왼쪽 화면에 실제로 있는 것만 '이 화면에서 고를 것'으로 */
@@ -12614,7 +12614,7 @@ var V = { db: null, user: null, me: null, docs: {}, names: {}, can: true, busy: 
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function nm(id) { return id === V.me ? '나' : (V.names[id] || '참여자'); }
 function tally(k) { var r = { A: [], B: [], C: [], D: [], E: [], F: [], G: [], H: [], I: [] }; Object.keys(V.docs).forEach(function (id) { var v = (V.docs[id].picks || {})[k]; if (r[v]) r[v].push(id); }); return r; }
-function renderVotes() { var _mf = V.me && V.docs[V.me] && V.docs[V.me].fix; if (_mf && !V.fixApplied) { V.fixApplied = 1; var ch = 0; Object.keys(_mf).forEach(function (k) { if (FIX[k] !== _mf[k]) { FIX[k] = _mf[k]; ctl.ab[k] = _mf[k]; ch = 1; } }); if (ch) setTimeout(function () { draw(); }, 0); }
+function renderVotes() { var _mf = V.me && V.docs[V.me] && V.docs[V.me].fix; if (_mf && !V.fixApplied) { V.fixApplied = 1; var ch = 0; Object.keys(_mf).forEach(function (k) { if (k === 'mgTh') return; if (FIX[k] !== _mf[k]) { FIX[k] = _mf[k]; ctl.ab[k] = _mf[k]; ch = 1; } }); if (ch) setTimeout(function () { draw(); }, 0); }
   var mine = (V.me && V.docs[V.me] && V.docs[V.me].picks) || {}, off = !V.db || !V.me || !V.can || V.busy;
   var vcard = function (a, ai) {
     if (FIX[a[0]]) { var fo = abOpts(a).filter(function (o) { return o[0] === FIX[a[0]]; })[0]; return '<section class="vi fixed"><h4>' + a[1] + '<span class="fx">확정</span></h4><div class="vo on"><div class="opt"><span class="vl">' + fo[0] + '</span><span class="vtx">' + fo[1] + '<small>' + fo[0] + '안으로 확정했어요</small></span></div></div></section>'; }
