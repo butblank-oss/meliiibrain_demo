@@ -1183,6 +1183,13 @@
 .dev .gs-chip { background: #fff; border-radius: 99px; padding: 3px 12px; font-size: calc(14px * (1 + (var(--fs) - 1) * .6)); font-weight: 700; color: #4B3FA3; }
 .dev .gs-ban { --gb1: #DCD5FF; --gb2: #CBC1FF; --gink: #4B3FA3; }
 .dev .gs-ban.gc-att { --gb1: #D9E8FF; --gb2: #BFD5FC; --gink: #2557B8; }
+.dev .gs-ban.gc-mv { --gb1: #DEF2FF; --gb2: #BCE2FA; --gink: #1B64DA; } /* 12/23 운동능력: 운동 게임 썸네일 하늘색과 같은 색 */
+.dev .wkGs .gs-art .wkGa { max-height: 100%; width: auto; }
+.dev .wkGs .wkGkL { background: #fff; border-radius: 16px; padding: 4px 16px; }
+.dev .wkGs .wkGkL > div { display: flex; gap: 12px; padding: 10px 0; align-items: baseline; }
+.dev .wkGs .wkGkL > div + div { border-top: 1px solid var(--border, #E5E8EB); }
+.dev .wkGs .wkGkL span { flex: none; width: calc(56px * (1 + (var(--fs, 1) - 1) * .6)); color: var(--text-3, #6B7684); font-size: calc(15px * (1 + (var(--fs, 1) - 1) * .6)); }
+.dev .wkGs .wkGkL b { font-weight: 500; color: var(--text, #191F28); font-size: calc(16px * (1 + (var(--fs, 1) - 1) * .6)); }
 .dev .gs-ban.gc-sol { --gb1: #FFF4B8; --gb2: #FFE88A; --gink: #7A5700; }
 .dev .gs-ban.gc-lang { --gb1: #D6FBF4; --gb2: #BDF0E6; --gink: #0B6E5F; }
 .dev .gs-ban.gc-spa { --gb1: #FFEAC0; --gb2: #FFD98C; --gink: #9A4F06; }
@@ -1269,6 +1276,7 @@
 .dev .gs-on .mwrap > .mtop { background: #DCD5FF; margin: 0 -24px; padding-left: 24px; padding-right: 24px; }
 /* 시작 화면 맨 위(시간 줄 · 제목 줄)도 그 게임 분류 색 (2026-11-23) */
 .dev:has(.gs-on .gs-ban.gc-att) .status, .dev .gs-on:has(.gs-ban.gc-att) > .mhd, .dev .gs-on:has(.gs-ban.gc-att) .mwrap > .mtop { background: #D9E8FF; }
+.dev:has(.gs-on .gs-ban.gc-mv) .status, .dev .gs-on:has(.gs-ban.gc-mv) > .mhd, .dev .gs-on:has(.gs-ban.gc-mv) .mwrap > .mtop { background: #DEF2FF; }
 .dev:has(.gs-on .gs-ban.gc-sol) .status, .dev .gs-on:has(.gs-ban.gc-sol) > .mhd, .dev .gs-on:has(.gs-ban.gc-sol) .mwrap > .mtop { background: #FFF4B8; }
 .dev:has(.gs-on .gs-ban.gc-lang) .status, .dev .gs-on:has(.gs-ban.gc-lang) > .mhd, .dev .gs-on:has(.gs-ban.gc-lang) .mwrap > .mtop { background: #D6FBF4; }
 .dev:has(.gs-on .gs-ban.gc-spa) .status, .dev .gs-on:has(.gs-ban.gc-spa) > .mhd, .dev .gs-on:has(.gs-ban.gc-spa) .mwrap > .mtop { background: #FFEAC0; }
@@ -7704,11 +7712,12 @@ function wkHTML(s, c) {
   var w = s.wk || (s.wk = { v: 'hub' }), v = w.v, open = wkOpen(), ev = wkEv();
   /* 2026-11-25: 운동회를 못 하는 휴대폰은 안내 화면 대신 전용 화면 (오늘 탭 운동회 카드를 눌러도 여기로) */
   if (s.wkx === 'nodev' && v === 'hub') return backBar('맬리 주말 운동회') + '<div class="wkNo"><div class="wkNoA" aria-hidden="true"><span class="wkNoM">' + clot('exercise', 120) + '</span><svg class="wkNoP" viewBox="0 0 64 96" width="64" height="96"><rect x="4" y="4" width="56" height="88" rx="12" fill="#fff" stroke="#8B95A1" stroke-width="4"/><circle cx="32" cy="22" r="8" fill="none" stroke="#8B95A1" stroke-width="4"/><circle cx="46" cy="70" r="14" fill="#F0563F"/><path d="M40 64l12 12M52 64l-12 12" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div><h1 class="wkNoT">이 휴대폰에서는 <br>운동회를 할 수 없어요</h1><p class="wkNoD">카메라로 몸을 따라가는 기능이 없는 휴대폰이에요. 다른 두뇌활동은 할 수 있어요.</p><div class="wkNoF"><button class="btn p" type="button" data-act="tab" data-to="more">다른 두뇌활동 하기</button><button class="btn g" type="button" data-act="wkv" data-v="rank">이번 주 순위만 보기</button></div></div>';
-  if (v === 'game') { var m = MGI(w.id), pick = ev.indexOf(m[0]) >= 0, H = [['11/17', m[8] - 5], ['11/19', m[8] - 3], ['11/20', m[8] - 4], ['11/22', m[8] - 1], ['오늘', w.played ? m[8] : 0]];
-    return wkBar(m[1]) + '<div class="col stag wkpg" style="padding-top:4px"><div class="card wkG"><img class="wkGi" src="' + GT('mg-' + m[0]) + '" alt=""><div class="wkGm"><span class="wkGc"><span class="chip a">운동능력</span><span class="chip">' + m[4] + '</span>' + (pick ? '<span class="chip w">이번 주 운동회 종목</span>' : '') + '</span><b>' + m[1] + '</b><p>' + m[6] + '</p></div></div>' +
-      '<div class="card" style="padding:4px 0">' + [['쓰는 몸', m[5]], ['점수', m[7]], ['준비', '허리 높이에 세우고 두세 걸음 뒤로']].map(function (x) { return '<div class="lrow" style="min-height:52px"><span class="lab" style="width:64px;flex:none">' + x[0] + '</span><div class="m"><div class="a r">' + x[1] + '</div></div></div>'; }).join('') + '</div>' +
-      '<div class="card c20"><span class="lab">내 연습 기록</span><div class="hd18">' + (w.played ? '오늘 ' + m[8] + '점, 가장 좋은 기록이에요' : '가장 좋은 기록 ' + (m[8] - 1) + '점') + '</div>' + chart(H, '오늘') + '<div class="cap" style="padding-top:8px">평일 연습은 내 기록에만 남아요.<br>순위는 주말 운동회에서 겨뤄요</div></div>' +
-      '<button type="button" class="card wkLk" data-act="wkv" data-v="hub"><img src="cur/ic/wk.png" alt=""><span><b>맬리 주말 운동회</b><em>' + wkWhenTxt() + '</em></span>' + ic('chevron') + '</button></div><div class="cta"><button class="btn p" type="button" data-act="wkplay">연습 시작하기</button></div>'; }
+  if (v === 'game') { var m = MGI(w.id), best = w.played ? m[8] : m[8] - 1; /* 12/23 김소리님: 두뇌게임 시작 화면과 같은 틀(색 머리 + 큰 그림 → 최고 기록 → 하기 전에 알아 두세요 → [연습 시작하기]). 막대 그래프 · 3차 운동회 요소(종목 칩 · 바로가기 · 순위 안내)는 1차에 없어요 */
+    return '<div class="gb-page gs-on wkGs"><div class="back mhd"><button type="button" data-act="back" aria-label="뒤로 가기">' + ic('back') + '</button><div class="t">' + m[1] + '</div><span class="mhdS" aria-hidden="true"></span></div><div class="mwrap"><div class="mbody">' +
+      '<div class="gs-ban t1 gc-mv"><div class="gs-txt"><span class="gs-chip">운동능력 · ' + m[4] + '</span><h2 class="gs-tt">' + m[1] + '</h2><p class="gs-how">' + m[6] + '</p></div><div class="gs-art" aria-hidden="true"><img class="gs-dvart wkGa" src="cur/mg/o_' + m[0] + '.png?v=3" alt=""></div></div>' +
+      '<div class="gs-best"><span class="gs-tro" aria-hidden="true">' + ND_SVG.tro + '</span><span class="l">연습 최고 기록</span>' + (best > 0 ? '<b>' + best + '점</b>' : '<b class="none">아직 없어요</b>') + '</div>' +
+      '<div class="gs-eff wkGk"><h3>하기 전에 알아 두세요</h3><div class="wkGkL">' + [['쓰는 몸', m[5]], ['준비', '허리 높이에 세우고 두세 걸음 뒤로']].map(function (x) { return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('') + '</div></div>' +
+      '</div><div class="mcta"><button class="btn p" type="button" data-act="wkplay" aria-label="' + m[1] + ' 연습 시작하기">연습 시작하기</button></div></div></div>'; }
   if (v === 'play' || v === 'run') { var run = v === 'run', id = run ? ev[w.i] : w.id, m2 = MGI(id);
     return '<div class="wkCam"><div class="wkCh"><span>' + (run ? '운동회 ' + (w.i + 1) + ' / ' + ev.length : '연습') + ' · ' + m2[1] + '</span><button type="button" data-act="wkquit">' + ic('close') + '그만하기</button></div>' + (run ? '<div class="wkCp"><i style="width:' + ((w.i) / ev.length * 100) + '%"></i></div>' : '') +
       '<div class="wkCb"><img class="wkCi" src="' + GT('mg-' + id) + '" alt="">' + (s.wkx === 'lost' ? '<div class="wkLost"><b>몸이 화면에 다 보이지 않아요</b>두세 걸음 뒤로 물러서 주세요. 30초 안에 자리를 잡지 못하면 이 판은 끝나요</div>' : '<b>' + m2[6] + '</b><em>' + m2[7] + '</em>' + (s.wkx === 'lost' ? '' : '<p>휴대폰을 허리 높이에 세워 두고<br>두세 걸음 물러서 주세요</p><small>카메라로 몸을 따라가는 게임 화면이 여기에 나와요.<br>게임 화면은 다음 단계에서 다시 디자인해요</small>')) + '</div>' +
@@ -9820,7 +9829,7 @@ function renderDev(s, c, anim) {
   else inner = { home: homeHTML, perf: perfHTML, more: moreHTML, me: meHTML }[s.tab](s, c);
   var ti = TABS.map(function (t) { return t[0]; }).indexOf(p === 'history' ? 'me' : s.tab);
   var cm = tab && !p ? cmpInfo(s, c) : null;
-  return '<div class="status"><span>10:26</span><span aria-hidden="true">▮▮ ◔</span></div>' + (cm ? '<div class="cmpt" aria-hidden="true"><b>' + cm[0] + '</b><span>' + cm[1] + '</span></div><div class="ptr ' + (c.os === 'ios' ? 'ios' : 'and') + '" aria-hidden="true">' + (c.os === 'ios' ? '<svg viewBox="0 0 24 24" width="26" height="26">' + [0,1,2,3,4,5,6,7].map(function (i) { return '<rect x="11" y="2" width="2.4" height="6" rx="1.2" fill="currentColor" opacity="' + (0.25 + i * 0.1) + '" transform="rotate(' + (i * 45) + ' 12.2 12)"/>'; }).join('') + '</svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg>') + '</div>' : '') + '<div class="view ' + (p === 'chat' ? 'chatv ' : '') + (p === 'mind' || p === 'ex' || p === 'gm' ? 'mindv ' : '') + (p === 'ex' ? 'exv ' : '') + (p === 'on' ? 'onvw ' : '') + (anim || '') + '">' + inner + '</div>' +
+  return '<div class="status"><span>10:26</span><span aria-hidden="true">▮▮ ◔</span></div>' + (cm ? '<div class="cmpt" aria-hidden="true"><b>' + cm[0] + '</b><span>' + cm[1] + '</span></div><div class="ptr ' + (c.os === 'ios' ? 'ios' : 'and') + '" aria-hidden="true">' + (c.os === 'ios' ? '<svg viewBox="0 0 24 24" width="26" height="26">' + [0,1,2,3,4,5,6,7].map(function (i) { return '<rect x="11" y="2" width="2.4" height="6" rx="1.2" fill="currentColor" opacity="' + (0.25 + i * 0.1) + '" transform="rotate(' + (i * 45) + ' 12.2 12)"/>'; }).join('') + '</svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg>') + '</div>' : '') + '<div class="view ' + (p === 'chat' ? 'chatv ' : '') + (p === 'mind' || p === 'ex' || p === 'gm' || (p === 'wk' && st.wk && st.wk.v === 'game') ? 'mindv ' : '') /* 12/23 두뇌활동-7: 두뇌게임 시작 화면과 같은 한 화면 틀 */ + (p === 'ex' ? 'exv ' : '') + (p === 'on' ? 'onvw ' : '') + (anim || '') + '">' + inner + '</div>' +
     (tab ? '<div class="fade"></div><nav class="tabbar" aria-label="주요 메뉴">' + TABS.map(function (t, i) { return '<button type="button" data-act="tab" data-to="' + t[0] + '"' + (i === ti ? ' aria-current="page"' : '') + '>' + ic(i === ti ? t[2] + '-fill' : t[2]) + '<span>' + t[1] + '</span>' + (t[0] === 'more' && moreNudge(s) ? '<em class="tbdot" aria-label="새 활동 있음"></em>' : '') + '</button>'; }).join('') + '</nav>' + (moreNudge(s) && s.tab === 'home' && !s.sheet && !s.toast ? '<div class="tbtip" role="status"><span>오늘 ' + ACT.length + '가지 끝!<br class="tipbr"> <b>더 해 볼 게임</b>은 여기 있어요</span></div>' : '') : '') +
     (c.ab.pop === 'G' && s.justDone && !p ? (function () { var a = ACT.filter(function (x) { return x.id === s.justDone; })[0]; return '<div class="gbig" role="status"><div class="glot" data-lot="' + a.lot + '" data-mode="pop"></div><p>' + a.short + ' 완료!</p><span>헬씨가 인사해요</span></div>'; })() : '') +
     coachHTML(s, c) + sheetHTML(s, c) + (s.toast ? '<div class="toast" role="status">' + s.toast + '</div>' : '');
@@ -9927,6 +9936,7 @@ var TOPPOL = ['카드 안 좌우 여백은 16 하나예요(12/9 김소리님). �
 var POL = {
   recent: ['최근에 한 활동 목록', ['두뇌활동 [전체 보기]로 들어와요. 최근 30일 동안 끝낸 활동과 두뇌 건강 검사를 최근 순으로, 이번 주 · 지난주 · 더 지난 활동으로 나눠 보여 줘요.', '한 활동은 한 줄(가장 최근에 한 때와 그 게임의 최고 기록 "최고 450점").', '누르면 바로 다시 해요. 끝나거나 그만하면 이 목록으로 돌아와요(오늘 화면으로 가지 않음). 평일에는 오늘 할 일 완료로 치지 않아요.', '두뇌 건강 검사 줄은 점수 대신 단계 칩, 누르면 결과 화면.', '최근 30일 활동이 없으면 두뇌활동에 섹션과 [전체 보기]가 없어 이 화면에 들어올 수 없어요.']],
   qdet: ['검사 결과 화면', ['한 페이지로 보여 줘요(12/18 김소리님: 내용이 세 구역이라 시트에서 페이지로). 여는 곳: 두뇌활동 검사 줄 [결과 보기], 최근에 한 활동(검사 그림 · 목록 줄). 기록 [두뇌 건강 검사 결과]는 두뇌활동 검사 목록으로 이어져요.', '순서(B안 토스식): 검사일 줄(검사 그림 · 검사일 2026.09.02) → 지금 상태 문장(가장 크게) → 점수 + "낮을수록 좋아요" → 단계 막대 · 막대 아래 단계 이름 · 범위 → 굵은 회색 띠 → 내 기록 · 지난번과 비교(다음 검사 점선 포함) → 띠 → 검사 안내 → 상담 단계만 아래 고정 버튼. 단계 칩 · 단계 목록은 없어요.', '단계 이름 · 풀이 문장 · 비교 문구 · 다음 검사 라벨은 디스크립션 예외 표 ① ~ ④ 한 곳에만 적어요(같은 말을 여러 곳에 쓰지 않음).', '문구는 부정어 없이: "떨어졌어요 · 약해졌어요 · 걱정돼요 · 조심해야 · 지쳐" 대신 할 수 있는 것을 먼저. 점수 변화는 평가 없이 사실만(12/18 김소리님).', '검사 안내: 검사명(공식 이름) · 문항 + 회색 면 안 "미리 살펴보는 검사로 진단 결과는 아니에요."(6가지 검사 모두 같은 틀).', '상담 단계 버튼: 기관 회원(쉬는 기간 포함)만 [기관에 전화하기] → 공통 기관 전화 시트(4-6). 대표 전화는 기관 등록 필수 값이라 빠지는 기관은 없어요. 일반 회원은 버튼 없음(4-4).', '결과 값(이번 · 지난번)은 두뇌활동 목록과 함께 받아 두어 이 화면은 따로 불러오지 않아요(불러오는 중 · 실패 화면 없음).', '‹ · 뒤로 가기로 나가면 연 자리 그대로(같은 분류 · 같은 자리 · 최근에 한 활동 목록).', '글자 100%에서는 모든 상태가 스크롤 없이 한 화면(12/18 김소리님). 130% 이상은 글자 설정 그대로 커지고 페이지를 밀어 봐요. 아래 버튼은 맨 아래 고정이라 늘 보여요.']],
+  wkg: ['게임 연습 화면 · 운동 게임', ['두뇌게임 시작 화면과 같은 틀이에요(12/23 김소리님): 하늘색 머리(칩 · 이름 · 한 줄 설명 · 운동 그림) → 연습 최고 기록 → 하기 전에 알아 두세요(쓰는 몸 · 준비) → [연습 시작하기].', '평일 연습은 점수가 내 기록에만 남아요(순위 없음). 주말 운동회(종목 칩 · 바로가기 · 순위)는 3차라 1차 화면에 두지 않아요(정책 05 2장).', '막대 그래프 · 점수 규칙 줄은 두지 않아요: 다른 게임처럼 최고 기록 하나만, 점수 규칙은 연습 화면 안내에서.', '머리 줄은 ‹ 하나(‹와 [닫기]가 같은 일이라). ‹ · 휴대폰 뒤로 가기는 들어온 곳으로 돌아가요.', '처음 시작할 때만 카메라 · 마이크 권한을 한 시트에서 함께 물어요.', '글자 200%에서도 한 화면(밀지 않음): 두뇌게임 시작 화면과 같은 큰 글자 규칙(정보가 많은 안내 화면이라 위쪽 글은 120%에서 멈추고, 버튼 글은 조금 더 커져요). 그림 크기는 그대로, 버튼은 맨 아래 고정.']],
   more: ['두뇌활동 화면', ['모든 회원(일반 · 확인 중 · 쉬는 기간 포함)에게 모든 두뇌활동이 열려요. 잠금 표시 · 좋아요 없음(정책 05 1장).', '위에서부터 오늘의 추천 → 최근에 한 활동 → 분류 탭 + 분류별 전체 목록 → 두뇌 건강 검사.', '오늘의 추천은 하나: 아직 안 한 두뇌 건강 검사를 순서대로(마음 살펴보기 SGDS-K 맨 앞, 12/18 김소리님 · 보건소 요청), 모두 마치면 게임 추천.', '두뇌 건강 검사는 6가지: 마음 살펴보기(SGDS-K) · 기억력 · 스트레스 · 잠 · 음주 습관 · 걷는 힘. "마음 자세히 살펴보기"는 SGDS-K로 대체해 삭제(12/18).', '기관 회원은 기관이 정한 달, 일반 회원은 검사마다 마지막으로 한 날부터 3달 뒤 다시 할 수 있어요. 그 전에는 [결과 보기]만.', '[다음에]로 미루면 화면이 바로 바뀌므로 토스트를 띄우지 않아요(화면 읽기로만 알림).', '활동 전체 수는 숫자로 쓰지 않아요("모든 두뇌활동"). 분류 머리의 수만 보여요.', '최근에 한 활동에는 두뇌 건강 검사도 들어가요(검사 그림, 누르면 검사 결과 화면). 최근 한 달 활동이 없으면 섹션째 빼요(1-3).', '평일 운동 게임은 연습이라 점수가 내 기록에만 남고 순위에 들어가지 않아요(주말 운동회는 3차).', '두뇌활동에서 한 활동은 평일에는 오늘 할 일 완료로 치지 않아요(오늘의 활동은 오늘 화면에서). 주말에는 그날 기록(하루 활동 시트 "두뇌활동 탭 활동 N개")으로 남아요(12/18 김소리님). 결과 화면을 이미 봤으니 돌아올 때 토스트도 없어요.', '활동에서 나가는 모든 길(결과 버튼 · [닫기] · 멈춤 시트 [그만하기] · ‹ · 휴대폰 뒤로 가기)은 들어온 곳으로 돌아가요: 두뇌활동에서 열면 두뇌활동(같은 분류 · 같은 자리), 최근에 한 활동 목록에서 열면 그 목록. 오늘 화면으로 가지 않아요(12/18 김소리님). 결과 화면 주요 버튼 문구도 [두뇌활동으로 가기] · [최근 활동 목록으로 가기]로 바뀌어요.', '운동 게임 연습 중 휴대폰 뒤로 가기 = [그만하기](게임 연습 화면으로, 기록 안 함). 운동회 안내에서 ‹ · 뒤로 가기 = 보던 게임 연습 화면.', '같은 역할 글은 이 화면 안에서 200%일 때 같은 크기예요: 제목 30(오늘의 추천 · 분류 머리 · 추천 카드 이름) · 보조 글 28 · 버튼 28. 추천 카드 칩만 한 줄을 지키려고 24.', '문구는 짧게: 추천 카드는 이름 + "약 3분"만, 버튼은 [검사하기], 게임 카드는 이름 + 시간만(분류 이름 빼기), 목록 안내는 "모든 두뇌활동". 글자 200%에서도 한눈에 읽히게(12/18 김소리님).', '글과 글 사이 간격은 글자가 커진 만큼 조금 함께 늘어요(200%에서: 제목 → 내용 12 → 18, 최근 그림 → 분류 탭 24 → 36, 분류 탭 칸 48 → 60, 분류 머리 → 카드 12 → 18, 위 고정 줄 52 → 64). 100%는 그대로(12/18 김소리님: 큰 글자에서 간격이 붙어 보임).', '글자 크기: 글은 따라 커지고 그림(추천 84 · 최근 92 · 카드 146 · 검사 48)은 그대로. 위 고정 줄 · 하단 탭은 1.3배에서 멈춰요. 150% 이상은 검사 줄 버튼과 "N / 6 완료"를 아래 줄로.']],
   perf: ['기록 화면', ['순위: 기관 회원은 {기관 짧은 이름} 회원끼리(이번 달), 일반 회원은 맬리브레인 전체(이번 달). 오늘의 활동을 마쳐 점수가 오르면 순위도 바로 다시 셈하고(12/16 김소리님), 같은 점수는 같은 등수예요.', '내 등수 옆 ▲ · ▼는 지난달 최종 등수보다 오르내린 계단이에요(빨강 오름 · 파랑 내림, 같으면 없음). 목록 줄에는 없어요.', '월 점수: 1,000점 만점 = 오늘의 활동 점수 600 ÷ 그달 전체 오늘의 활동 수(9월 22일 × 3 = 66개) × 끝까지 한 수 + 연속 점수 400 ÷ 그달 평일 수(22일) × 가장 길게 이어간 평일 수(서버 proc_scoring_activity_dementia 그대로). 그달 마지막 날까지 모두 해야 1,000점이라, 달 중간에는 지난달보다 낮아 보일 수 있어요. 두뇌활동 탭에서 따로 한 활동 · 주말 활동은 들어가지 않아요.', '참여한 날: 평일에 오늘의 활동을 1개 이상 한 날. 점수 · 순위 · 나무 · 요약 · 숫자 카드는 평일만 세요(분모는 어제까지 지난 평일, 오늘의 활동을 1개 이상 마치면 오늘도 넣어요). 달력 · 요일 리듬의 토 · 일은 두뇌활동 탭에서 한 활동을 따로 보여 주고, 점수 · 참여일에는 넣지 않아요.', '나무: 지금 앱처럼 이번 달 점수로 자라요(새싹 0 · 식물 200 · 나무 400 · 꽃나무 550 · 열매 800점). 매달 1일 새싹부터 다시 자라고, 쉬어도 그림은 바뀌지 않아요.', '순위 카드 "오늘 N명이 활동했어요"는 오늘 오늘의 활동을 1개 이상 마친 같은 순위 범위 회원 수예요. 나는 활동 개수와 상관없이 1명으로 세요. 0명이거나 오늘의 활동이 없는 토 · 일에는 이 줄을 숨겨요(목록은 그대로).', '남의 이름은 가운데 글자를 *로 가려요. 카드 · 전체 순위가 같은 등수에 같은 사람 · 같은 점수를 보여요.', '초록 버튼은 점수 카드의 [오늘 점수 올리기] 하나(오늘의 활동을 다 했으면 [두뇌활동 하러 가기]). 두뇌 건강 검사 · 걸음 카드는 기관 · 일반 회원 같은 자리(쉬는 기간에는 두뇌 건강 검사를 숨겨요).', '쉬는 기간: 순위 · 점수는 멈춘 최종 값, 4기 시작일을 보여 주고 민트 면 [4기 신청하기](초록 주요 버튼 없음). 이번 달 요약 · 요일 리듬 · 가장 많이 한 활동 · 두뇌 건강 검사는 숨겨요.']],
   rkall: ['전체 순위 시트', ['기록 화면 위에 반만 열리는 바텀시트예요(화면의 70%). [펼쳐 보기]를 누르거나 손잡이를 위로 끌면 화면 가득 펼쳐져요(글자 크기는 그대로).', '1등부터 모두 차례대로 보여요(건너뛰는 ⋯ 없음). 처음엔 내 등수 + 100명까지 그리고 아래로 밀면 100명씩 더 불러와요. 열면 맨 위 1 · 2 · 3등 시상대부터 보여요. 아래에 고정된 내 줄을 누르면 목록이 내 줄로 부드럽게 움직여 가운데에 와요(동작 줄이기면 바로).', '목록을 밀어도 시트는 닫히지 않아요. 닫기는 손잡이 · 제목 줄을 아래로 끌기, 가림막, [닫기], 뒤로 가기.', '이름은 가운데 글자를 *로 가려요. 내 줄만 다 보여요.', '같은 점수면 같은 등수로 보여요(따로 안내 글은 두지 않아요).']],
@@ -9985,6 +9995,7 @@ function topKey() {
 function polKey() {
   if (st.upd) return 'upd';
   /* 12/7 오늘-1 이어서 하기: 결과 화면 상태(1-1 ~ 1-3)는 오늘 화면 디스크립션 아래 상태로 보여요 */ if (st.chain && st.page && typeof dsCur === 'function') { var cS = dsCur(); if (cS.sub && DSUB[cS.nm] && /^T01-/.test(DSUB[cS.nm].id || '')) return 'home'; }
+  if (st.page === 'wk' && st.wk && st.wk.v === 'game') return 'wkg'; /* 12/23 두뇌활동-7 게임 연습 화면: 운동회(3차) 정책이 아닌 이 화면 정책 */
   if (st.page === 'wk' || (st.wkend && window.__wkT && !st.page && st.tab === 'home' && !st.sheet)) return 'wk';
   if (st.net) return 'net';
   /* 12/1 TF 디스크립션 */ if (st.sheet === 'os' && (st.sheetArg === 'step' || st.sheetArg === 'noti')) return st.sheetArg === 'step' ? 'pstep' : 'pnoti';
@@ -10077,6 +10088,29 @@ var DESC = {
       ['회원 구분이 바뀐 뒤', '예: 기관 회원이 일반 회원이 됨', '지난 결과를 열어도 문장 끝말 · 다음 검사 라벨 · 버튼은 지금 회원 구분을 따라요(②④ · 9번). 점수 · 단계 · 검사일은 그때 값 그대로', '정책 05 3장'],
       ['같은 날 같은 검사를 두 번', '다시 할 수 있는 때 전에는 검사를 열 수 없어 생기지 않아요', '-', '정책 05 3장'],
       ['글자 130% 이상', '큰 글자', '글자를 줄이지 않고 페이지를 밀어 봐요(100%는 모든 상태가 한 화면). 아래 버튼은 맨 아래 고정이라 늘 보여요', '정책 05 3장'],
+    ] },
+  wkg: { id: 'C07', name: '게임 연습 화면 · 운동 게임', depth: 'Depth 1 · 두뇌활동 운동능력 카드 · 최근에 한 활동 · 추천 카드 [게임 시작하기]에서 열림 · 한 화면(밀지 않음)',
+    chips: ['화면 ID C07 · 목록 두뇌활동-7', '375 × 812 · 한 화면', '진입 : 두뇌활동 운동능력 카드(두뇌활동-6) · 최근에 한 활동 그림 · 줄 · 오늘의 추천 [게임 시작하기](운동 게임일 때)', '정책 05 두뇌활동 탭 2장 · 06 활동 화면', '이 화면 : 평일 · 모내기 · 연습 최고 기록 7점'],
+    rows: [
+      ['.wkGs .mhd', '머리 줄', '뒤로 · 게임 이름', '‹ + 가운데 게임 이름 "모내기" 17 SemiBold(두뇌게임 시작 화면 머리 줄과 같은 모양). 바탕은 아래 머리 그림과 같은 하늘색이라 이어져 보여요. 고정 UI라 글자 1.3배에서 멈춰요', '‹ · 휴대폰 뒤로 가기(아이폰 가장자리 밀기) → 들어온 곳(두뇌활동 같은 분류 · 같은 자리, 최근에 한 활동 목록이면 그 목록). [닫기]는 두지 않아요(‹와 같은 일이라 버튼 하나, 12/23 김소리님 같은 틀 확정 때 🟢)', '화면 읽기 "뒤로 가기, 버튼" · 제목'],
+      ['.wkGs .gs-chip', '칩', '분류 · 시간', '흰 알약 "운동능력 · 1분" 15 Bold 파랑(#1B64DA). 두뇌게임 시작 화면의 "기억력 · 약 2분"과 같은 자리 · 모양', '시간은 목록 카드와 같은 말("30초" · "1분", 하트 그리기만 "약 2분")', '-'],
+      ['.wkGs .gs-tt', '제목', '게임 이름', '"모내기" 26 Bold 왼쪽 24(두뇌게임 시작 화면 제목과 같음)', '-', '화면 읽기 제목(heading)'],
+      ['.wkGs .gs-how', '설명', '하는 일 한 줄', '"일어서서 모를 받고, 몸을 낮춰 꽂아요" 16 회색. 한 문장, 글자 100%에서 한 줄', '게임마다 어드민 문구(설명). 9종 모두 한 줄 안쪽으로 맞춰 둠', '-'],
+      ['.wkGs .gs-art', '그림', '운동 그림', '하늘색 머리(위 #DEF2FF → 아래 #BCE2FA, 아래 모서리 32) 오른쪽에 운동 사물 그림(목록 썸네일과 같은 그림, 2D 색 면). 흰 동그라미 장식 2개는 두뇌게임과 같음', '꾸밈 그림이라 누를 수 없어요. 글자 크기와 상관없이 머리 높이 안에서 그림이 남는 자리만큼 줄어요(글이 먼저)', '화면 읽기 건너뜀'],
+      ['.wkGs .gs-best', '카드', '연습 최고 기록', '흰 상자: 트로피 그림 + "연습 최고 기록" 17 + 오른쪽 "7점" 22 ExtraBold 초록(두뇌게임 "최고 기록 450점"과 같은 상자)', '이 게임 연습 점수 중 가장 높은 값(서버 값). 방금 연습해서 넘으면 돌아왔을 때 바로 바뀜. 한 번도 안 했으면 "아직 없어요" 회색. 막대 그래프는 두지 않아요(12/23 김소리님: 다른 게임과 같은 모습)', '화면 읽기 "연습 최고 기록 7점"'],
+      ['.wkGs .wkGk', '안내', '하기 전에 알아 두세요', '제목 "하기 전에 알아 두세요" 17 Bold + 흰 상자 두 줄: "쓰는 몸 · 앉았다 일어서기" / "준비 · 허리 높이에 세우고 두세 걸음 뒤로"(이름 15 회색 + 내용 16, 두 줄 사이 가로줄)', '점수 규칙("꽂을 때마다 1점")은 연습 화면 안내에서 나와 여기서는 빼요(12/23 김소리님: 쓰는 몸 · 준비만). 쓰는 몸은 게임마다 어드민 문구', '-'],
+      ['.wkGs .mcta .btn', '버튼', '[연습 시작하기]', '초록 주요 버튼 높이 56 · 맨 아래 고정(글자가 커져도 아래로 밀리지 않음)', '누르면 연습 중(두뇌활동-8). 처음이면 카메라 · 마이크 권한 시트를 한 번 먼저(정책 05 2장). 아래 [하는 방법 보기]는 두지 않아요: 운동 게임은 시작하면 카메라 화면 안내가 먼저 나와요 🟢', '화면 읽기 "모내기 연습 시작하기, 버튼"']
+    ],
+    flow: [
+      ['화면 이동', '[연습 시작하기]', '연습 중(두뇌활동-8) → 연습 마친 뒤(두뇌활동-9) → 이 화면으로 돌아와 최고 기록이 바뀜', '정책 05 2장 · 06'],
+      ['화면 이동', '‹ · 휴대폰 뒤로 가기', '들어온 곳으로(두뇌활동 같은 분류 · 같은 자리, 최근에 한 활동 목록, 오늘의 추천이면 두뇌활동 맨 위)', '정책 05 5장'],
+      ['데이터', '연습 최고 기록 · 문구', '화면을 열 때 서버 값(게임별 연습 최고 점수). 게임 이름 · 시간 · 설명 · 쓰는 몸은 어드민 게임 정보', '정책 05 2장 · 11'],
+      ['운영', '1차 범위', '평일 연습만. 주말 운동회(종목 칩 · 운동회 바로가기 · 순위 안내)는 3차라 이 화면에 없어요', '정책 05 2장 · 07'],
+      ['로그', '화면 열기 · 버튼', 'exercise_practice_view(game, from) · exercise_practice_start(game)', '정책 13']
+    ],
+    vars: [
+      ['7 · 기록 없음', '이 게임을 한 번도 연습 안 함', '"연습 최고 기록" 오른쪽이 "아직 없어요" 회색(두뇌게임 첫 판과 같은 말)', '정책 05 2장'],
+      ['7 · 방금 연습함', '연습 마친 뒤(두뇌활동-9)에서 돌아옴', '최고 기록이 새 값으로(넘었을 때만)', '정책 05 2장']
     ] },
   more: { id: 'C01', name: '두뇌활동 화면 · 기본', depth: 'Depth 0 · 하단 탭 [두뇌활동] · 위아래로 밀어 보는 목록 화면',
     chips: ['화면 ID C01 · 목록 두뇌활동-1', '375 × 812 · 아래는 밀어서 봐요', '진입 : 하단 탭 [두뇌활동] · 오늘 화면 [두뇌활동 하러 가기] · 기록 탭 [내 두뇌 건강 검사](두뇌 건강 검사 자리로)', '정책 05 두뇌활동 탭', '이 화면 : 기관 회원 · 9월 24일 · 마음 살펴보기(첫날)만 마침'],
@@ -13120,9 +13154,11 @@ draw(true); fit();
       case 'wkv': return ['go', d.v === 'rank' ? '운동회 순위' : '주말 운동회 안내'];
       case 'wkstart': case 'wkgo': return ['sheet', '운동회 시작 전 확인 시트'];
       case 'wkrun': return ['go', '운동회 진행 중'];
+      case 'wkplay': return ['go', '연습 중(두뇌활동-8)'];
       case 'qdet': return ['go', '검사 결과 화면'];
       case 'callhc': return ['sheet', '기관 전화 시트'];
-      case 'back': if (/^(chal|gaddr|history|qres|chat|CI|recent|noti)$/.test(st.page || '')) return ['go', (st.page === 'gaddr' ? '챌린지 화면' : st.back === 'noti' ? '알림 목록' : st.back && PG[st.back] ? PG[st.back] + ' 화면' : (TABNM[st.tab] || '오늘') + ' 화면') + ' (들어온 곳)']; /* 12/9 검수: \'이전 화면\'처럼 뭉뚱그리지 않고 실제 가는 화면 이름으로 */ return ['go', '이전 화면'];
+      case 'back': if (st.page === 'wk' && st.wk && st.wk.v === 'game') return ['go', st.back === 'recent' ? '최근에 한 활동 목록' : '두뇌활동 같은 자리'];
+        if (/^(chal|gaddr|history|qres|chat|CI|recent|noti)$/.test(st.page || '')) return ['go', (st.page === 'gaddr' ? '챌린지 화면' : st.back === 'noti' ? '알림 목록' : st.back && PG[st.back] ? PG[st.back] + ' 화면' : (TABNM[st.tab] || '오늘') + ' 화면') + ' (들어온 곳)']; /* 12/9 검수: \'이전 화면\'처럼 뭉뚱그리지 않고 실제 가는 화면 이름으로 */ return ['go', '이전 화면'];
       case 'enext': return ['go', '다음 운동 화면'];
       case 'eadd': return ['same', '기다리는 시간 +10초'];
       case 'einfo': return ['go', '자세히 보기'];
