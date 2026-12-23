@@ -13712,9 +13712,9 @@ draw(true); fit();
     var ps = document.getElementById('phones'), lv = document.getElementById('live'); if (ps) ps.style.zoom = ''; if (lv) lv.style.transform = ''; ph.style.height = '';
     var w = window.innerWidth, nar0 = w <= 560 && w < window.innerHeight, bar = document.body.classList.contains('demo') && !nar0 ? document.getElementById('mbDemo') : null, h = window.innerHeight - (bar ? (bar.offsetHeight || 84) : 0), sc = Math.min(w / 375, h / 812), dh = 812, stH = 0;
     /* 휴대폰에서는 앱처럼 화면을 꽉 채워요(시연 막대가 있으면 그만큼 뺀 높이). */
-    var nar = nar0, sw = w / 375; if (nar) { /* 12/5 김소리님: 휴대폰에서는 시연 막대 없이 앱처럼 꽉 채워요. 폭은 늘 화면 폭, 휴대폰 진짜 상태 표시줄이 있으니 프로토타입의 가짜 상태 표시줄 자리는 화면 위로 올려 숨겨요 */ var stE = ph.querySelector('.dev .status'); stH = stE ? stE.offsetHeight : 0; dh = Math.max(560, Math.min(900, Math.floor(h / sw) + stH)); sc = Math.min(sw, h / (dh - stH)); }
+    var nar = nar0, sw = w / 375; if (nar) { /* 12/5 김소리님: 휴대폰에서는 시연 막대 없이 앱처럼 꽉 채워요. 폭은 늘 화면 폭, 휴대폰 진짜 상태 표시줄이 있으니 프로토타입의 가짜 상태 표시줄 자리는 화면 위로 올려 숨겨요 */ var stE = ph.querySelector('.dev .status'); stH = stE ? stE.offsetHeight : 0; dh = Math.max(560, Math.min(900, Math.floor(h / sw))); sc = Math.min(sw, h / dh); } /* 12/23 김소리님 8번 재점검: 좁은 화면에서 상태 줄 자리를 남겨 [시연 모드] · [화면 목록] 칩이 그 자리에만 오게(화면 오른쪽 위 [닫기]를 가리지 않게). 실제 휴대폰도 상태 줄이 있어 높이가 같아요 */
     document.body.classList.toggle('narrow', nar); ph.style.setProperty('--devH', dh + 'px');
-    ph.style.transform = 'scale(' + sc + ')'; ph.style.left = Math.max(0, (w - 375 * sc) / 2) + 'px'; ph.style.top = (nar ? -stH * sc : Math.max(0, (h - dh * sc) / 2)) + 'px'; }
+    ph.style.transform = 'scale(' + sc + ')'; ph.style.left = Math.max(0, (w - 375 * sc) / 2) + 'px'; ph.style.top = (nar ? 0 : Math.max(0, (h - dh * sc) / 2)) + 'px'; }
   window.__mbFit = fit; window.addEventListener('resize', fit); window.addEventListener('hashchange', fit); window.addEventListener('orientationchange', function () { setTimeout(fit, 200); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fit); else fit(); setTimeout(fit, 300);
 })();
