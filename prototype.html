@@ -5260,6 +5260,13 @@ td b { font-weight: 600; color: var(--text-accent); }
 .lvhero .tag { display: flex; gap: 8px; align-items: center; }
 .lvhero .tag b { background: rgba(255,221,45,.5); font-size:calc(15px * (1 + (var(--fs) - 1) * 0.7)); border-radius: 99px; padding: 4px 12px; }
 .lvhero .tag span { color: #265F4D; font-weight: 700; font-size:calc(20px * (1 + (var(--fs) - 1) * 0.6)); }
+.dev:has(.meFlat), .dev:has(.meFlat) .view, .dev:has(.meFlat) .back { background: var(--surface, #fff) !important; }
+.dev .meFlat { padding: 0 !important; } .dev .view:has(.meFlat) { padding-bottom: 40px; } /* 하단 탭이 없는 화면이라 탭 자리(128)를 비우지 않아요 */
+.dev .meFlat .meT { margin: 16px 24px 12px; font-size: calc(26px * (1 + (var(--fs) - 1) * 0.6)); line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; color: var(--text); text-align: left; }
+.dev .meFlat .meL .lrow { margin: 0 24px; padding: 12px 0; min-height: 64px; box-sizing: border-box; border-radius: 0; background: transparent; width: calc(100% - 48px) !important; display: flex; }
+.dev .meFlat .meL .lrow + .lrow { box-shadow: inset 0 1px 0 var(--border, #E5E8EB); }
+.dev .meFlat .meCap { margin-top: 20px; padding: 0 24px; }
+.dev .meFlat .meCall { padding: 0 24px; }
 .dev .mePh .mePhN { margin: 4px 0 0; font-size: calc(15px * (1 + (var(--fs) - 1) * 0.857)); line-height: 1.45; font-weight: 400; color: var(--text-2); text-align: left; } .dev .meCap { padding: 0 12px; } .dev .meCall { padding: 0 12px; } .dev .meCall .btn { width: 100%; } .askc { display: flex; align-items: flex-start; gap: 14px; padding: 18px 16px; background: #DFF5EF !important; border: 2px solid #5ECEAC !important; text-align: left; width: 100%; box-sizing: border-box; }
 .askc .ai { position: relative; width: 52px; height: 52px; border-radius: 16px; background: #265F4D; color: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
 .askc .ai .nbadge, .hic .nbadge { position: absolute; top: -8px; right: -8px; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px; background: var(--badge-dot); color: #fff; font-size: 15px; font-weight: 700; line-height: 24px; text-align: center; box-shadow: 0 0 0 2px var(--surface); box-sizing: border-box; } .askc .ai .nbadge { box-shadow: 0 0 0 2px #DFF5EF; } .dev .askc > svg.chev { align-self: center; flex: none; } .askc .ai .dotr { position: absolute; top: -3px; right: -3px; width: 12px; height: 12px; border-radius: 50%; background: var(--badge-dot); box-shadow: 0 0 0 2px #DFF5EF; }
@@ -8161,7 +8168,7 @@ function meEditHTML(s, c) {
   /* 12/28 내정보-6 점검: 줄을 누르면 가입 때와 같은 입력 화면을 "고치기 + 저장하기"로 열어요(6-1 이름 · 6-2 태어난 해 · 6-3 사는 곳). 휴대전화 번호 줄은 누를 수 없고 설명만 */
   var cls = c.tier !== 'free', P = meProf(c);
   var r = function (f, k, v, lock) { var inner = '<div class="m"><div class="b">' + k + '</div><div class="a r">' + v + '</div></div>'; return lock ? '<div class="lrow lk" role="group" aria-label="' + k + ', ' + v + ', 바꾸려면 기관에 전화해 주세요">' + inner + '</div>' : '<button class="lrow" type="button" data-act="meedf" data-f="' + f + '" aria-label="' + k + ', ' + v + ', 바꾸기">' + inner + ic('chevron') + '</button>'; };
-  return backBar('내 정보') + '<div class="col stag meE" style="padding-top:8px"><div class="card" style="padding:8px 0">' + r('nm', '이름', P.nm, cls) + r('by', '태어난 해', P.by + '년', cls) + r('dong', '사는 동네', P.sido + ' ' + P.gu + ' ' + P.dong, false) +
+  return backBar('') + '<div class="col stag meE meFlat"><h1 class="meT">내 정보</h1><div class="meL">' /* 12/28 김소리님 B안(토스식): 카드 없이 흰 바탕 + 왼쪽 큰 제목 + 줄 사이 가로줄 */ + r('nm', '이름', P.nm, cls) + r('by', '태어난 해', P.by + '년', cls) + r('dong', '사는 동네', P.sido + ' ' + P.gu + ' ' + P.dong, false) +
     '<div class="lrow lk mePh" role="group" aria-label="휴대전화 번호, ' + P.ph + ', 번호를 바꾸려면 1:1 상담실에 남겨 주세요"><div class="m"><div class="b">휴대전화 번호</div><div class="a r"><span style="white-space:nowrap">' + P.ph + '</span></div><p class="mePhN">번호를 바꾸려면 1:1 상담실에 남겨 주세요</p></div></div></div>' /* 12/28 김소리님(C안): 번호 줄은 › 없이 누를 수 없는 줄 + 아래 회색 안내 "번호를 바꾸려면 1:1 상담실에 남겨 주세요". 번호는 로그인 수단이라 앱에서 바로 바꾸지 않고, 1:1 상담실에 부탁하면 운영자가 본인 확인 뒤 어드민에서 바꿔요(로그아웃하고 새 번호로 들어오면 새 회원이 돼 기록이 이어지지 않음) */ +
     (cls ? '<p class="cap meCap">이름과 태어난 해를 바꾸려면 기관에 전화해 주세요</p><div class="meCall"><button class="btn s" type="button" data-act="callhc">기관에 전화하기</button></div>' : '') + '</div>';
 }
@@ -10264,10 +10271,10 @@ var DESC = {
   meedit: { id: 'M06', name: '내 정보 고치기', depth: 'Depth 1 · 오른쪽에서 밀려 들어오는 화면',
     chips: ['화면 ID M06 · 목록 내정보-6(일반) · 7(기관)', '진입 : 내정보 맨 위 프로필 카드', '정책 09 1장 고치기 · 01 입력 칸 · 03 가입 5 ~ 7번', '이 화면 : 일반 회원 박영자'],
     rows: [
-      ['.back', '머리 줄', '‹ · 내 정보', '왼쪽 ‹(누르는 영역 48) + 가운데 "내 정보" 17 SemiBold', '‹ · 휴대폰 뒤로 가기 → 내정보 같은 자리', '화면 읽기: 열리면 제목부터', 1],
-      ['.col .card .lrow:nth-child(1)', '줄', '이름', '흰 카드 안 줄(높이 64 이상): 이름표 "이름" 15 회색 위 + 값 "박영자" 17 SemiBold 아래, 오른쪽 ›', '일반 회원: 누르면 이름 고치기(6-1). 기관 회원: › 없이 누를 수 없는 줄. 이유는 카드 아래 안내 "이름과 태어난 해를 바꾸려면 기관에 전화해 주세요"로 알려요(7, 12/28 김소리님: "기관 정보" 칩은 안내와 겹쳐 뺌)', '"이름, 박영자, 바꾸기, 버튼" / 기관 회원 "이름, 박영자, 바꾸려면 기관에 전화해 주세요"', 2],
-      ['.col .card .lrow:nth-child(2)', '줄', '태어난 해', '"태어난 해" / "1952년" + ›', '일반 회원: 태어난 해 고치기(6-2). 기관 회원: › 없이 누를 수 없는 줄(7)', '-', 3],
-      ['.col .card .lrow:nth-child(3)', '줄', '사는 동네', '"사는 동네" / "인천 연수구 송도1동" + ›', '모든 회원: 사는 곳 고치기(6-3). ✅ 기관 회원도 고칠 수 있고 기관 회원 자격은 그대로(09). 기관 찾기 시트에서 다른 지역을 골라 봐도 이 값은 안 바뀌어요', '-', 4],
+      ['.back', '머리 줄 · 제목', '‹ · 내 정보', '✅ 12/28 김소리님 B안(토스식): 흰 바탕, 카드 없음. 머리 줄은 왼쪽 ‹(누르는 영역 48)만, 그 아래 왼쪽 큰 제목 "내 정보" 26 Bold(머리 줄 아래 16 · 첫 줄까지 12). 글자를 키우면 제목은 60%만 커져요', '‹ · 휴대폰 뒤로 가기 → 내정보 같은 자리', '화면 읽기: 열리면 제목부터', 1],
+      ['.meL .lrow:nth-child(1)', '줄', '이름', '카드 없는 흰 바탕 줄(높이 64 이상, 좌우 24, 줄 사이 1px 가로줄 --border): 이름표 "이름" 15 회색 위 + 값 "박영자" 17 SemiBold 아래, 오른쪽 ›', '일반 회원: 누르면 이름 고치기(6-1). 기관 회원: › 없이 누를 수 없는 줄. 이유는 카드 아래 안내 "이름과 태어난 해를 바꾸려면 기관에 전화해 주세요"로 알려요(7, 12/28 김소리님: "기관 정보" 칩은 안내와 겹쳐 뺌)', '"이름, 박영자, 바꾸기, 버튼" / 기관 회원 "이름, 박영자, 바꾸려면 기관에 전화해 주세요"', 2],
+      ['.meL .lrow:nth-child(2)', '줄', '태어난 해', '"태어난 해" / "1952년" + ›', '일반 회원: 태어난 해 고치기(6-2). 기관 회원: › 없이 누를 수 없는 줄(7)', '-', 3],
+      ['.meL .lrow:nth-child(3)', '줄', '사는 동네', '"사는 동네" / "인천 연수구 송도1동" + ›', '모든 회원: 사는 곳 고치기(6-3). ✅ 기관 회원도 고칠 수 있고 기관 회원 자격은 그대로(09). 기관 찾기 시트에서 다른 지역을 골라 봐도 이 값은 안 바뀌어요', '-', 4],
       ['.mePh', '줄', '휴대전화 번호', '"휴대전화 번호" / "010-1234-5678" + 아래 회색 안내 "번호를 바꾸려면 1:1 상담실에 남겨 주세요" 15. › 없음, 번호는 한 덩어리로 줄바꿈하지 않음', '✅ 12/28 김소리님(C안): 누를 수 없는 줄. 바꾸려면 1:1 상담실(기관 회원 = 기관 상담실, 일반 회원 = 맬리브레인 상담실)에 남겨요. 운영자가 본인 확인 뒤 어드민에서 번호를 바꾸고, 바뀐 번호로 다음 로그인부터 들어와요. 기록 · 기관 회원 자격은 그대로. 로그아웃하고 새 번호로 들어오면 새 회원이 되므로 그렇게 안내하지 않아요', '"휴대전화 번호, 010-1234-5678, 번호를 바꾸려면 1:1 상담실에 남겨 주세요"(누를 수 없는 묶음)', 5],
       ['.meCall .btn', '버튼', '[기관에 전화하기]', '기관 회원(7)만: 카드 아래 "이름과 태어난 해를 바꾸려면 기관에 전화해 주세요" 15 회색 + 회색 면 버튼', '누르면 기관 전화 시트(내정보-5와 같은 시트). 기관 대표번호가 없으면 문장 · 버튼 없음. 일반 회원(6)에는 없어 이 번호가 6번 화면에는 안 보여요', '-', 6]
     ],
