@@ -4465,7 +4465,7 @@ td b { font-weight: 600; color: var(--text-accent); }
 .dev .col { padding: 20px 12px 0; display: flex; flex-direction: column; gap: 12px; }
 .dev .card { background: var(--surface); border-radius: 20px; }
 .dev .c20 { padding: 16px; display: flex; flex-direction: column; gap: 4px; }
-.dev .st { padding: 24px 12px 8px; font-size:calc(15px * (1 + (var(--fs) - 1) * 0.857)); font-weight: 600; color: var(--text-2); }
+.dev .st { padding: 40px 12px 12px; line-height: 1.4667; letter-spacing: -0.01em; /* 12/28 디자인 시스템 4장: 섹션 위 40 · 섹션 제목 → 첫 카드 12 (블록 안). 간격 12가 있는 열 안에서는 아래 규칙 */ font-size:calc(15px * (1 + (var(--fs) - 1) * 0.857)); font-weight: 600; color: var(--text-2); }
 .dev .sec { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 12px 0; } .dev .sec b { font-size:calc(18px * (1 + (var(--fs) - 1) * 0.667)); font-weight: 600; } .dev .sec button { font-size:calc(15px * (1 + (var(--fs) - 1) * 0.8)); font-weight: 600; color: var(--text-3); min-height: 44px; }
 .dev .lab { font-size:calc(15px * (1 + (var(--fs) - 1) * 0.857)); font-weight: 600; color: var(--text-2); }
 .dev .cap { font-size:calc(14px * (1 + (var(--fs) - 1) * 0.857)); line-height:calc(20px * (1 + (var(--fs) - 1) * 0.6)); color: var(--text-3); text-wrap: pretty; }
@@ -5261,8 +5261,7 @@ td b { font-weight: 600; color: var(--text-accent); }
 .lvhero .tag b { background: rgba(255,221,45,.5); font-size:calc(15px * (1 + (var(--fs) - 1) * 0.7)); border-radius: 99px; padding: 4px 12px; }
 .lvhero .tag span { color: #265F4D; font-weight: 700; font-size:calc(20px * (1 + (var(--fs) - 1) * 0.6)); }
 .dev .meGrp { padding-top: 0; }
-.dev .meGrp .meSec { margin: 16px 12px 0; font-size: calc(15px * (1 + (var(--fs) - 1) * 0.857)); line-height: 1.4; font-weight: 600; color: var(--text-2); text-align: left; }
-.dev .meGrp .card + .meSec { margin-top: 28px; }
+.dev .meGrp .meSec { margin: 0; text-align: left; } .dev .col > .st { padding: 28px 12px 0; } /* 열 간격 12 + 28 = 40, 제목 → 카드는 열 간격 12 */ .dev .meGrp > .meSec:first-child { padding-top: 4px; } /* 맨 위 묶음은 머리 줄 바로 아래(열 위 20 + 4 = 24, 입력 화면 제목 위 24와 같음) */
 .dev .view:has(.meGrp) { padding-bottom: 40px; } .dev .meGrp .meCall .btn.s { background: var(--surface, #fff); } /* 회색 바탕 위 보조 버튼은 흰 면(회색 면이면 바탕과 같아 버튼이 안 보임) */ /* 하단 탭이 없는 화면이라 탭 자리(128)를 비우지 않아요 */
 .dev .mePh .mePhN { margin: 4px 0 0; font-size: calc(15px * (1 + (var(--fs) - 1) * 0.857)); line-height: 1.45; font-weight: 400; color: var(--text-2); text-align: left; } .dev .meCap { padding: 0 12px; } .dev .meCall { padding: 0 12px; } .dev .meCall .btn { width: 100%; } .askc { display: flex; align-items: flex-start; gap: 14px; padding: 18px 16px; background: #DFF5EF !important; border: 2px solid #5ECEAC !important; text-align: left; width: 100%; box-sizing: border-box; }
 .dev .askc { padding: 18px 16px; } /* 12/28: 카드를 button으로 바꾸며 .dev button {padding:0}에 눌려 안쪽 여백이 0이 되던 오류 */
@@ -8166,7 +8165,7 @@ function meEditHTML(s, c) {
   /* 12/28 내정보-6 점검: 줄을 누르면 가입 때와 같은 입력 화면을 "고치기 + 저장하기"로 열어요(6-1 이름 · 6-2 태어난 해 · 6-3 사는 곳). 휴대전화 번호 줄은 누를 수 없고 설명만 */
   var cls = c.tier !== 'free', P = meProf(c);
   var r = function (f, k, v, lock) { var inner = '<div class="m"><div class="b">' + k + '</div><div class="a r">' + v + '</div></div>'; return lock ? '<div class="lrow lk" role="group" aria-label="' + k + ', ' + v + ', 바꾸려면 기관에 전화해 주세요">' + inner + '</div>' : '<button class="lrow" type="button" data-act="meedf" data-f="' + f + '" aria-label="' + k + ', ' + v + ', 바꾸기">' + inner + ic('chevron') + '</button>'; };
-  return backBar('내 정보') + '<div class="col stag meE meGrp"><h2 class="meSec">기본 정보</h2><div class="card meL" style="padding:8px 0">' /* 12/28 김소리님 C안(카뱅식): 바꿀 수 있는 '기본 정보' 카드와 로그인에 쓰는 '로그인 정보' 카드로 나눔 */ + r('nm', '이름', P.nm, cls) + r('by', '태어난 해', P.by + '년', cls) + r('dong', '사는 동네', P.sido + ' ' + P.gu + ' ' + P.dong, false) + '</div><h2 class="meSec">로그인 정보</h2><div class="card" style="padding:8px 0">' +
+  return backBar('내 정보') + '<div class="col stag meE meGrp"><h2 class="st meSec">기본 정보</h2><div class="card meL" style="padding:8px 0">' /* 12/28 김소리님 C안(카뱅식): 바꿀 수 있는 '기본 정보' 카드와 로그인에 쓰는 '로그인 정보' 카드로 나눔 */ + r('nm', '이름', P.nm, cls) + r('by', '태어난 해', P.by + '년', cls) + r('dong', '사는 동네', P.sido + ' ' + P.gu + ' ' + P.dong, false) + '</div><h2 class="st meSec">로그인 정보</h2><div class="card" style="padding:8px 0">' +
     '<div class="lrow lk mePh" role="group" aria-label="휴대전화 번호, ' + P.ph + ', 번호를 바꾸려면 1:1 상담실에 남겨 주세요"><div class="m"><div class="b">휴대전화 번호</div><div class="a r"><span style="white-space:nowrap">' + P.ph + '</span></div><p class="mePhN">번호를 바꾸려면 1:1 상담실에 남겨 주세요</p></div></div></div>' /* 12/28 김소리님(C안): 번호 줄은 › 없이 누를 수 없는 줄 + 아래 회색 안내 "번호를 바꾸려면 1:1 상담실에 남겨 주세요". 번호는 로그인 수단이라 앱에서 바로 바꾸지 않고, 1:1 상담실에 부탁하면 운영자가 본인 확인 뒤 어드민에서 바꿔요(로그아웃하고 새 번호로 들어오면 새 회원이 돼 기록이 이어지지 않음) */ +
     (cls ? '<p class="cap meCap">이름과 태어난 해를 바꾸려면 기관에 전화해 주세요</p><div class="meCall"><button class="btn s" type="button" data-act="callhc">기관에 전화하기</button></div>' : '') + '</div>';
 }
