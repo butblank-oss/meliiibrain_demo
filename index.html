@@ -14479,4 +14479,26 @@ document.addEventListener('pointerdown', function (e) {
   function start() { var L = document.getElementById('live'); if (!L) return setTimeout(start, 200); new MutationObserver(q).observe(L, { childList: true, subtree: true, characterData: true }); fx(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start(); })();
 </script>
+<style>.notes a.nlk { color: #1B64DA; text-decoration: underline; text-underline-offset: 2px; font-weight: inherit; } .notes a.nlk:hover { color: #194AA6; }
+.notes .nlkTop { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 14px; line-height: 20px; color: var(--text-3); padding: 2px 0 4px; }
+.notes .nlkTop a { font-weight: 600; text-decoration: none; color: #1B64DA; } .notes .nlkTop a:hover { text-decoration: underline; }</style>
+<script>
+/* 12/28 김소리님: 오른쪽 패널에서 노션 정책서로 바로 가기. '정책 16' · '어드민 11' · '알림 목록표' 같은 글을 노션 링크로 바꾸고, 맨 위에 이 탭의 노션 장 바로가기 */
+(function () {
+  var P = 'https://app.notion.com/p/', CH = { '00': '4229051affec81c2b118eb29a544c5ca', '01': '4229051affec8145b757d0b89f33405f', '02': '4229051affec81078001cf9b03d945fc', '03': '4229051affec81068067cd97db2b5838', '04': '4229051affec8192949ac4878af59f12', '05': '4229051affec81fe9c37e61ff4f6d844', '06': '4229051affec810397f6d5a2090f1c89', '07': '4229051affec810c898cc672bea6e380', '08': '4229051affec812b9bddf1fc3ae94952', '09': '4229051affec81a1a5d2d7eeeaf90e22', '10': '4229051affec81b09d13dd47df6757ee', '11': '4229051affec81148281fda5d4ebc461', '12': '4229051affec8145a9bee325d1c1d6b9', '13': '4229051affec81e497e3d4c15a0b633d', '14': '4229051affec81a08959f1a6e0013784', '15': '4229051affec81c2a06bea54b86e1374', '16': '4299051affec818ba864df568e340b06', '17': '4309051affec814186caef65df28943f' };
+  var DB = { '알림 목록표': '4299051affec81a8996ede67e477b3b6', '어드민 필수 기능': '4299051affec819188bee5cdafd647c0' };
+  var TAB = { on: ['03', '첫 실행'], home: ['04', '오늘 탭'], more: ['05', '두뇌활동 탭'], perf: ['08', '기록 탭'], me: ['09', '내정보'], nt: ['16', '알림 · 푸시'] };
+  var RE = /(정책|노션|어드민|개발|분석|법무)\s?(0\d|1[0-7])(?![\d·-])|알림 목록표|어드민 필수 기능/g, busy = false;
+  function a(href, txt) { var e = document.createElement('a'); e.className = 'nlk'; e.href = href; e.target = '_blank'; e.rel = 'noopener'; e.textContent = txt; e.title = '노션에서 열기'; return e; }
+  function walk(root) { var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { if (!n.nodeValue || !/[정노어개분법알]/.test(n.nodeValue)) return 2; for (var p = n.parentNode; p && p !== root; p = p.parentNode) { if (p.nodeName === 'A' || p.nodeName === 'BUTTON' || p.nodeName === 'TEXTAREA' || p.nodeName === 'INPUT' || p.isContentEditable || (p.classList && p.classList.contains('nlkTop'))) return 2; } return 1; } }), L = [], n;
+    while ((n = tw.nextNode())) L.push(n);
+    L.forEach(function (t) { var v = t.nodeValue, m, last = 0, frag = null; RE.lastIndex = 0; while ((m = RE.exec(v))) { var id = m[2] ? CH[m[2]] : DB[m[0]]; if (!id) continue; frag = frag || document.createDocumentFragment(); if (m.index > last) frag.appendChild(document.createTextNode(v.slice(last, m.index))); frag.appendChild(a(P + id, m[0])); last = m.index + m[0].length; } if (frag) { if (last < v.length) frag.appendChild(document.createTextNode(v.slice(last))); t.parentNode.replaceChild(frag, t); } }); }
+  function top(N) { var tb = document.querySelector('#fbTabs [data-ft][aria-pressed="true"]'), t = (tb && tb.dataset.ft) || '', c = TAB[t], el = N.querySelector(':scope > .nlkTop'); var html = c ? '<span>노션</span><a href="' + P + CH[c[0]] + '" target="_blank" rel="noopener">정책 ' + c[0] + ' ' + c[1] + ' ›</a>' + (t === 'nt' ? '<a href="' + P + DB['알림 목록표'] + '" target="_blank" rel="noopener">알림 목록표 ›</a>' : '') + '<a href="' + P + CH['11'] + '" target="_blank" rel="noopener">정책 11 어드민 ›</a><a href="' + P + DB['어드민 필수 기능'] + '" target="_blank" rel="noopener">어드민 필수 기능 ›</a>' : '';
+    if (!c) { if (el) el.remove(); return; } if (el && el.dataset.t === t) return; if (!el) { el = document.createElement('div'); el.className = 'nlkTop'; var h = N.querySelector(':scope > .ntabs') || N.querySelector(':scope > h2'); if (h && h.nextSibling) N.insertBefore(el, h.nextSibling); else N.insertBefore(el, N.firstChild); } el.dataset.t = t; el.innerHTML = html; }
+  function run() { if (busy) return; busy = true; try { document.querySelectorAll('aside.notes').forEach(function (N) { top(N); walk(N); }); } catch (e) {} busy = false; }
+  var q = function () { if (q.t) return; q.t = requestAnimationFrame(function () { q.t = 0; run(); }); };
+  function start() { var N = document.querySelector('aside.notes'); if (!N) return setTimeout(start, 300); new MutationObserver(q).observe(N, { childList: true, subtree: true, characterData: true }); var T = document.getElementById('fbTabs'); if (T) new MutationObserver(q).observe(T, { childList: true, subtree: true, attributes: true }); run(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
 </body></html>
