@@ -67,7 +67,7 @@
 .panel .pbtn:hover { border-color: var(--text-accent); }
 .pushn { position: absolute; left: 18px; right: 18px; top: 18px; z-index: 90; display: flex; gap: 12px; align-items: flex-start; background: rgba(250,250,252,.96); border-radius: 22px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.18); cursor: pointer; text-align: left; border: 0; width: auto; font-family: var(--font-sans); animation: pushin 420ms cubic-bezier(.2,.9,.3,1.2); }
 .pushn.out { animation: pushout 240ms ease-in forwards; }
-.pushn .pi { width: 38px; height: 38px; border-radius: 10px; background: #2E9E72; color: #fff; display: grid; place-items: center; font: 800 15px/1 var(--font-sans); flex: none; }
+.pushn .pi { width: 38px; height: 38px; border-radius: 10px; background: #2E9E72; color: #fff; display: grid; place-items: center; font: 800 15px/1 var(--font-sans); flex: none; } .pushn .pi { background: #fff; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); } .pushn .pi img { width: 100%; height: 100%; display: block; } /* 12/28 김소리님: 푸시 아이콘은 맬리브레인 앱 아이콘(3기 피그마 앱 아이콘) */
 .pushn .pm { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .pushn .pa { display: flex; justify-content: space-between; font-size: 13px; color: #6B7280; }
 .pushn .pt { font-size: 16px; line-height: 22px; font-weight: 700; color: #111; }
@@ -10900,9 +10900,9 @@ var DESC = {
       ['H04', '보기용 목록', '이 화면은 9가지를 한 목록에 모은 보기용이에요. 실제 목록 화면 규칙은 알림 탭 1번(H02)', '정책 16']
     ] },
   push: { id: 'H03', name: '휴대폰 알림(푸시)', depth: '휴대폰(운영체제)이 그리는 영역 · 잠금 화면 · 다른 앱 위 · 맨 위에서 내려옴',
-    chips: ['화면 ID H03', '모양 · 크기는 휴대폰이 정함', '⭐ 4기 새 기능(지금 앱에는 푸시 없음)', '정책 04 · 10 법무 · 12 개발'],
+    chips: ['화면 ID H03', '모양 · 크기는 휴대폰이 정함', '⭐ 4기 새 기능(지금 앱에는 푸시 없음)', '정책 16 · 10 법무 · 12 개발'],
     rows: [
-      ['.pushn', '휴대폰 알림', '푸시 한 장', '앱 아이콘 + "맬리브레인" + 받은 때 / 제목(굵게) / 내용 1 ~ 2줄. 우리가 정하는 것은 제목 · 내용 글자뿐이고 모양 · 크기 · 소리는 휴대폰이 정함. 프로토타입 아래 주황 글씨는 설명용이라 실제에는 없음', '누르면 그 알림 코드의 판단표대로(알림 탭 2-1 ~ 2-9). 목록과 같은 기록이라 눌러도 읽음', '화면 읽기: 휴대폰이 제목과 내용을 읽음']
+      ['.pushn', '휴대폰 알림', '푸시 한 장', '앱 아이콘(맬리브레인 앱 아이콘: 위 흰 바탕 "맬리i" · 아래 초록 "브레인", 3기 피그마 "맬리브레인 앱 아이콘 및 스플래시 UI"와 같음. 휴대폰이 앱에 등록된 아이콘을 그대로 써요) + "맬리브레인" + 받은 때 / 제목(굵게) / 내용 1 ~ 2줄. 우리가 정하는 것은 제목 · 내용 글자뿐이고 모양 · 크기 · 소리는 휴대폰이 정함. 프로토타입 아래 주황 글씨는 설명용이라 실제에는 없음', '누르면 그 알림 코드의 판단표대로(알림 탭 2-1 ~ 2-9). 목록과 같은 기록이라 눌러도 읽음', '화면 읽기: 휴대폰이 제목과 내용을 읽음']
     ],
     flow: [
       ['앱을 쓰는 중', '알림이 오면', '🟢 앱이 열려 있는 동안 온 알림은 휴대폰 알림을 띄우지 않고 종에 빨간 점만(게임 · 설문 · 운동을 방해하지 않게). 목록을 열면 맨 위에 있어요', '개발 12'],
@@ -13953,7 +13953,7 @@ draw(true); fit();
   window.showPush = function (k, keep) { var p = P[k], ph = $('phone'); if (!p || !ph) return;
     hide(ph.querySelector('.pushn')); clearTimeout(T);
     var n = document.createElement('button'); n.type = 'button'; n.className = 'pushn'; n.setAttribute('aria-label', '알림: ' + p.t + '. ' + p.b);
-    n.innerHTML = '<span class="pi" aria-hidden="true">맬</span><span class="pm"><span class="pa"><span>맬리브레인</span><span>지금</span></span><span class="pt">' + p.t + '</span><span class="pb">' + p.b + '</span><span class="pgo">' + p.go + '</span></span>';
+    n.innerHTML = '<span class="pi" aria-hidden="true"><img src="cur/ic/app_icon.png" alt=""></span><span class="pm"><span class="pa"><span>맬리브레인</span><span>지금</span></span><span class="pt">' + p.t + '</span><span class="pb">' + p.b + '</span><span class="pgo">' + p.go + '</span></span>';
     n.addEventListener('click', function () { clearTimeout(T); hide(n); st.pushK = null; st.pushHd = false; p.run(); });
     ph.appendChild(n); if (keep) { st.pushK = k; draw(); } if (!keep) T = setTimeout(function () { hide(n); }, 8000);
   };
