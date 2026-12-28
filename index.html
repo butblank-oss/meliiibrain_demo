@@ -3496,7 +3496,7 @@
 .dev .sxR { background: linear-gradient(180deg, #CDEBDC 0%, #E4F4EB 22%, #F6FBF8 40%, #FFFFFF 56%); } .dev .sxR.sxB { background: #F2F4F6; }
 .dev .sxRt { position: relative; padding: 76px 20px 0; } .dev .sxMal3 { position: absolute; right: 16px; top: 54px; animation: onTpop .6s .3s cubic-bezier(.34,1.56,.64,1) both; } .dev.still .sxMal3 { animation: onTpop .6s .3s cubic-bezier(.34,1.56,.64,1) both !important; }
 .dev .sxRb { flex: 1; min-height: 0; padding: 18px 16px 4px; display: flex; flex-direction: column; gap: 12px; }
-.dev .sxSc, .dev .sxNx { margin: 0 !important; padding: 20px !important; border-radius: 24px; box-shadow: 0 10px 28px rgba(38,95,77,.08) !important; animation: onTup .45s .35s cubic-bezier(.2,.8,.2,1) both; } .dev .sxNx { animation-delay: .45s; display: flex; flex-direction: column; }
+.dev .sxSc, .dev .sxNx { margin: 0 !important; padding: 16px !important; /* 12/28: 카드 안쪽 16 통일 */ border-radius: 24px; box-shadow: 0 10px 28px rgba(38,95,77,.08) !important; animation: onTup .45s .35s cubic-bezier(.2,.8,.2,1) both; } .dev .sxNx { animation-delay: .45s; display: flex; flex-direction: column; }
 .dev.still .sxSc, .dev.still .sxNx { animation: onTup .45s .35s cubic-bezier(.2,.8,.2,1) both !important; }
 .dev .sxScT { display: flex; justify-content: space-between; align-items: center; } .dev .sxScN { font-size: 18px; font-weight: 700; color: var(--text-3, #5B636D); } .dev .sxScN b { font-size: 48px; font-weight: 800; color: var(--primary, #265F4D); margin-right: 4px; letter-spacing: -0.02em; }
 .dev .sxLvC { font-size: 15px; font-weight: 800; border-radius: 999px; padding: 7px 12px; background: #EAF5EF; color: var(--primary, #265F4D); } .dev .sxLvC.l1 { background: #FFF3D6; color: #8A5A00; } .dev .sxLvC.l2 { background: #FFE5E5; color: #B42318; }
@@ -4533,7 +4533,7 @@ td b { font-weight: 600; color: var(--text-accent); }
 .dev .half .card.hcard { min-width: 0; padding: 20px 20px 72px; }  .dev .half .hcard .hd18, .dev .half .hcard .cap { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
 .dev .half .card { padding: 20px; min-height: 120px; display: flex; flex-direction: column; gap: 2px; text-align: left; }
 .dev .half .chev { margin-top: auto; align-self: flex-end; }
-.dev .lrow { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 20px; width: 100%; text-align: left; } .dev .lrow + .lrow { border-top: 1px solid var(--border); }
+.dev .lrow { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 16px; /* 12/28 김소리님: 카드 안쪽 16(디자인 시스템 4장)으로 통일, 전엔 20 */ width: 100%; text-align: left; } .dev .lrow + .lrow { border-top: 1px solid var(--border); }
 .dev .lrow .m { flex: 1; min-width: 0; } .dev .lrow .a { font-size:calc(17px * (1 + (var(--fs) - 1) * 0.706)); font-weight: 600; } .dev .lrow .a.off { color: var(--text-3); font-weight: 500; } .dev .lrow .a.r { font-weight: 500; } .dev .lrow .b { font-size:calc(14px * (1 + (var(--fs) - 1) * 0.857)); color: var(--text-3); } .dev .lrow .v { font-size:calc(15px * (1 + (var(--fs) - 1) * 0.8)); color: var(--text-3); }
 .dev .lrow:active { background: var(--surface-sub); }
 .dev .dotb { width: 8px; height: 8px; border-radius: 50%; background: var(--badge-dot); }
@@ -5261,7 +5261,7 @@ td b { font-weight: 600; color: var(--text-accent); }
 .lvhero .tag b { background: rgba(255,221,45,.5); font-size:calc(15px * (1 + (var(--fs) - 1) * 0.7)); border-radius: 99px; padding: 4px 12px; }
 .lvhero .tag span { color: #265F4D; font-weight: 700; font-size:calc(20px * (1 + (var(--fs) - 1) * 0.6)); }
 .dev .meGrp { padding-top: 0; }
-.dev .meGrp .meSec { margin: 0; text-align: left; } .dev .col > .st { padding: 28px 12px 0; } /* 열 간격 12 + 28 = 40, 제목 → 카드는 열 간격 12 */ .dev .meGrp > .meSec:first-child { padding-top: 4px; } /* 맨 위 묶음은 머리 줄 바로 아래(열 위 20 + 4 = 24, 입력 화면 제목 위 24와 같음) */
+.dev .meGrp .meSec { margin: 0; text-align: left; } .dev .col > .st { padding: 28px 12px 0; } /* 열 간격 12 + 28 = 40, 제목 → 카드는 열 간격 12 */ .dev .meGrp > .meSec:first-child { padding-top: 24px; } /* 맨 위 묶음은 머리 줄 아래 24(입력 화면 제목 위 24와 같음) */
 .dev .view:has(.meGrp) { padding-bottom: 40px; } .dev .meGrp .meCall .btn.s { background: var(--surface, #fff); } /* 회색 바탕 위 보조 버튼은 흰 면(회색 면이면 바탕과 같아 버튼이 안 보임) */ /* 하단 탭이 없는 화면이라 탭 자리(128)를 비우지 않아요 */
 .dev .mePh .mePhN { margin: 4px 0 0; font-size: calc(15px * (1 + (var(--fs) - 1) * 0.857)); line-height: 1.45; font-weight: 400; color: var(--text-2); text-align: left; } .dev .meCap { padding: 0 12px; } .dev .meCall { padding: 0 12px; } .dev .meCall .btn { width: 100%; } .askc { display: flex; align-items: flex-start; gap: 14px; padding: 18px 16px; background: #DFF5EF !important; border: 2px solid #5ECEAC !important; text-align: left; width: 100%; box-sizing: border-box; }
 .dev .askc { padding: 18px 16px; } /* 12/28: 카드를 button으로 바꾸며 .dev button {padding:0}에 눌려 안쪽 여백이 0이 되던 오류 */
