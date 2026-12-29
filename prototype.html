@@ -6824,7 +6824,7 @@ td b { font-weight: 600; color: var(--text-accent); }
 .wkPr2{display:block;margin:4px 0 0;font-size:calc(15px * var(--fs,1));font-weight:600;color:var(--text-accent,#1F7A55)}
 .wkNo{display:flex;flex-direction:column;min-height:calc(100% - 56px);padding:24px 20px 24px}.wkNoA{display:flex;align-items:flex-end;gap:4px;margin:24px 0 20px}.wkNoP{margin-bottom:6px}.wkNoT{margin:0 0 10px;font-size:calc(26px * min(var(--fs,1), 1.5));line-height:1.35;text-align:left}.wkNoD{margin:0;color:var(--text-2,#4E5968);font-size:calc(17px * var(--fs,1));line-height:1.55}.wkNoF{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:20px}.wkNoF .btn{width:100%}
 .btn.wkOff[disabled],.btn.wkOff:disabled{background:#E4E8EB!important;color:#8B95A1!important;opacity:1!important;box-shadow:none!important;cursor:default}
-.dsT{position:relative;outline:2px dashed rgba(240,86,63,.75);outline-offset:3px;border-radius:8px}.pushn.dsT{position:absolute}.dsN{position:absolute;left:-10px;top:-10px;z-index:90;width:22px;height:22px;border-radius:50%;background:#F0563F;color:#fff;font:700 12px/22px Pretendard,sans-serif;text-align:center;font-style:normal;box-shadow:0 1px 4px rgba(0,0,0,.25);pointer-events:none}.dsN.fl{animation:dsFl .9s ease-out 2}@keyframes dsFl{50%{transform:scale(1.6)}}
+.dsT{position:relative;outline:2px dashed rgba(240,86,63,.75);outline-offset:3px;border-radius:8px}.dsT.dsE{outline-offset:-2px}.pushn.dsT{position:absolute}.dsN{position:absolute;left:-10px;top:-10px;z-index:90;width:22px;height:22px;border-radius:50%;background:#F0563F;color:#fff;font:700 12px/22px Pretendard,sans-serif;text-align:center;font-style:normal;box-shadow:0 1px 4px rgba(0,0,0,.25);pointer-events:none}.dsN.fl{animation:dsFl .9s ease-out 2}@keyframes dsFl{50%{transform:scale(1.6)}}
 .dsH{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border,#E5E8EB)}.dsBtn{min-height:34px;padding:0 12px;border-radius:10px;background:#191F28;color:#fff;font-weight:600;font-size:13px}.dsBtn.on{background:#F0563F}.dsL{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}.dsL li{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.5;color:#4E5968;cursor:pointer}.dsL li b{display:block;color:#191F28}.dsL .n{flex:none;width:20px;height:20px;border-radius:50%;background:#F0563F;color:#fff;font-weight:700;font-size:12px;line-height:20px;text-align:center}
 /* 2026-11-25 전체 화면 안내(강제 업데이트·인터넷 없음): 그림은 가운데, 글은 왼쪽 정렬 규칙 */
 .dev .mfsB { align-items: stretch; text-align: left; }
@@ -8762,9 +8762,9 @@ function mStepInfo(a, k) {
 /* 개선안 (맬리 디자인 시스템 + g-sso 규칙) */
 var MSONG = ['동요', '옛 가요', '트로트', '가곡', '좋아하는 노래'], MSONGS = ['어릴 적 부르던 노래', '젊은 시절 즐겨 듣던 노래', '신나게 따라 부르는 노래', '잔잔하고 아름다운 노래', '어떤 노래든 좋아요'], MSONGI = ['balloon', 'radio', 'tamb', 'piano', 'heart'], MIC2 = {"mic": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"22\" y=\"6\" width=\"20\" height=\"32\" rx=\"10\" fill=\"#F04452\"/><path d=\"M22 22h20\" stroke=\"#FF8A95\" stroke-width=\"3\"/><path d=\"M22 28h20\" stroke=\"#FF8A95\" stroke-width=\"3\"/><path d=\"M14 30a18 18 0 0 0 36 0\" stroke=\"#4E5968\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"29\" y=\"47\" width=\"6\" height=\"9\" rx=\"3\" fill=\"#4E5968\"/><rect x=\"20\" y=\"54\" width=\"24\" height=\"5\" rx=\"2.5\" fill=\"#B0B8C1\"/></svg>", "clock": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><circle cx=\"20\" cy=\"20\" r=\"15\" fill=\"#3182F6\"/><circle cx=\"20\" cy=\"20\" r=\"11\" fill=\"#E8F3FF\"/><path d=\"M20 13v8l5 3\" stroke=\"#1B64DA\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/></svg>", "note": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M16 9l15-4v20\" stroke=\"#03B26C\" stroke-width=\"4\" fill=\"none\" stroke-linejoin=\"round\"/><path d=\"M16 9v19\" stroke=\"#03B26C\" stroke-width=\"4\"/><circle cx=\"12\" cy=\"29\" r=\"6\" fill=\"#03B26C\"/><circle cx=\"27\" cy=\"26\" r=\"6\" fill=\"#03B26C\"/></svg>", "heart": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M20 33C9 25 5 19 5 13.5 5 9 8.5 6 12.5 6c3.2 0 5.6 1.8 7.5 4.6C21.9 7.8 24.3 6 27.5 6 31.5 6 35 9 35 13.5 35 19 31 25 20 33z\" fill=\"#F04452\"/><circle cx=\"12.5\" cy=\"13\" r=\"2.6\" fill=\"#FF8A95\"/></svg>", "balloon": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><ellipse cx=\"20\" cy=\"16\" rx=\"11\" ry=\"13\" fill=\"#FFC342\"/><path d=\"M18 29h4l-2 3z\" fill=\"#F5A100\"/><path d=\"M20 32q-3 4 0 7\" stroke=\"#B0B8C1\" stroke-width=\"2\" fill=\"none\"/><ellipse cx=\"15.5\" cy=\"11\" rx=\"3\" ry=\"4\" fill=\"#FFE29A\"/></svg>", "radio": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><rect x=\"4\" y=\"12\" width=\"32\" height=\"22\" rx=\"6\" fill=\"#F5A100\"/><circle cx=\"14\" cy=\"23\" r=\"6\" fill=\"#FFE29A\"/><circle cx=\"14\" cy=\"23\" r=\"2.5\" fill=\"#F5A100\"/><rect x=\"23\" y=\"18\" width=\"9\" height=\"3\" rx=\"1.5\" fill=\"#FFE29A\"/><rect x=\"23\" y=\"24\" width=\"9\" height=\"3\" rx=\"1.5\" fill=\"#FFE29A\"/><path d=\"M10 12l14-7\" stroke=\"#4E5968\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>", "tamb": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><circle cx=\"20\" cy=\"20\" r=\"14\" fill=\"#F04452\"/><circle cx=\"20\" cy=\"20\" r=\"9\" fill=\"#FFD6DA\"/><circle cx=\"20\" cy=\"6\" r=\"3.5\" fill=\"#FFC342\"/><circle cx=\"34\" cy=\"20\" r=\"3.5\" fill=\"#FFC342\"/><circle cx=\"20\" cy=\"34\" r=\"3.5\" fill=\"#FFC342\"/><circle cx=\"6\" cy=\"20\" r=\"3.5\" fill=\"#FFC342\"/></svg>", "piano": "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><rect x=\"5\" y=\"9\" width=\"30\" height=\"22\" rx=\"5\" fill=\"#3182F6\"/><rect x=\"8\" y=\"17\" width=\"24\" height=\"11\" rx=\"2\" fill=\"#FFFFFF\"/><path d=\"M14 17v11M20 17v11M26 17v11\" stroke=\"#B0B8C1\" stroke-width=\"1.5\"/><rect x=\"12.5\" y=\"17\" width=\"3\" height=\"6\" fill=\"#191F28\"/><rect x=\"18.5\" y=\"17\" width=\"3\" height=\"6\" fill=\"#191F28\"/><rect x=\"24.5\" y=\"17\" width=\"3\" height=\"6\" fill=\"#191F28\"/></svg>"};
 /* 12/28 김소리님: 노랫말 부르기를 토스 · 카카오뱅크 결로 새로(큰 왼쪽 제목, 여백, 목록 행, 2D 색 면 아이콘) */
-function mSingSec(s) { var m = s.mind || {}; if (!m.t0) return 0; return Math.min(1800, Math.max(0, Math.round(((m.t1 || Date.now()) - m.t0) / 1000))); } /* 30분(1800초)에서 멈춰요 */
+function mSingSec(s) { var m = s.mind || {}; if (!m.t0) return 0; return Math.min(180, Math.max(0, Math.round(((m.t1 || Date.now()) - m.t0) / 1000))); } /* 12/29 김소리님: 노래 한 곡 약 3분이라 3분(180초)에서 멈춰요 */
 function mMMSS(t) { return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
-setInterval(function () { var e = document.querySelectorAll('.msgTm'); if (!e.length || !st.mind) return; var t = mMMSS(mSingSec(st)); e.forEach(function (x) { if (x.textContent !== t) x.textContent = t; }); }, 500);
+setInterval(function () { var e = document.querySelectorAll('.msgTm'); if (!e.length || !st.mind) return; var t = mMMSS(mSingSec(st)); e.forEach(function (x) { if (x.textContent !== t) x.textContent = t; }); var nt = document.querySelector('#live .sgNote'); if (nt && mSingSec(st) >= 180 && !nt.classList.contains('full')) { nt.classList.add('full'); nt.textContent = '3분을 다 불렀어요. 아래 버튼을 눌러 주세요'; } }, 500);
 function mFeel(a) { var m = a.show ? a.show.m : '', c = a.code;
   if (c === 'CARE00002') return [['😊', '기분이 좋아졌어요'], ['🍃', '마음이 차분해졌어요'], ['🎵', '옛 생각이 났어요'], ['🤔', '잘 모르겠어요'], ['😥', '목이 조금 힘들었어요']];
   if (m === 'video' || c === 'CARE00003' || c === 'CARE00042' || c === 'BREATH00001' || (a.show && a.show.k === 'breath')) return [['😌', '숨이 편안해졌어요'], ['🍃', '마음이 차분해졌어요'], ['🙆', '몸의 긴장이 풀렸어요'], ['🤔', '잘 모르겠어요'], ['😶', '집중하기 어려웠어요']];
@@ -8788,7 +8788,7 @@ function mindNewHTML(s, c) {
     body = '<div class="mftHd">' + th + '<div><h2 class="mt mftT">' + (st.first && !st.first.fin && CLr ? '꾸미는 동안<br class="nb"> 마음이 어땠어요?' : '해 보니 어땠나요?') + '</h2><p class="mftS">하나만 골라 주세요</p></div></div><div class="mft" role="radiogroup" aria-label="해 보니 어땠나요">' + F.map(function (x, j) { return '<button type="button" role="radio" aria-checked="' + (sel === j) + '" data-act="mfeel" data-i="' + j + '"><b>' + x[1] + '</b><span class="mftC" aria-hidden="true">' + ic('check') + '</span></button>'; }).join('') + (mt ? '<button type="button" class="mft6 has" role="radio" aria-checked="' + memo + '" data-act="' + (memo ? 'mmemo' : 'mmsel') + '" aria-label="직접 적은 글: ' + mt.replace(/"/g, '&quot;').replace(/</g, '&lt;') + (memo ? ', 누르면 고칠 수 있어요' : '') + '">' + '<svg class="i2d mft6p" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 25l1.6-6.4L21.8 5.4a2.6 2.6 0 0 1 3.7 0l1.1 1.1a2.6 2.6 0 0 1 0 3.7L13.4 23.4z" fill="#FFC342"/><path d="M21.8 5.4a2.6 2.6 0 0 1 3.7 0l1.1 1.1a2.6 2.6 0 0 1 0 3.7l-1.9 1.9-4.8-4.8z" fill="#FF8A8A"/><path d="M18.6 8.6l4.8 4.8-1.6 1.6-4.8-4.8z" fill="#B0B8C1"/><path d="M7 25l1.6-6.4 4.8 4.8z" fill="#F2D4A8"/><path d="M7 25l.6-2.4 1.8 1.8z" fill="#4E5968"/></svg>' + '<b class="mft6t">' + mt.replace(/</g, '&lt;') + '</b><span class="mftC" aria-hidden="true">' + ic('check') + '</span></button>' : '<button type="button" class="mft6" data-act="mmemo"><svg class="i2d" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 25l1.6-6.4L21.8 5.4a2.6 2.6 0 0 1 3.7 0l1.1 1.1a2.6 2.6 0 0 1 0 3.7L13.4 23.4z" fill="#FFC342"/><path d="M21.8 5.4a2.6 2.6 0 0 1 3.7 0l1.1 1.1a2.6 2.6 0 0 1 0 3.7l-1.9 1.9-4.8-4.8z" fill="#FF8A8A"/><path d="M18.6 8.6l4.8 4.8-1.6 1.6-4.8-4.8z" fill="#B0B8C1"/><path d="M7 25l1.6-6.4 4.8 4.8z" fill="#F2D4A8"/><path d="M7 25l.6-2.4 1.8 1.8z" fill="#4E5968"/></svg><b>직접 적을래요</b></button>') + '</div>'; /* 12/3 김소리님: 직접 적기는 느낌 칸 6번째 자리(예전 아래 줄 + 바깥 [고치기]는 모양이 어색). 적은 글은 그 칸에 두 줄까지 보이고 고르면 초록 + ✓, 고른 칸을 다시 누르면 고치기 시트. 다른 느낌을 골라도 글은 그대로 */
     cta = (s.mind.saveFail ? '<p class="oner saveEr" role="alert">잠시 문제가 생겼어요.<br><span class="nw">조금 뒤에 다시 눌러 주세요</span></p>' : '') + '<button class="btn p" type="button" data-act="mnextB">마치기</button>'; } /* 12/29 노랫말 점검: [마치기] 저장 실패 상태(공통 버튼 실패 문구), 화면 조작에서 켜요 */
   else if (k === 'pick') { var sg = s.mind.song; s.mind.t0 = null; s.mind.t1 = null; body = '<span class="mcat">부를 노래를 하나 골라요</span><div class="sgList" role="radiogroup" aria-label="부를 노래">' + MSONG.map(function (x, j) { return '<button type="button" class="sgRow" role="radio" aria-checked="' + (sg === j) + '" data-act="msong" data-i="' + j + '"><span class="sgIc">' + MIC2[MSONGI[j]] + '</span><span class="sgTx"><b>' + x + '</b><small>' + MSONGS[j] + '</small></span><span class="sgCk" aria-hidden="true">' + ic('check') + '</span></button>'; }).join('') + '</div>'; cta = '<button class="btn p" type="button" data-act="mnextB"' + (sg == null ? ' disabled' : '') + '>이 노래 부를게요</button>'; }
-  else if (k === 'sing') { var sgi = s.mind.song != null ? s.mind.song : 4; if (!s.mind.t0) s.mind.t0 = Date.now(); else if (s.mind.t1) s.mind.t0 = Date.now() - (s.mind.t1 - s.mind.t0); s.mind.t1 = null; /* 느낌에서 ‹로 돌아오면 멈춘 시간부터 이어서 */ body = '<span class="mcat">' + MSONG[sgi] + (sgi === 3 ? '을' : '를') + ' 소리 내어 불러요</span><div class="sgCard"><div class="sgSing" aria-hidden="true"><span class="sgPulse"></span><span class="sgPulse d2"></span><span class="sgMic">' + MIC2.mic + '</span></div><p class="sgTime"><span>부른 시간</span><b class="msgTm">' + mMMSS(mSingSec(s)) + '</b></p></div><p class="mstkc sgNote">한 곡을 다 부르면 아래 버튼을 눌러 주세요</p>'; cta = nx('다 불렀어요'); }
+  else if (k === 'sing') { var sgi = s.mind.song != null ? s.mind.song : 4; if (!s.mind.t0) s.mind.t0 = Date.now(); else if (s.mind.t1) s.mind.t0 = Date.now() - (s.mind.t1 - s.mind.t0); s.mind.t1 = null; /* 느낌에서 ‹로 돌아오면 멈춘 시간부터 이어서 */ body = '<span class="mcat">' + MSONG[sgi] + (sgi === 3 ? '을' : '를') + ' 소리 내어 불러요</span><div class="sgCard"><div class="sgSing" aria-hidden="true"><span class="sgPulse"></span><span class="sgPulse d2"></span><span class="sgMic">' + MIC2.mic + '</span></div><p class="sgTime"><span>부른 시간</span><b class="msgTm">' + mMMSS(mSingSec(s)) + '</b></p></div><p class="mstkc sgNote' + (mSingSec(s) >= 180 ? ' full">3분을 다 불렀어요. 아래 버튼을 눌러 주세요' : '">한 곡을 다 부르면 아래 버튼을 눌러 주세요') + '</p>'; cta = nx('다 불렀어요'); }
   else if (k === 'think') { body = '<div class="mthink2"><span class="mt2c">' + '<span class="glot mt2l" data-lot="c_dadok_tea" data-mode="play"></span>' + '</span><span class="mtl">잠시 생각해 봐요</span><p class="mtq">' + (a.q1 || a.q2) + '</p><p class="mth">천천히 숨을 쉬며 떠올려 보세요<br>답을 적지 않아도 괜찮아요</p></div>'; cta = nx('마음 남기러 가기'); }
   else if (k === 'phrase') { body = '<div class="mimg">' + mal('hello', 120) + '</div><h2 class="mt mc">' + a.rt + '</h2><p class="mp mc">마음속으로 세 번 따라 말해 보세요</p>'; cta = nx('다 말했어요'); }
   /* 12/29 김소리님: 노랫말 부르기 마침도 나무 꾸미기(기준)와 같은 모양: 가운데 제목 + 그림 + 오늘 마음 · 이번 달 2칸 */
@@ -12036,8 +12036,9 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
   DESC.mindSing_start = { id: 'MD-01-1', name: '노랫말 부르기 · 1 / 4 시작', depth: 'Depth 1 · 전체 화면 · 스크롤 없음',
     chips: ['화면 ID MD-01-1', '375 × 812', '마음다루기 1. 노랫말 부르기 (CARE00002)', '정책 06 4장', '나무 꾸미기(25)와 같은 틀: 단계 안내 줄 + 큰 그림 · 목록, 마침은 가운데 제목 + 그림 + 2칸'],
     rows: [
-      ['.mhd', '머리', '머리 제목 · 닫기', '"노랫말 부르기" 17 SemiBold 가운데 · 오른쪽 [닫기] 48 × 48. 1 / 4에는 ‹ 없음', '[닫기]는 완료 아님: 저장하지 않고 들어온 화면으로, 토스트 "마음다루기를 그만뒀어요. / 다음에 처음부터 해요"(4초)', '[닫기] 이름 "마음다루기 닫기"'],
-      ['.mprog', '진행', '단계', '"1 / 4" 17 SemiBold --text-3 오른쪽 · 막대 4칸(지난 칸 연한 초록 · 지금 칸 진한 초록 · 남은 칸 회색)', '-', '"4단계 중 1단계"'],
+      ['.mhd > .t', '내비게이션 바', '화면 제목', '"노랫말 부르기" 17 SemiBold 가운데, 높이 52(상태 줄 아래). 모든 단계 같음', '-', '머리 제목으로 읽음'],
+      ['.mhd .mcl', '내비게이션 바', '닫기', '오른쪽 글자 버튼 "닫기" 17 · 누르는 자리 48 × 48. 1 / 4 ~ 4 / 4에 있고 마침에는 없음', '완료 아님: 저장하지 않고 들어온 화면으로, 토스트 "마음다루기를 그만뒀어요. / 다음에 처음부터 해요"(4초). 휴대폰 뒤로 가기(1 / 4)도 같음', '"마음다루기 닫기"'],
+      ['.mtop', '진행', '단계', '"1 / 4" 17 SemiBold --text-3 오른쪽 + 아래 막대 4칸(지난 칸 연한 초록 · 지금 칸 진한 초록 · 남은 칸 회색). 단계마다 숫자와 칸만 바뀜, 마침에는 없음', '-', '"4단계 중 1단계"'],
       ['.mill', '그림', '썸네일', '나무 꾸미기와 같은 자리(가운데, 높이 최대 240): 연분홍 둥근 네모(모서리 30%) 안 마이크 2D 색 면 아이콘. 3 / 4 · 마침의 마이크와 같은 그림', '글자 크기와 상관없이 그대로. 실제 그림이 오면 같은 자리에서 교체', '읽지 않음(장식)'],
       ['.mob .mt', '텍스트', '제목', '"좋아하는 노래를 불러요" 24 Bold 왼쪽(글자 100%에서 한 줄)', '화면 제목은 서버 활동 이름이 아니라 어드민 \'화면 제목\' 값 🛠', '화면이 열리면 처음 읽는 곳'],
       ['.mob .mp', '텍스트', '설명', '"노래를 부르면 마음이 밝아져요. / 부를 노래를 먼저 골라 보세요." 17 --text-2 왼쪽, 문장마다 줄을 나눔', '어드민 \'화면 설명\' 값 🛠', '-'],
@@ -12054,10 +12055,9 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
       ['MD-01', '지금 앱(4.2)', '소개 → 하는 방법 글 → 소감 쓰기(글 입력). 노래 고르기 · 부르기 · 결과 카드 없음', '녹화 · 안드로이드 4.2']
     ] };
   DESC.mindSing_pick = { id: 'MD-01-2', name: '노랫말 부르기 · 2 / 4 노래 고르기', depth: 'Depth 1 · 전체 화면 · 스크롤 없음',
-    chips: ['화면 ID MD-01-2', '375 × 812', '마음다루기 1. 노랫말 부르기 (CARE00002)', '정책 06 4장', '나무 꾸미기(25)와 같은 틀: 단계 안내 줄 + 큰 그림 · 목록, 마침은 가운데 제목 + 그림 + 2칸'],
+    chips: ['화면 ID MD-01-2', '375 × 812', '마음다루기 1. 노랫말 부르기 (CARE00002)', '정책 06 4장', '머리(내비게이션 바) · 단계 · 글자 크기 규칙은 1 / 4 시작과 같아요'],
     rows: [
-      ['.mhd', '머리', '머리 제목 · 닫기', '"노랫말 부르기" 17 SemiBold 가운데 · 오른쪽 [닫기] 48 × 48 · 왼쪽 ‹(1 / 4로)', '[닫기]는 완료 아님: 저장하지 않고 들어온 화면으로, 토스트 "마음다루기를 그만뒀어요. / 다음에 처음부터 해요"(4초)', '[닫기] 이름 "마음다루기 닫기"'],
-      ['.mprog', '진행', '단계', '"2 / 4" 17 SemiBold --text-3 오른쪽 · 막대 4칸(지난 칸 연한 초록 · 지금 칸 진한 초록 · 남은 칸 회색)', '-', '"4단계 중 2단계"'],
+      ['.mhd > button[data-act="back"]', '내비게이션 바', '뒤로', '왼쪽 ‹ 아이콘 24 · 누르는 자리 48 × 48. 2 / 4부터 4 / 4까지 있고, 1 / 4 · 마침에는 없음', '바로 앞 단계로(2 → 1, 3 → 2(부른 시간 버림), 4 → 3(부른 시간 이어서)). 고른 노래 · 느낌은 그대로. 휴대폰 뒤로 가기도 같음', '"뒤로 가기"'],
       ['.mcat', '안내', '하는 방법', '"부를 노래를 하나 골라요" 17 SemiBold --text-2 왼쪽(나무 꾸미기 3 / 5 \'꽃 스티커를 눌러 나무에 붙여요\'와 같은 줄)', '-', '처음 읽는 곳'],
       ['.sgList', '선택', '노래 5줄', '흰 행(높이 72 이상, 모서리 20, 사이 8, 안쪽 좌우 16): 아이콘 44(회색 둥근 네모) + 이름 17 SemiBold + 설명 15 --text-2 + 오른쪽 동그라미 28. 동요 \'어릴 적 부르던 노래\' · 옛 가요 \'젊은 시절 즐겨 듣던 노래\' · 트로트 \'신나게 따라 부르는 노래\' · 가곡 \'잔잔하고 아름다운 노래\' · 좋아하는 노래 \'어떤 노래든 좋아요\'', '기본: 아무것도 안 고름. 누르면 그 행만 민트 면 + 초록 체크(하나만). 고른 행을 다시 누르면 풀림. 누르는 순간 98%', 'radiogroup "부를 노래", 행마다 radio · 선택됨'],
       ['.mcta .btn.p', '버튼', '이 노래 부를게요', '초록 주요 버튼 높이 56 · 모서리 16 · 18 SemiBold, 화면 아래 고정(좌우 20 · 아래 28) · 고르기 전에는 흐림(누를 수 없음)', '하나를 골라야 켜져요. 누르면 3 / 4. 고른 값은 3 / 4 안내 줄 · 마침 그림 아래 이름표에 쓰고 마칠 때 저장', '-']
@@ -12069,32 +12069,24 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
       ['로그', '이벤트', 'mind_step_view(step: pick) · mind_song_select(song)', '분석 13'],
       ['접근성', '화면 읽기 순서', '머리 → 단계 → 안내 → 노래 5줄 → [이 노래 부를게요](흐림이면 "흐림, 노래를 골라 주세요")', '정책 01']
     ],
-    vars: [
-      ['MD-01', '글자 130% 이상', '글자만 커지고 아이콘 · 버튼 · 간격은 그대로. 넘치면 공통 규칙대로 화면 글자를 0.1씩 함께 줄여 200%에서도 스크롤 없음', '정책 01 글자 크기'],
-      ['MD-01', '지금 앱(4.2)', '소개 → 하는 방법 글 → 소감 쓰기(글 입력). 노래 고르기 · 부르기 · 결과 카드 없음', '녹화 · 안드로이드 4.2']
-    ] };
+    vars: [] };
   DESC.mindSing_sing = { id: 'MD-01-3', name: '노랫말 부르기 · 3 / 4 노래 부르기', depth: 'Depth 1 · 전체 화면 · 스크롤 없음',
-    chips: ['화면 ID MD-01-3', '375 × 812', '마음다루기 1. 노랫말 부르기 (CARE00002)', '정책 06 4장', '나무 꾸미기(25)와 같은 틀: 단계 안내 줄 + 큰 그림 · 목록, 마침은 가운데 제목 + 그림 + 2칸'],
+    chips: ['화면 ID MD-01-3', '375 × 812', '마음다루기 1. 노랫말 부르기 (CARE00002)', '정책 06 4장', '머리(내비게이션 바) · 단계 · 글자 크기 규칙은 1 / 4 시작과 같아요'],
     rows: [
-      ['.mhd', '머리', '머리 제목 · 닫기', '"노랫말 부르기" 17 SemiBold 가운데 · 오른쪽 [닫기] 48 × 48 · 왼쪽 ‹(2 / 4로)', '[닫기]는 완료 아님: 저장하지 않고 들어온 화면으로, 토스트 "마음다루기를 그만뒀어요. / 다음에 처음부터 해요"(4초)', '[닫기] 이름 "마음다루기 닫기"'],
-      ['.mprog', '진행', '단계', '"3 / 4" 17 SemiBold --text-3 오른쪽 · 막대 4칸(지난 칸 연한 초록 · 지금 칸 진한 초록 · 남은 칸 회색)', '-', '"4단계 중 3단계"'],
       ['.mcat', '안내', '하는 방법', '"(고른 노래)를 소리 내어 불러요" 17 SemiBold --text-2 왼쪽. 예: 트로트를 · 가곡을(받침에 맞춰 을/를)', '목록에서 바로 열어 고른 노래가 없으면 \'좋아하는 노래를\'', '처음 읽는 곳'],
       ['.sgCard', '카드', '부르는 중', '흰 카드(모서리 20, 안쪽 위 24 · 좌우 16 · 아래 20), 안내 줄 아래 12. 안에 연분홍 원 132 + 마이크 80, 뒤로 연분홍 원 두 겹이 2.4초마다 1.5배로 퍼지며 사라짐(1.2초 차이)', '녹음 · 마이크 권한 없음(소리를 듣지 않음). 움직임 줄이기면 멈춘 연한 원. 나무 꾸미기 3 / 5의 나무 카드와 같은 자리', '읽지 않음'],
-      ['.sgTime', '숫자', '부른 시간', '카드 안 아래: "부른 시간" 15 SemiBold --text-2 + "0:42" 32 Bold(줄 높이 42) 가운데, 폭이 같은 숫자 글꼴, 0.5초마다 갱신', '이 단계에 들어온 때부터 셈. 30:00에서 멈춤. 앱을 잠깐 나갔다 와도 이어서 셈(벽시계). 느낌에서 ‹로 돌아오면 멈춘 시간부터 이어서, 2 / 4로 갔다 오면 0부터', '숫자를 계속 읽지 않음("부른 시간"만 읽음)'],
+      ['.sgTime', '숫자', '부른 시간', '카드 안 아래: "부른 시간" 15 SemiBold --text-2 + "0:42" 32 Bold(줄 높이 42) 가운데, 폭이 같은 숫자 글꼴, 0.5초마다 갱신', '이 단계에 들어온 때부터 셈. 3:00에서 멈춤(노래 한 곡 약 3분, 12/29 김소리님). 3분이 되면 아래 안내 줄이 "3분을 다 불렀어요. 아래 버튼을 눌러 주세요"로 바뀌고 저절로 넘어가지는 않아요. 앱을 잠깐 나갔다 와도 이어서 셈(벽시계). 느낌에서 ‹로 돌아오면 멈춘 시간부터 이어서, 2 / 4로 갔다 오면 0부터', '숫자를 계속 읽지 않음("부른 시간"만 읽음)'],
       ['.sgNote', '텍스트', '안내', '"한 곡을 다 부르면 아래 버튼을 눌러 주세요" 17 --text-2 가운데, 카드 아래 20(나무 꾸미기 \'아직 붙인 스티커가 없어요\' 줄과 같은 값)', '-', '-'],
       ['.mcta .btn.p', '버튼', '다 불렀어요', '초록 주요 버튼 높이 56 · 모서리 16 · 18 SemiBold, 화면 아래 고정(좌우 20 · 아래 28)', '누르면 4 / 4 느낌. 부른 시간은 여기서 멈춤. 최소 시간은 없지만, 들어온 지 10초 안에 누르면 확인 시트(MD-01-3a)로 한 번 물어요(실수 방지)', '-']
     ],
     flow: [
       ['화면 이동', '[다 불렀어요]', '4 / 4 느낌 남기기', '정책 06 4장'],
       ['화면 이동', '‹ · 휴대폰 뒤로 가기', '2 / 4 노래 고르기(부른 시간은 버림)', '정책 01'],
-      ['데이터', '앱 안', '부른 시간(초, 최대 1800)은 마칠 때 저장', '개발 12'],
+      ['데이터', '앱 안', '부른 시간(초, 최대 180)은 마칠 때 저장', '개발 12'],
       ['로그', '이벤트', 'mind_step_view(step: sing) · mind_sing_done(seconds)', '분석 13'],
       ['접근성', '화면 읽기 순서', '머리 → 단계 → 안내 → 부른 시간 → 안내 → [다 불렀어요]', '정책 01']
     ],
-    vars: [
-      ['MD-01', '글자 130% 이상', '글자만 커지고 아이콘 · 버튼 · 간격은 그대로. 넘치면 공통 규칙대로 화면 글자를 0.1씩 함께 줄여 200%에서도 스크롤 없음', '정책 01 글자 크기'],
-      ['MD-01', '지금 앱(4.2)', '소개 → 하는 방법 글 → 소감 쓰기(글 입력). 노래 고르기 · 부르기 · 결과 카드 없음', '녹화 · 안드로이드 4.2']
-    ] };
+    vars: [] };
   DESC.sgearly = { id: 'MD-01-3a', name: '노랫말 부르기 · 3 / 4 일찍 누름 확인 시트', depth: 'Depth 1 위 바텀시트 · 3 / 4 노래 부르기 위',
     chips: ['화면 ID MD-01-3a', '375 × 812', '마음다루기 1. 노랫말 부르기 (CARE00002)', '정책 06 4장', '바텀시트 공통 값(01)'],
     rows: [
@@ -12114,12 +12106,9 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
       ['MD-01-3a', '화면 조작', '[노래 부르기 · 10초 안에 [다 불렀어요]]로 켜요', '-']
     ] };
   DESC.mindSing_record = { id: 'MD-01-4', name: '노랫말 부르기 · 4 / 4 느낌 남기기', depth: 'Depth 1 · 전체 화면 · 스크롤 없음',
-    chips: ['화면 ID MD-01-4', '375 × 812', '마음다루기 1. 노랫말 부르기 (CARE00002)', '정책 06 4장', '나무 꾸미기(25)와 같은 틀: 단계 안내 줄 + 큰 그림 · 목록, 마침은 가운데 제목 + 그림 + 2칸'],
+    chips: ['화면 ID MD-01-4', '375 × 812', '마음다루기 1. 노랫말 부르기 (CARE00002)', '정책 06 4장', '머리(내비게이션 바) · 단계 · 글자 크기 규칙은 1 / 4 시작과 같아요'],
     rows: [
-      ['.mhd', '머리', '머리 제목 · 닫기', '"노랫말 부르기" 17 SemiBold 가운데 · 오른쪽 [닫기] 48 × 48 · 왼쪽 ‹(3 / 4로)', '[닫기]는 완료 아님: 저장하지 않고 들어온 화면으로, 토스트 "마음다루기를 그만뒀어요. / 다음에 처음부터 해요"(4초)', '[닫기] 이름 "마음다루기 닫기"'],
-      ['.mprog', '진행', '단계', '"4 / 4" 17 SemiBold --text-3 오른쪽 · 막대 4칸(지난 칸 연한 초록 · 지금 칸 진한 초록 · 남은 칸 회색)', '-', '"4단계 중 4단계"'],
       ['.mftHd', '머리글', '그림 + 제목', '왼쪽 활동 그림 64(모서리 16, 1 / 4 시작의 마이크 그림과 같은 그림) + "해 보니 어땠나요?" 24 Bold + "하나만 골라 주세요" 15 --text-2', '마음다루기 공통 느낌 화면과 같은 틀(나무 꾸미기는 내가 꾸민 나무, 다른 활동은 그 활동 그림). 글자 크기와 상관없이 64 그대로', '처음 읽는 곳(그림은 읽지 않음)'],
-      ['.saveEr', '오류', '저장 실패', '[마치기] 바로 위 빨간 두 줄 17 "잠시 문제가 생겼어요. / 조금 뒤에 다시 눌러 주세요"(인터넷이 끊겨도 같음)', '고른 느낌 · 적은 글은 그대로. 토스트로 대신하지 않음. 다시 누르면 다시 저장', 'alert로 읽음'],
       ['.mft', '선택', '느낌 6칸', '2열 큰 칸(높이 96, 모서리 20, 사이 12), 글만: 기분이 좋아졌어요 · 마음이 차분해졌어요 · 옛 생각이 났어요 · 잘 모르겠어요 · 목이 조금 힘들었어요 + 6번째 \'직접 적을래요\'(연필 아이콘)', '하나만. 고르면 초록 면 + 체크, 다시 누르면 풀림. 직접 적기는 10자 · 자판 [완료] · Enter로 끝내고 칸에 적은 글이 남아요. 안 골라도 [마치기]', 'radiogroup "해 보니 어땠나요"'],
       ['.mcta .btn.p', '버튼', '마치기', '초록 주요 버튼 높이 56 · 모서리 16 · 18 SemiBold, 화면 아래 고정(좌우 20 · 아래 28)', '누르면 마침 화면. 이때 한 번에 저장(완료 · 부른 노래 · 부른 시간 · 느낌). 실패하면 버튼 위 빨간 두 줄 "잠시 문제가 생겼어요. / 조금 뒤에 다시 눌러 주세요"', '-']
     ],
@@ -12131,14 +12120,12 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
       ['접근성', '화면 읽기 순서', '머리 → 단계 → 제목 → 설명 → 느낌 6칸 → [마치기]', '정책 01']
     ],
     vars: [
-      ['MD-01', '글자 130% 이상', '글자만 커지고 아이콘 · 버튼 · 간격은 그대로. 넘치면 공통 규칙대로 화면 글자를 0.1씩 함께 줄여 200%에서도 스크롤 없음', '정책 01 글자 크기'],
-      ['MD-01', '지금 앱(4.2)', '소개 → 하는 방법 글 → 소감 쓰기(글 입력). 노래 고르기 · 부르기 · 결과 카드 없음', '녹화 · 안드로이드 4.2'],
-      ['MD-01-4a', '저장 실패', '화면 조작 [느낌 · [마치기] 저장 실패]로 켜요. 버튼 위 빨간 두 줄, 다시 누르면 저장 성공으로 마침', '정책 01 버튼 실패']
+      ['MD-01-4a', '저장 실패', '[마치기] 바로 위 빨간 두 줄 17 "잠시 문제가 생겼어요. / 조금 뒤에 다시 눌러 주세요"(인터넷이 끊겨도 같음). 고른 느낌 · 적은 글은 그대로, 토스트로 대신하지 않음, alert로 읽음. 화면 조작 [느낌 · [마치기] 저장 실패]로 켜요. 다시 누르면 저장 성공으로 마침', '정책 01 버튼 실패']
     ] };
   DESC.mindSing_done = { id: 'MD-01-5', name: '노랫말 부르기 · 마침', depth: 'Depth 1 · 전체 화면 · 스크롤 없음',
-    chips: ['화면 ID MD-01-5', '375 × 812', '마음다루기 1. 노랫말 부르기 (CARE00002)', '정책 06 4장', '나무 꾸미기(25)와 같은 틀: 단계 안내 줄 + 큰 그림 · 목록, 마침은 가운데 제목 + 그림 + 2칸'],
+    chips: ['화면 ID MD-01-5', '375 × 812', '마음다루기 1. 노랫말 부르기 (CARE00002)', '정책 06 4장', '머리(내비게이션 바) · 단계 · 글자 크기 규칙은 1 / 4 시작과 같아요'],
     rows: [
-      ['.mhd', '머리', '머리 제목', '"노랫말 부르기" 가운데. 왼쪽 ‹ · 오른쪽 [닫기] 없음(결과 화면 공통)', '휴대폰 뒤로 가기는 아래 버튼과 같아요(4 / 4로 돌아가지 않음)', '-'],
+      ['.mhd > .t', '내비게이션 바', '화면 제목', '"노랫말 부르기" 가운데만. 왼쪽 ‹ · 오른쪽 [닫기] · 단계 막대 없음(결과 화면 공통)', '휴대폰 뒤로 가기 = 아래 버튼(4 / 4로 돌아가지 않음)', '머리 제목으로 읽음'],
       ['.mdone .mt', '텍스트', '제목', '"노래 한 곡을 / 불렀어요" 24 Bold 가운데(나무 꾸미기 마침과 같은 자리)', '-', '처음 읽는 곳'],
       ['.msingD', '그림', '마이크', '활동 그림(연분홍 둥근 네모 안 마이크) 150 가운데(나무 꾸미기 마침의 꾸민 나무 자리)', '글자 크기와 상관없이 같은 크기', '읽지 않음'],
       ['.msingD span', '이름표', '부른 노래 · 시간', '그림 아래에 겹친 검정 알약(모서리 14, 안쪽 4 · 12): "트로트 · 2분 5초" 14 SemiBold 흰 글(글자 크기를 따라 커짐). 부른 노래 + 부른 시간(1분 안 되면 \'N초\', 0초면 노래만)', '누를 수 없음(보기만). 목록에서 바로 열어 고른 노래가 없으면 \'좋아하는 노래\'. 이 활동만 있는 줄(나무 꾸미기는 그림 자체가 결과라 이름표 없음)', '"트로트, 2분 5초 불렀어요"로 읽음'],
@@ -12151,15 +12138,13 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
       ['로그', '이벤트', 'mind_result_view(code: CARE00002)', '분석 13'],
       ['접근성', '화면 읽기 순서', '머리 → 제목 → 이름표(부른 노래 · 시간) → 오늘 마음 · 이번 달 → 아래 버튼', '정책 01']
     ],
-    vars: [
-      ['MD-01', '글자 130% 이상', '글자만 커지고 아이콘 · 버튼 · 간격은 그대로. 넘치면 공통 규칙대로 화면 글자를 0.1씩 함께 줄여 200%에서도 스크롤 없음', '정책 01 글자 크기'],
-      ['MD-01', '지금 앱(4.2)', '소개 → 하는 방법 글 → 소감 쓰기(글 입력). 노래 고르기 · 부르기 · 결과 카드 없음', '녹화 · 안드로이드 4.2']
-    ] };
+    vars: [] };
   DESC.mindTree_start = { id: 'MD-25-1', name: '나무 꾸미기 · 1 / 5 시작', depth: 'Depth 1 · 전체 화면 · 스크롤 없음',
     chips: ['화면 ID MD-25-1', '375 × 812', '마음다루기 25. 나무 꾸미기 (CARE00047)', '정책 06 4장', '첫날 3/3 나무 꾸미기(F20-m ~ F24)와 같은 화면, 첫날이 아니면 생각하기 단계가 있어요'],
     rows: [
-      ['.mhd', '머리', '머리 제목 · 닫기', '"나무 꾸미기" 17 SemiBold 가운데 · 오른쪽 [닫기] 48 × 48. 1 / 5에는 ‹ 없음', '[닫기]는 완료 아님: 저장하지 않고 들어온 화면으로, 토스트 "마음다루기를 그만뒀어요. / 다음에 처음부터 해요"(4초)', '[닫기] 이름 "마음다루기 닫기"'],
-      ['.mprog', '진행', '단계', '"1 / 5" 17 SemiBold --text-3 오른쪽 · 막대 5칸(지난 칸 연한 초록 · 지금 칸 진한 초록 · 남은 칸 회색)', '-', '"5단계 중 1단계"'],
+      ['.mhd > .t', '내비게이션 바', '화면 제목', '"나무 꾸미기" 17 SemiBold 가운데, 높이 52(상태 줄 아래). 모든 단계 같음', '-', '머리 제목으로 읽음'],
+      ['.mhd .mcl', '내비게이션 바', '닫기', '오른쪽 글자 버튼 "닫기" 17 · 누르는 자리 48 × 48. 1 / 5 ~ 5 / 5에 있고 마침에는 없음', '완료 아님: 저장하지 않고 들어온 화면으로, 토스트 "마음다루기를 그만뒀어요. / 다음에 처음부터 해요"(4초). 휴대폰 뒤로 가기(1 / 5)도 같음', '"마음다루기 닫기"'],
+      ['.mtop', '진행', '단계', '"1 / 5" 17 SemiBold --text-3 오른쪽 + 아래 막대 5칸(지난 칸 연한 초록 · 지금 칸 진한 초록 · 남은 칸 회색). 단계마다 숫자와 칸만 바뀜, 마침에는 없음', '-', '"5단계 중 1단계"'],
       ['.mill', '그림', '썸네일', '가운데 휴대폰 목업 그림(나무 + 스티커 3개), 높이 최대 240', '글자 크기와 상관없이 그대로', '읽지 않음(장식)'],
       ['.mob .mt', '텍스트', '제목', '"나무 사진에 꽃을 붙여 꾸며요" 24 Bold 왼쪽(글자 100%에서 한 줄)', '화면 제목은 어드민 \'화면 제목\' 값 🛠', '화면이 열리면 처음 읽는 곳'],
       ['.mob .mp', '텍스트', '설명', '"꾸미다 보면 마음이 편안해져요. / 나무가 없어도 할 수 있어요." 17 --text-2 왼쪽, 문장마다 줄을 나눔', '어드민 \'화면 설명\' 값 🛠', '-'],
@@ -12177,10 +12162,9 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
       ['MD-25', '지금 앱(4.2)', '소개 → 사진 → 꾸미기 → 질문 → 소감 쓰기(글 입력)', '녹화 · 안드로이드 4.2']
     ] };
   DESC.mindTree_shoot = { id: 'MD-25-2', name: '나무 꾸미기 · 2 / 5 사진 찍기', depth: 'Depth 1 · 전체 화면 · 스크롤 없음',
-    chips: ['화면 ID MD-25-2', '375 × 812', '마음다루기 25. 나무 꾸미기 (CARE00047)', '정책 06 4장', '첫날 3/3 나무 꾸미기(F20-m ~ F24)와 같은 화면, 첫날이 아니면 생각하기 단계가 있어요'],
+    chips: ['화면 ID MD-25-2', '375 × 812', '마음다루기 25. 나무 꾸미기 (CARE00047)', '정책 06 4장', '머리(내비게이션 바) · 단계 · 글자 크기 규칙은 1 / 5 시작과 같아요'],
     rows: [
-      ['.mhd', '머리', '머리 제목 · 닫기', '"나무 꾸미기" 17 SemiBold 가운데 · 오른쪽 [닫기] 48 × 48 · 왼쪽 ‹(1 / 5로). 이 단계만 검정 바탕에 흰 글자', '[닫기]는 완료 아님: 저장하지 않고 들어온 화면으로, 토스트 "마음다루기를 그만뒀어요. / 다음에 처음부터 해요"(4초)', '[닫기] 이름 "마음다루기 닫기"'],
-      ['.mprog', '진행', '단계', '"2 / 5" 17 SemiBold --text-3 오른쪽 · 막대 5칸(지난 칸 연한 초록 · 지금 칸 진한 초록 · 남은 칸 회색)', '-', '"5단계 중 2단계"'],
+      ['.mhd > button[data-act="back"]', '내비게이션 바', '뒤로', '왼쪽 ‹ 아이콘 24 · 누르는 자리 48 × 48. 2 / 5부터 5 / 5까지 있고, 1 / 5 · 마침에는 없음', '바로 앞 단계로. 붙인 스티커 · 고른 느낌은 그대로. 휴대폰 뒤로 가기도 같음', '"뒤로 가기"'],
       ['.mcam .hint', '안내', '찍는 방법', '"마음에 드는 나무를 화면에 담아요" 17 흰 글자 · 검정 35% 둥근 바탕 · 위 가운데', '큰 글자에서는 두 줄', '-'],
       ['.mcam', '카메라', '찍는 화면', '카메라 미리보기 + 네 모서리 안내선', '카메라를 허용하지 않았으면 미리보기 대신 회색 나무 그림', '-'],
       ['.mcam .shut', '버튼', '사진 찍기', '흰 동그라미 72 · 아래 가운데. 누르면 찍고 3 / 5', '허용 전이면 카메라 안내 시트를 다시 띄움. 휴대폰에서 거부했으면 "카메라가 꺼져 있어요" 시트 + [카메라 설정 열기]', '"사진 찍기"'],
@@ -12194,16 +12178,11 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
       ['로그', '이벤트', 'mind_step_view(step: shoot) · permission_sheet_view(camera) · mind_photo(taken: y · n)', '분석 13']
     ],
     vars: [
-      ['MD-25-2a', '카메라 안내 시트', '처음 들어올 때 0.45초 뒤 한 번(F21-a). [카메라 켜기] → 휴대폰 권한 창, [찍지 않고 넘어가기] → 시트만 닫힘', '정책 03 32번'],
-      ['MD-25', '글자 130% 이상', '글자만 커지고 그림 · 버튼 · 간격은 그대로. 넘치면 공통 규칙대로 화면 글자를 0.1씩 함께 줄여 200%에서도 스크롤 없음', '정책 01 글자 크기'],
-      ['MD-25', '첫날 3/3', '첫날에는 생각하기 없이 4단계, 마침 버튼 [첫날 마무리하기]. 표는 F20-m ~ F24', '정책 03 30번'],
-      ['MD-25', '지금 앱(4.2)', '소개 → 사진 → 꾸미기 → 질문 → 소감 쓰기(글 입력)', '녹화 · 안드로이드 4.2']
+      ['MD-25-2a', '카메라 안내 시트', '처음 들어올 때 0.45초 뒤 한 번(F21-a). [카메라 켜기] → 휴대폰 권한 창, [찍지 않고 넘어가기] → 시트만 닫힘', '정책 03 32번']
     ] };
   DESC.mindTree_sticker = { id: 'MD-25-3', name: '나무 꾸미기 · 3 / 5 스티커 붙이기', depth: 'Depth 1 · 전체 화면 · 스크롤 없음',
-    chips: ['화면 ID MD-25-3', '375 × 812', '마음다루기 25. 나무 꾸미기 (CARE00047)', '정책 06 4장', '첫날 3/3 나무 꾸미기(F20-m ~ F24)와 같은 화면, 첫날이 아니면 생각하기 단계가 있어요'],
+    chips: ['화면 ID MD-25-3', '375 × 812', '마음다루기 25. 나무 꾸미기 (CARE00047)', '정책 06 4장', '머리(내비게이션 바) · 단계 · 글자 크기 규칙은 1 / 5 시작과 같아요'],
     rows: [
-      ['.mhd', '머리', '머리 제목 · 닫기', '"나무 꾸미기" 17 SemiBold 가운데 · 오른쪽 [닫기] 48 × 48 · 왼쪽 ‹(2 / 5로, 카메라 시트는 다시 뜨지 않음)', '[닫기]는 완료 아님: 저장하지 않고 들어온 화면으로, 토스트 "마음다루기를 그만뒀어요. / 다음에 처음부터 해요"(4초)', '[닫기] 이름 "마음다루기 닫기"'],
-      ['.mprog', '진행', '단계', '"3 / 5" 17 SemiBold --text-3 오른쪽 · 막대 5칸(지난 칸 연한 초록 · 지금 칸 진한 초록 · 남은 칸 회색)', '-', '"5단계 중 3단계"'],
       ['.mcat', '안내', '하는 방법', '"꽃 스티커를 눌러 나무에 붙여요"(사진 없이 왔으면 "기본 나무 그림에 꽃 스티커를 붙여요") 17 SemiBold --text-2 왼쪽', '-', '-'],
       ['.mtree', '그림 · 버튼', '나무 · 붙인 스티커', '찍은 사진(없으면 기본 나무) 모서리 20. 스티커는 정해진 빈자리에 차례로 붙어요(0.35초 커졌다 제자리)', '붙인 스티커를 한 번 누르면 골라지고(초록 테두리 + 빨간 ×), 한 번 더 누르면 지워져요', '스티커마다 "사과 스티커, 누르면 골라져요"'],
       ['.mstkc', '안내', '붙인 수', '"아직 붙인 스티커가 없어요" → "스티커 N개를 붙였어요" → 고르면 "한 번 더 누르면 지워져요" → 10개면 "스티커는 10개까지 붙일 수 있어요". 17 --text-2 가운데', '-', '바뀔 때마다 읽음'],
@@ -12215,16 +12194,10 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
       ['화면 이동', '‹ · 휴대폰 뒤로 가기', '2 / 5 사진 찍기(붙인 스티커는 그대로)', '정책 01'],
       ['로그', '이벤트', 'mind_step_view(step: sticker) · mind_sticker_add · mind_sticker_remove', '분석 13']
     ],
-    vars: [
-      ['MD-25', '글자 130% 이상', '글자만 커지고 그림 · 버튼 · 간격은 그대로. 넘치면 공통 규칙대로 화면 글자를 0.1씩 함께 줄여 200%에서도 스크롤 없음', '정책 01 글자 크기'],
-      ['MD-25', '첫날 3/3', '첫날에는 생각하기 없이 4단계, 마침 버튼 [첫날 마무리하기]. 표는 F20-m ~ F24', '정책 03 30번'],
-      ['MD-25', '지금 앱(4.2)', '소개 → 사진 → 꾸미기 → 질문 → 소감 쓰기(글 입력)', '녹화 · 안드로이드 4.2']
-    ] };
+    vars: [] };
   DESC.mindTree_think = { id: 'MD-25-4', name: '나무 꾸미기 · 4 / 5 생각하기', depth: 'Depth 1 · 전체 화면 · 스크롤 없음',
-    chips: ['화면 ID MD-25-4', '375 × 812', '마음다루기 25. 나무 꾸미기 (CARE00047)', '정책 06 4장', '첫날 3/3 나무 꾸미기(F20-m ~ F24)와 같은 화면, 첫날이 아니면 생각하기 단계가 있어요'],
+    chips: ['화면 ID MD-25-4', '375 × 812', '마음다루기 25. 나무 꾸미기 (CARE00047)', '정책 06 4장', '머리(내비게이션 바) · 단계 · 글자 크기 규칙은 1 / 5 시작과 같아요'],
     rows: [
-      ['.mhd', '머리', '머리 제목 · 닫기', '"나무 꾸미기" 17 SemiBold 가운데 · 오른쪽 [닫기] 48 × 48 · 왼쪽 ‹(3 / 5로)', '[닫기]는 완료 아님: 저장하지 않고 들어온 화면으로, 토스트 "마음다루기를 그만뒀어요. / 다음에 처음부터 해요"(4초)', '[닫기] 이름 "마음다루기 닫기"'],
-      ['.mprog', '진행', '단계', '"4 / 5" 17 SemiBold --text-3 오른쪽 · 막대 5칸(지난 칸 연한 초록 · 지금 칸 진한 초록 · 남은 칸 회색)', '-', '"5단계 중 4단계"'],
       ['.mthink2', '그림', '맬리 그림', '소파에 앉아 쉬는 맬리(움직이는 그림) · 연한 초록 원 바탕', '움직임 줄이기면 멈춤', '읽지 않음'],
       ['.mtl', '텍스트', '작은 제목', '"잠시 생각해 봐요" 15 SemiBold 초록', '-', '-'],
       ['.mtq', '텍스트', '질문', '"활동을 하며 자연에 대해 새롭게 느낀 감정이 있는지 생각해 보세요." 20 Bold(서버 질문 q1)', '답을 적는 칸 없음', '처음 읽는 곳'],
@@ -12236,19 +12209,12 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
       ['화면 이동', '‹ · 휴대폰 뒤로 가기', '3 / 5 스티커 붙이기', '정책 01'],
       ['로그', '이벤트', 'mind_step_view(step: think)', '분석 13']
     ],
-    vars: [
-      ['MD-25', '글자 130% 이상', '글자만 커지고 그림 · 버튼 · 간격은 그대로. 넘치면 공통 규칙대로 화면 글자를 0.1씩 함께 줄여 200%에서도 스크롤 없음', '정책 01 글자 크기'],
-      ['MD-25', '첫날 3/3', '첫날에는 생각하기 없이 4단계, 마침 버튼 [첫날 마무리하기]. 표는 F20-m ~ F24', '정책 03 30번'],
-      ['MD-25', '지금 앱(4.2)', '소개 → 사진 → 꾸미기 → 질문 → 소감 쓰기(글 입력)', '녹화 · 안드로이드 4.2']
-    ] };
+    vars: [] };
   DESC.mindTree_record = { id: 'MD-25-5', name: '나무 꾸미기 · 5 / 5 느낌 남기기', depth: 'Depth 1 · 전체 화면 · 스크롤 없음',
-    chips: ['화면 ID MD-25-5', '375 × 812', '마음다루기 25. 나무 꾸미기 (CARE00047)', '정책 06 4장', '첫날 3/3 나무 꾸미기(F20-m ~ F24)와 같은 화면, 첫날이 아니면 생각하기 단계가 있어요'],
+    chips: ['화면 ID MD-25-5', '375 × 812', '마음다루기 25. 나무 꾸미기 (CARE00047)', '정책 06 4장', '머리(내비게이션 바) · 단계 · 글자 크기 규칙은 1 / 5 시작과 같아요'],
     rows: [
-      ['.mhd', '머리', '머리 제목 · 닫기', '"나무 꾸미기" 17 SemiBold 가운데 · 오른쪽 [닫기] 48 × 48 · 왼쪽 ‹(4 / 5로)', '[닫기]는 완료 아님: 저장하지 않고 들어온 화면으로, 토스트 "마음다루기를 그만뒀어요. / 다음에 처음부터 해요"(4초)', '[닫기] 이름 "마음다루기 닫기"'],
-      ['.mprog', '진행', '단계', '"5 / 5" 17 SemiBold --text-3 오른쪽 · 막대 5칸(지난 칸 연한 초록 · 지금 칸 진한 초록 · 남은 칸 회색)', '-', '"5단계 중 5단계"'],
       ['.mftHd', '머리글', '내 나무 + 제목', '왼쪽 내가 꾸민 나무 64(모서리 16) + "해 보니 어땠나요?" 24 Bold + "하나만 골라 주세요" 15 --text-2', '모든 마음다루기 공통 자리: 나무 꾸미기는 내가 꾸민 나무, 다른 활동은 그 활동 그림(시작 화면과 같은 그림)', '처음 읽는 곳'],
       ['.mft', '선택', '느낌 6칸', '2열 큰 칸(높이 96, 모서리 20, 사이 12), 글만: 자연이 아름다웠어요 · 마음이 즐거웠어요 · 뿌듯했어요 · 잘 모르겠어요 · 사진 찍기가 어려웠어요 + 6번째 \'직접 적을래요\'', '하나만, 다시 누르면 풀림. 직접 적기 10자. 안 골라도 [마치기]', 'radiogroup "해 보니 어땠나요"'],
-      ['.saveEr', '오류', '저장 실패', '[마치기] 바로 위 빨간 두 줄 17 "잠시 문제가 생겼어요. / 조금 뒤에 다시 눌러 주세요"', '고른 느낌 · 스티커 · 사진 그대로. 다시 누르면 다시 저장', 'alert'],
       ['.mcta .btn.p', '버튼', '마치기', '초록 주요 버튼 높이 56 · 모서리 16 · 18 SemiBold, 화면 아래 고정(좌우 20 · 아래 28)', '누르면 한 번에 저장(완료 · 사진 · 스티커 · 느낌) → 마침', '-']
     ],
     flow: [
@@ -12258,15 +12224,12 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
       ['로그', '이벤트', 'mind_step_view(step: record) · mind_complete(photo, stickers, feeling: y · n)', '분석 13']
     ],
     vars: [
-      ['MD-25-5a', '저장 실패', '화면 조작 [느낌 · [마치기] 저장 실패]로 켜요. 다시 누르면 저장 성공으로 마침', '정책 01 버튼 실패'],
-      ['MD-25', '글자 130% 이상', '글자만 커지고 그림 · 버튼 · 간격은 그대로. 넘치면 공통 규칙대로 화면 글자를 0.1씩 함께 줄여 200%에서도 스크롤 없음', '정책 01 글자 크기'],
-      ['MD-25', '첫날 3/3', '첫날에는 생각하기 없이 4단계, 마침 버튼 [첫날 마무리하기]. 표는 F20-m ~ F24', '정책 03 30번'],
-      ['MD-25', '지금 앱(4.2)', '소개 → 사진 → 꾸미기 → 질문 → 소감 쓰기(글 입력)', '녹화 · 안드로이드 4.2']
+      ['MD-25-5a', '저장 실패', '[마치기] 바로 위 빨간 두 줄 17 "잠시 문제가 생겼어요. / 조금 뒤에 다시 눌러 주세요". 고른 느낌 · 스티커 · 사진 그대로. 다시 누르면 다시 저장. 화면 조작 [느낌 · [마치기] 저장 실패]로 켜요. 다시 누르면 저장 성공으로 마침', '정책 01 버튼 실패']
     ] };
   DESC.mindTree_done = { id: 'MD-25-6', name: '나무 꾸미기 · 마침', depth: 'Depth 1 · 전체 화면 · 스크롤 없음',
-    chips: ['화면 ID MD-25-6', '375 × 812', '마음다루기 25. 나무 꾸미기 (CARE00047)', '정책 06 4장', '첫날 3/3 나무 꾸미기(F20-m ~ F24)와 같은 화면, 첫날이 아니면 생각하기 단계가 있어요'],
+    chips: ['화면 ID MD-25-6', '375 × 812', '마음다루기 25. 나무 꾸미기 (CARE00047)', '정책 06 4장', '머리(내비게이션 바) · 단계 · 글자 크기 규칙은 1 / 5 시작과 같아요'],
     rows: [
-      ['.mhd', '머리', '머리 제목', '"나무 꾸미기" 가운데. 왼쪽 ‹ · 오른쪽 [닫기] 없음(결과 화면 공통)', '휴대폰 뒤로 가기 = 아래 버튼(5 / 5로 돌아가지 않음)', '-'],
+      ['.mhd > .t', '내비게이션 바', '화면 제목', '"나무 꾸미기" 가운데만. 왼쪽 ‹ · 오른쪽 [닫기] · 단계 막대 없음(결과 화면 공통)', '휴대폰 뒤로 가기 = 아래 버튼(5 / 5로 돌아가지 않음)', '머리 제목으로 읽음'],
       ['.mdone .mt', '텍스트', '제목', '"나만의 나무가 / 완성됐어요" 24 Bold 가운데', '-', '처음 읽는 곳'],
       ['.mdone .mtree', '그림', '내 나무', '꾸민 나무 폭 40% · 모서리 20 · 가운데(스티커를 안 붙였으면 예시 스티커 2개)', '글자 크기와 상관없이 같은 크기', '읽지 않음'],
       ['.mrc', '카드 2개', '오늘 마음 · 이번 달', '"오늘 마음" + 고른 느낌(없으면 "남기지 않았어요") / "이번 달 마음다루기" + "N번째". 흰 카드 2개 · 모서리 16', '느낌 글은 두 줄까지', '-'],
@@ -12277,11 +12240,7 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
       ['데이터', '이미 저장됨', '5 / 5 [마치기]에서 저장. 이 화면은 보기만', '개발 12'],
       ['로그', '이벤트', 'mind_result_view(code: CARE00047)', '분석 13']
     ],
-    vars: [
-      ['MD-25', '글자 130% 이상', '글자만 커지고 그림 · 버튼 · 간격은 그대로. 넘치면 공통 규칙대로 화면 글자를 0.1씩 함께 줄여 200%에서도 스크롤 없음', '정책 01 글자 크기'],
-      ['MD-25', '첫날 3/3', '첫날에는 생각하기 없이 4단계, 마침 버튼 [첫날 마무리하기]. 표는 F20-m ~ F24', '정책 03 30번'],
-      ['MD-25', '지금 앱(4.2)', '소개 → 사진 → 꾸미기 → 질문 → 소감 쓰기(글 입력)', '녹화 · 안드로이드 4.2']
-    ] };
+    vars: [] };
   POL.mindTree_start = ['나무 꾸미기 · 1 / 5 시작', ['시작 → 사진 찍기 → 스티커 붙이기 → 생각하기 → 느낌 → 마침(5단계 + 마침). 첫날에는 생각하기 없음.', '가운데 그림 → 왼쪽 제목 → 설명(노랫말 부르기와 같은 틀).', '[닫기]는 완료 아님, 다음에 처음부터.']];
   POL.mindTree_shoot = ['나무 꾸미기 · 2 / 5 사진 찍기', ['처음 들어올 때 카메라 안내 시트 한 번. 거절하면 기본 나무 그림으로 바로.', '찍지 않아도 완료는 같고 기록에 \'사진 없음\'만.', '갤러리 저장은 찍었을 때만. 사진은 서버 보관, 탈퇴하면 삭제.']];
   POL.mindTree_sticker = ['나무 꾸미기 · 3 / 5 스티커 붙이기', ['스티커 8가지, 같은 것 여러 번, 10개까지(10개면 칸 흐림 + 한 줄 안내).', '붙인 스티커는 한 번 누르면 골라지고, 한 번 더 누르면 지워져요.', '스티커를 안 붙여도 [다 꾸몄어요].']];
@@ -12290,7 +12249,7 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
   POL.mindTree_done = ['나무 꾸미기 · 마침', ['꾸민 나무 + 오늘 마음 · 이번 달 횟수.', '왼쪽 ‹ · [닫기] 없음. 휴대폰 뒤로 가기 = 아래 버튼.', '오늘 화면에서 들어왔으면 이어서 하기 모양(04).']];
   POL.mindSing_start = ['노랫말 부르기 · 1 / 4 시작', ['시작 → 노래 고르기 → 노래 부르기 → 느낌 → 마침(4단계 + 마침).', '모든 단계가 나무 꾸미기(25, 기준)와 같은 틀: 시작은 가운데 그림 → 왼쪽 제목 → 설명, 활동 단계는 위 안내 줄 + 큰 그림 · 목록, 마침은 가운데 제목 + 그림 + 2칸.', '제목 · 설명은 서버 활동 이름이 아니라 어드민 \'화면 제목 · 화면 설명\' 값. 제목은 글자 100%에서 한 줄.', '[닫기]는 완료 아님, 다음에 처음부터.']];
   POL.mindSing_pick = ['노랫말 부르기 · 2 / 4 노래 고르기', ['5줄 중 하나만. 골라야 [이 노래 부를게요]가 켜지고, 고르기 전에는 흐림.', '고른 행을 다시 누르면 풀림. ‹로 시작 화면에 갔다 와도 고른 노래는 그대로.', '고른 노래는 마칠 때 함께 저장해요(닫으면 버림).']];
-  POL.mindSing_sing = ['노랫말 부르기 · 3 / 4 노래 부르기', ['녹음 · 마이크 권한 없음. 소리를 듣지 않고 시간만 세요.', '부른 시간은 이 단계에 들어온 때부터, 30분에서 멈춤. 앱을 잠깐 나갔다 와도 이어서.', '[다 불렀어요]는 시간이 짧아도 눌러져요(최소 시간 없음). 들어온 지 10초 안에 누르면 \'벌써 다 불렀나요?\' 시트로 한 번 물어요(실수 방지, 12/29 김소리님).', '느낌에서 ‹로 오면 이어서, 노래 고르기로 가면 0부터.']];
+  POL.mindSing_sing = ['노랫말 부르기 · 3 / 4 노래 부르기', ['녹음 · 마이크 권한 없음. 소리를 듣지 않고 시간만 세요.', '부른 시간은 이 단계에 들어온 때부터, 3분에서 멈춤(노래 한 곡 약 3분). 3분이 되면 안내 줄만 바뀌고 저절로 넘어가지 않아요. 앱을 잠깐 나갔다 와도 이어서.', '[다 불렀어요]는 시간이 짧아도 눌러져요(최소 시간 없음). 들어온 지 10초 안에 누르면 \'벌써 다 불렀나요?\' 시트로 한 번 물어요(실수 방지, 12/29 김소리님).', '느낌에서 ‹로 오면 이어서, 노래 고르기로 가면 0부터.']];
   POL.sgearly = ['노랫말 부르기 · 일찍 누름 확인 시트', ['3 / 4에 들어온 지 10초 안에 [다 불렀어요]를 누를 때만 떠요. 10초가 지나면 바로 넘어가요.', '[다 불렀어요]: 시간을 멈추고 느낌 남기기로. [더 부를게요] · 가림막 · 끌어 내리기 · 뒤로 가기: 시트만 닫고 계속 불러요.', '시트가 떠 있어도 부른 시간은 계속 세요.']];
   POL.mindSing_record = ['노랫말 부르기 · 4 / 4 느낌 남기기', ['마음다루기 공통 느낌 화면 틀, 이 활동 전용 5칸 + 직접 적기(10자).', '하나만, 안 골라도 [마치기].', '[마치기]에서 한 번에 저장(완료 · 부른 노래 · 부른 시간 · 느낌). 실패하면 공통 버튼 실패 문구.']];
   POL.mindSing_done = ['노랫말 부르기 · 마침', ['나무 꾸미기 마침과 같은 틀: 가운데 제목 + 활동 그림(이름표: 부른 노래 · 부른 시간) + 오늘 마음 · 이번 달 2칸.', '왼쪽 ‹ · [닫기] 없음. 휴대폰 뒤로 가기 = 아래 버튼.', '오늘 화면에서 들어왔으면 이어서 하기 모양(04).']];
@@ -12899,9 +12858,9 @@ function dsRows(k) { var D = DESC[k], c = dsCur(); if (c.sub && OSONLY[c.nm] && 
 function descKey() { var k = polKey(); return k && DESC[k] ? k : null; }
 function descMarks() {
   var live = document.getElementById('live'); if (!live) return;
-  var scp = live.parentElement || live; /* 휴대폰 알림(푸시)처럼 앱 화면 밖에 붙은 번호도 함께 지워요 */ scp.querySelectorAll('.dsN').forEach(function (e) { e.remove(); }); scp.querySelectorAll('.dsT').forEach(function (e) { e.classList.remove('dsT'); });
+  var scp = live.parentElement || live; /* 휴대폰 알림(푸시)처럼 앱 화면 밖에 붙은 번호도 함께 지워요 */ scp.querySelectorAll('.dsN').forEach(function (e) { e.remove(); }); scp.querySelectorAll('.dsT').forEach(function (e) { e.classList.remove('dsT', 'dsE'); });
   var k = descKey(); if (!DESC_ON || !k || (typeof DEMO !== 'undefined' && DEMO.on)) return; /* 12/4 시연 모드에서는 번호 · 점선 없이 실제 앱처럼 */
-  dsRows(k).forEach(function (d) { var el = live.querySelector(d[0]) || (live.parentElement && /^\.pushn/.test(d[0]) ? live.parentElement.querySelector(d[0]) : null); /* 12/17 전체 점검: 휴대폰 알림(푸시)은 앱 화면 밖(휴대폰 틀)에 그려져 번호가 안 붙던 것 */ if (!el) return; if (/^(IMG|INPUT|TEXTAREA|svg|CANVAS|VIDEO)$/.test(el.tagName) && el.parentElement) el = el.parentElement; /* 12/29: 그림(img) 같은 빈 요소 안에는 번호를 넣을 수 없어 안 보이던 것 → 감싼 칸에 */ el.classList.add('dsT'); var n = document.createElement('i'); n.className = 'dsN'; n.setAttribute('aria-hidden', 'true'); n.textContent = d[6]; n.dataset.n = d[6]; var er = el.getBoundingClientRect(), lr = live.getBoundingClientRect(); if (er.left - lr.left < 12 && er.width < 90) n.classList.add('rt'); else if (getComputedStyle(el).overflow !== 'visible' || er.left - lr.left < 12 || er.top - lr.top < 12) n.classList.add('in'); el.appendChild(n); /* 2026-11-27: 스크롤 목록 안에서 번호가 목록 밖으로 나가 잘리면 안쪽에 둬요 */ if (!n.classList.contains('in')) { for (var q = el.parentElement; q && q !== live; q = q.parentElement) { var qs = getComputedStyle(q); if (/auto|scroll/.test(qs.overflowY + qs.overflowX)) { var qr = q.getBoundingClientRect(), nr = n.getBoundingClientRect(); if (nr.top < qr.top - 0.5 || nr.left < qr.left - 0.5 || nr.right > qr.right + 0.5) { n.classList.remove('rt'); n.classList.add(/^(BUTTON|A)$/.test(el.tagName) ? 'ic' : 'in'); } break; } } } }); dsPlace(); clearTimeout(window.__dsPT); window.__dsPT = setTimeout(dsPlace, 420); /* 화면이 들어오는 움직임이 끝난 뒤 한 번 더 */
+  dsRows(k).forEach(function (d) { var el = live.querySelector(d[0]) || (live.parentElement && /^\.pushn/.test(d[0]) ? live.parentElement.querySelector(d[0]) : null); /* 12/17 전체 점검: 휴대폰 알림(푸시)은 앱 화면 밖(휴대폰 틀)에 그려져 번호가 안 붙던 것 */ if (!el) return; if (/^(IMG|INPUT|TEXTAREA|svg|CANVAS|VIDEO)$/.test(el.tagName) && el.parentElement) el = el.parentElement; /* 12/29: 그림(img) 같은 빈 요소 안에는 번호를 넣을 수 없어 안 보이던 것 → 감싼 칸에 */ el.classList.add('dsT'); var n = document.createElement('i'); n.className = 'dsN'; n.setAttribute('aria-hidden', 'true'); n.textContent = d[6]; n.dataset.n = d[6]; var er = el.getBoundingClientRect(), lr = live.getBoundingClientRect(); if (er.left - lr.left < 4 || lr.right - er.right < 4) el.classList.add('dsE'); /* 12/29 김소리님(테두리가 잘려요): 화면 끝에 붙은 요소는 테두리를 안쪽으로 */ if (er.left - lr.left < 12 && er.width < 90) n.classList.add('rt'); else if (getComputedStyle(el).overflow !== 'visible' || er.left - lr.left < 12 || er.top - lr.top < 12) n.classList.add('in'); el.appendChild(n); /* 2026-11-27: 스크롤 목록 안에서 번호가 목록 밖으로 나가 잘리면 안쪽에 둬요 */ if (!n.classList.contains('in')) { for (var q = el.parentElement; q && q !== live; q = q.parentElement) { var qs = getComputedStyle(q); if (/auto|scroll/.test(qs.overflowY + qs.overflowX)) { var qr = q.getBoundingClientRect(), nr = n.getBoundingClientRect(); if (nr.top < qr.top - 0.5 || nr.left < qr.left - 0.5 || nr.right > qr.right + 0.5) { n.classList.remove('rt'); n.classList.add(/^(BUTTON|A)$/.test(el.tagName) ? 'ic' : 'in'); } break; } } } }); dsPlace(); clearTimeout(window.__dsPT); window.__dsPT = setTimeout(dsPlace, 420); /* 화면이 들어오는 움직임이 끝난 뒤 한 번 더 */
 }
 /* 12/4 김소리님(번호가 겹쳐요): 번호를 요소 모서리에 고정하지 않고, 글자 · 다른 번호를 가리지 않고 잘리지 않는 자리를 골라요(왼쪽 바깥 여백 → 위 → 모서리 → 오른쪽 순서) */
 function dsPlace() {
@@ -13599,7 +13558,7 @@ function renderABList() {
 }
 
 /* 2026-11-25 화면별 점검: 지금 보는 화면을 열 때 바로 고르고, 끝낸 화면은 ✓ 표시 */
-var REVIEW = { tab: 'mind', now: 0, step: 4, mark: '1229-노래-6', /* mark: 화면을 고칠 때마다 바꿔요. 바뀌면 열 때 '점검 중' 화면으로 (마지막에 보던 주소보다 먼저) */ /* 12/28 김소리님: 내정보 1 ~ 10 · 알림 1 ~ 3-10 전체 점검 끝, 지금 마음다루기 탭. 두뇌활동 1 ~ 11 끝 */ done: { nt: Array.from({ length: 29 }, function (_, i) { return i; }), me: Array.from({ length: 200 }, function (_, i) { return i; }),  more: Array.from({ length: 200 }, function (_, i) { return i; }), perf: Array.from({ length: 200 }, function (_, i) { return i; }), home: Array.from({ length: 200 }, function (_, i) { return i; }), on: Array.from({ length: 200 }, function (_, i) { return i; }) } }; /* 12/4 김소리님: 첫 실행 1 ~ 34-2 전체 최종 점검 끝(진행 중 · 쉬는 기간 · 일반 × 안드로이드 · 아이폰 모든 버튼 눌러 봄) */
+var REVIEW = { tab: 'mind', now: 0, step: 2, mark: '1229-노래-9', /* mark: 화면을 고칠 때마다 바꿔요. 바뀌면 열 때 '점검 중' 화면으로 (마지막에 보던 주소보다 먼저) */ /* 12/28 김소리님: 내정보 1 ~ 10 · 알림 1 ~ 3-10 전체 점검 끝, 지금 마음다루기 탭. 두뇌활동 1 ~ 11 끝 */ done: { nt: Array.from({ length: 29 }, function (_, i) { return i; }), me: Array.from({ length: 200 }, function (_, i) { return i; }),  more: Array.from({ length: 200 }, function (_, i) { return i; }), perf: Array.from({ length: 200 }, function (_, i) { return i; }), home: Array.from({ length: 200 }, function (_, i) { return i; }), on: Array.from({ length: 200 }, function (_, i) { return i; }) } }; /* 12/4 김소리님: 첫 실행 1 ~ 34-2 전체 최종 점검 끝(진행 중 · 쉬는 기간 · 일반 × 안드로이드 · 아이폰 모든 버튼 눌러 봄) */
 /* 2026-11-25 연관 화면(같은 화면의 예외 · 상태)은 바로 위 기본 화면 아래에 └ 로 묶어 보여요 */
 var OSONLY = { '뒤로 가기 1번': 'android', '걸음 권한 거부': 'android', '아이폰 · 걸음 수 0': 'ios' }; /* 한 OS에만 있는 상태: 목록에는 늘 보이고, 다른 OS를 고르면 휴대폰 화면에서만 그 상태가 빠져요 */
 var GONE = {}; /* 12/3 김소리님: 28번 빈 자리도 없애고 뒤 번호를 당김(29 → 28 … 35 → 34) */ /* 12/3: 없앤 화면도 번호 자리는 남겨 뒤 번호가 노션 · 디스크립션과 어긋나지 않게 */
