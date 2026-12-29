@@ -4090,7 +4090,7 @@
 /* 한 장짜리 활동 화면 제목: 26 · 700 · --text · 왼쪽 24 (28 · 29 · 31 · 32 · 33 · 34) */
 .dev .gs-tt, .dev .sx .sxH, .dev .sx .sxQt, .dev .mindv .mob .mt, .dev .s-fin .onTtx h1 { font-size: min(calc(26px * var(--fs)), 39px) !important; line-height: 1.35 !important; font-weight: 700 !important; color: var(--text, #191C20) !important; letter-spacing: -0.02em; }
 .dev .mindv .mob { text-align: left !important; align-items: stretch !important; }
-.dev .mindv .mob .mill { align-self: center; } .dev .mindv .mob .mill { flex: none !important; height: 240px !important; max-height: none !important; } /* 12/3 김소리님: 글자 크기에 따라 그림을 줄이지 않아요(예전 200%에서 240 → 228). 넘치면 공통 규칙대로 글자만 줄임 */
+.dev .mindv .mob .mill { align-self: center; } .dev .mindv .mob .mill { flex: none !important; height: 150px !important; max-height: 150px !important; } /* 12/3 김소리님: 글자 크기에 따라 그림을 줄이지 않아요(예전 200%에서 240 → 228). 넘치면 공통 규칙대로 글자만 줄임 */
 .dev .mindv .mcat + .mtree { flex: none !important; width: 100% !important; height: auto !important; max-height: none !important; min-height: 0 !important; aspect-ratio: 1 !important; } /* 12/3 김소리님: 3 / 4 꾸미기 나무도 글자 크기에 따라 줄이지 않아요(예전 200%에서 327 → 258) */
 .dev .mindv .mob .mt, .dev .mindv .mob .mp { text-align: left !important; align-self: stretch; }
 .dev .s-fin .onTtx { text-align: left !important; padding-left: 24px !important; padding-right: 24px !important; }
@@ -4206,7 +4206,7 @@
 .dev .mindv .mdone.mres { gap: 8px !important; padding-bottom: 0 !important; }
 .dev .mres .mrt { width: 40% !important; margin: 0 auto !important; }
 .dev .mres .mrc { gap: 8px; }
-.dev .mres .mrc div { padding: 8px 6px !important; border-radius: 14px !important; gap: 0 !important; }
+.dev .mres .mrc div { padding: 8px 6px !important; border-radius: 20px !important; gap: 0 !important; }
 .dev .mres .mp.mc { margin: 0 !important; }
 .dev .eb-dn { gap: 6px !important; }
 .dev .eb-dn .eb-party { height: clamp(76px, 15cqh, 120px) !important; }
@@ -12207,19 +12207,23 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
       ['.mhd > button[data-act="back"]', '내비게이션 바', '뒤로', '왼쪽 ‹ 24 · 누르는 자리 48 × 48', '1 / 3 시작으로. 휴대폰 뒤로 가기도 같음', '"뒤로 가기"'],
       ['.hmT', '텍스트', '제목', '"크림 바르고 손을 주물러요" 26 Bold 왼쪽(글자 100%에서 한 줄)', '어드민 \'화면 제목\'(직접 해 보기) 값 🛠', '처음 읽는 곳'],
       ['.hmS', '텍스트', '설명', '"향을 느끼며 천천히 해 보세요." 17 --text-2 왼쪽, 제목 아래 8', '-', '-'],
-      ['.hmSt', '그림', '따라 하는 그림', '카드 없이 연한 초록 무대(mint-100, 화면 폭, 높이 220, 모서리 20), 제목 · 설명과 24 띄움. ① 손바닥에 하얀 크림을 짜는 그림(4초, 통이 살짝 눌림) → ② 아래 손 손등에 동그랗게 펴 바른 크림을 위 손으로 쓰다듬는 그림(4초, 좌우로 2도 흔들림). 한 번 차례로 지난 뒤에는 4초씩 번갈아요. 왼쪽 위 흰 알약 "1 크림 짜기" · "2 손 주무르기" 15 SemiBold --primary(순서 줄과 같은 낱말)', '글자 크기와 상관없이 그대로. 움직임 줄이기면 흔들림 없이 장면만 바뀜. 실제 그림은 디자인팀 벡터로 교체 🛠', '그림 이름표로 한 번 읽음'],
-      ['.hmL', '목록', '하는 순서', '번호 원 24 + 글 17, 줄 사이 12, 그림과 16. 지금 장면 줄: 초록 원 + 흰 숫자 · 글 --text 600 / 지난 줄: 연한 초록 원 + 초록 ✓ · 글 --text-2 / 아직인 줄: 회색 원(#E5E8EB) + 숫자 --text-2 · 글 --text-3', '누를 수 없음(보기만). 두 동작이 지나면 두 줄 모두 ✓', '순서가 바뀔 때 읽음(polite)'],
+      ['.hmSt', '그림', '따라 하는 그림', '카드 없이 연한 초록 무대(mint-100, 화면 폭, 높이 220, 모서리 20), 제목 · 설명과 24 띄움. ① 손바닥에 하얀 크림을 짜는 그림(4초, 통이 살짝 눌림) → ② 아래 손 손등에 동그랗게 펴 바른 크림을 위 손으로 쓰다듬는 그림(4초, 좌우로 2도 흔들림). 한 번 차례로 지난 뒤에는 4초씩 번갈아요. 왼쪽 위 흰 알약 "1 크림 짜기" · "2 손 주무르기" 15 SemiBold --primary(순서 줄과 같은 낱말)', '글자 크기와 상관없이 그대로. 움직임 줄이기면 흔들림 없이 장면만 바뀜. 실제 그림은 디자인팀 벡터로 교체 🛠', '그림 이름표 "손바닥에 크림을 짠 뒤 손등에 펴 바르고 주무르는 그림"을 한 번 읽음'],
+      ['.hmL', '목록', '하는 순서', '번호 원 24(숫자 14 SemiBold) + 글 17, 줄 사이 12, 그림과 16. 지금 장면 줄: 초록 원 + 흰 숫자 · 글 --text 600 / 지난 줄: 연한 초록 원 + 초록 ✓ · 글 --text-2 / 아직인 줄: 회색 원(#E5E8EB) + 숫자 --text-2 · 글 --text-3', '누를 수 없음(보기만). 두 동작이 지나면 두 줄 모두 ✓', '순서가 바뀔 때 읽음(polite)'],
       ['.hmN', '텍스트', '상태 줄', '"두 동작을 다 따라 하면 버튼이 켜져요" → 다 지나면 "잘했어요. 아래 버튼을 눌러 주세요" 17 --text-2 왼쪽, 목록 아래 16', '-', '-'],
-      ['.mcta .btn.p', '버튼', '다 했어요', '초록 주요 버튼 높이 56 · 모서리 16 · 18 SemiBold, 화면 아래 고정(좌우 20 · 아래 28). 두 동작이 지나기 전(8초)에는 같은 자리에 흐림', '두 동작이 지나면 켜져요. 누르면 3 / 3 느낌 남기기', '흐릴 때 "흐림"으로 읽음']
+      ['.mcta .btn.p', '버튼', '다 했어요', '초록 주요 버튼 높이 56 · 모서리 16 · 18 SemiBold, 화면 아래 고정(좌우 20 · 아래 28). 두 동작이 지나기 전(8초)에는 같은 자리에 흐림', '두 동작이 지나면 켜져요. 흐린 동안 눌러도 반응 없음(넘어가지 않음). 누르면 3 / 3 느낌 남기기', '흐릴 때 "흐림"으로 읽음']
     ],
     flow: [
       ['화면 이동', '[다 했어요]', '3 / 3 느낌 남기기(두 동작이 지난 뒤)', '정책 06 4장'],
       ['화면 이동', '‹ · 휴대폰 뒤로 가기', '1 / 3 시작(다시 들어오면 ①부터)', '정책 01'],
+      ['화면 이동', '[닫기]', '저장하지 않고 들어온 화면으로, 토스트 "마음다루기를 그만뒀어요. / 다음에 처음부터 해요"(1 시작과 같음)', '정책 06 1장'],
+      ['데이터', '앱이 셈', '들어온 시각만 앱에 두고 지난 시간으로 장면 · 버튼을 정해요(서버 저장 없음). 앱을 잠깐 나갔다 와도 이어서, 1 시작으로 가면 처음부터. 느낌 남기기에서 ‹로 오면 두 동작이 지난 모양(버튼 켜짐)', '개발 12'],
       ['움직임', '그림 · 알약 · 순서 줄', '들어온 때부터 ① 4초 → ② 4초(8초가 지나면 버튼 켜짐), 그 뒤 4초씩 번갈아 반복. 장면이 바뀔 때 0.5초 겹쳐 사라지고 나타남. 움직임 줄이기면 흔들림 없이 장면만 바뀜', '정책 01 움직임'],
       ['로그', '이벤트', 'mind_step_view(step: doit, code: CARE00010)', '분석 13'],
-      ['접근성', '화면 읽기 순서', '뒤로 → 머리 제목 → 닫기 → 단계 → 제목 → 설명 → 그림 → 하는 순서 2줄 → [다 했어요]', '정책 01']
+      ['접근성', '화면 읽기 순서', '뒤로 → 머리 제목 → 닫기 → 단계 → 제목 → 설명 → 그림 → 하는 순서 2줄 → 상태 줄 → [다 했어요]', '정책 01']
     ],
-    vars: [] };
+    vars: [
+      ['MD-03-2a', '두 동작을 다 본 모양', '8초가 지난 뒤: 두 순서 줄 모두 ✓, 상태 줄 "잘했어요. 아래 버튼을 눌러 주세요", [다 했어요] 켜짐. 그림은 4초씩 번갈아요. 화면 조작 [직접 해 보기 · 두 동작을 다 본 모양]으로 켜요', '정책 06 4장']
+    ] };
   POL.mindHm_doit = ['손 마사지 · 2 / 3 직접 해 보기', ['카드 없이 왼쪽 제목 → 큰 그림 무대 → 번호 순서(토스식, 12/29 김소리님).', '① 크림 짜기 4초 → ② 손 주무르기 4초가 한 번 차례로 지나가요. 지난 순서는 ✓, 지금 순서는 진하게(12/29 김소리님).', '두 동작이 다 지나기 전(8초)에는 [다 했어요]가 같은 자리에 흐려요. 지난 뒤에는 4초씩 번갈아 반복.', '앱을 잠깐 나갔다 와도 이어서, 1 / 3 시작으로 돌아가면 ①부터.', '움직임 줄이기면 흔들림 없이 장면만 바뀌어요.']];
   DESC.mindGen_start = { id: 'MD-G-1', name: '마음다루기 · 1 시작 (직접 해 보기 활동 공통)', depth: 'Depth 1 · 전체 화면 · 스크롤 없음',
     chips: ['화면 ID MD-G-1', '375 × 812', '마음다루기 직접 해 보기 활동 공통(예: 2. 기지개 CARE00009 · 3. 손 마사지 CARE00010). 글은 활동마다 어드민 값', '정책 06 4장', '나무 꾸미기(25)와 같은 시작 틀'],
@@ -12237,10 +12241,10 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
       ['화면 이동', '[시작하기]', '2 직접 해 보기(기지개는 2 위로 쭉 뻗기)(오른쪽에서 들어옴 0.3초)', '정책 01'],
       ['화면 이동', '[닫기] · 휴대폰 뒤로 가기', '들어온 화면으로(오늘 · 두뇌활동 · 기록 최근 활동). 저장 없음', '정책 06 1장'],
       ['로그', '이벤트', 'mind_start(code, from)', '분석 13'],
-      ['접근성', '화면 읽기 순서', '머리 제목 → 닫기 → 단계 → 제목 → 설명 → [시작하기]', '정책 01']
+      ['접근성', '화면 읽기 순서', '머리 제목 → 닫기 → 단계 → 제목 → 설명 → 안내 한 줄(있는 활동만) → [시작하기]', '정책 01']
     ],
     vars: [
-      ['MD-G', '준비물', '준비물이 있는 활동(족욕 · 손 마사지 등)은 설명 아래 12에 흰 알약 "준비물: …" 17 --text-2(안쪽 10 · 14, 모서리 12). 손 마사지처럼 없어도 된다는 안내는 민트 원 40 + 2D 그림 24 + 한 줄 17 Medium --text("핸드크림이 없어도 괜찮아요")', '정책 06 4장'],
+      ['MD-G', '준비물', '꼭 필요한 준비물이 있는 활동(예: 족욕)은 7번 안내 한 줄 대신 설명 아래 12에 흰 알약 "준비물: …" 17 --text-2(안쪽 10 · 14, 모서리 12). 없어도 되는 준비물은 7번 안내 한 줄(손 마사지)', '정책 06 4장'],
       ['MD-G', '글자 130% 이상', '글자만 커지고 그림 · 버튼 · 간격은 그대로. 넘치면 공통 규칙대로 화면 글자를 0.1씩 함께 줄여 200%에서도 스크롤 없음', '정책 01 글자 크기'],
       ['MD-G', '지금 앱(4.2)', '소개 → 하는 방법 글 → 소감 쓰기(글 입력). 생각하기 · 느낌 칸 · 마침 화면 없음', '녹화 · 안드로이드 4.2']
     ] };
@@ -12261,7 +12265,7 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
     ],
     vars: [] };
   DESC.mindGen_think = { id: 'MD-G-3', name: '마음다루기 · 3 생각하기 (공통)', depth: 'Depth 1 · 전체 화면 · 스크롤 없음',
-    chips: ['화면 ID MD-G-3', '375 × 812', '마음다루기 직접 해 보기 활동 공통(예: 2. 기지개 CARE00009 · 3. 손 마사지 CARE00010). 글은 활동마다 어드민 값', '정책 06 4장', '머리(내비게이션 바) · 단계 · 글자 크기 규칙은 1 시작과 같아요'],
+    chips: ['화면 ID MD-G-3', '375 × 812', '마음다루기 직접 해 보기 활동 공통(예: 나비포옹 CARE00014). 2. 기지개 · 3. 손 마사지는 생각하기가 없어요. 글은 활동마다 어드민 값', '정책 06 4장', '머리(내비게이션 바) · 단계 · 글자 크기 규칙은 1 시작과 같아요'],
     rows: [
       ['.mthink2 .mt2c', '그림', '맬리 그림', '소파에 앉아 쉬는 맬리(움직이는 그림) · 연한 초록 원 바탕. 나무 꾸미기 4 / 5와 같음', '움직임 줄이기면 멈춤', '읽지 않음'],
       ['.mtl', '텍스트', '작은 제목', '"잠시 생각해 봐요" 15 SemiBold 초록', '-', '-'],
@@ -12278,15 +12282,17 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
   DESC.mindGen_record = { id: 'MD-G-4', name: '마음다루기 · 느낌 남기기 (공통)', depth: 'Depth 1 · 전체 화면 · 스크롤 없음',
     chips: ['화면 ID MD-G-4', '375 × 812', '마음다루기 직접 해 보기 활동 공통(예: 2. 기지개 CARE00009 · 3. 손 마사지 CARE00010). 글은 활동마다 어드민 값', '정책 06 4장', '머리(내비게이션 바) · 단계 · 글자 크기 규칙은 1 시작과 같아요'],
     rows: [
+      ['.mhd > button[data-act="back"]', '내비게이션 바', '뒤로', '왼쪽 ‹ 24 · 누르는 자리 48 × 48', '바로 앞 단계로(아래 화면 이동 표). 고른 느낌 그대로', '"뒤로 가기"'],
       ['.mftHd', '머리글', '활동 그림 + 제목', '왼쪽 활동 그림 64(모서리 16, 시작과 같은 그림 · 연한 초록 칸 안에 그림 전체가 보이게: 꽉 찬 장면은 칸 가득, 아래가 잘린 사람 · 물건은 아래에 붙여 위 · 옆 6, 떠 있는 그림은 사방 6) + "해 보니 어땠나요?" 26 Bold + "하나만 골라 주세요" 17 --text-3', '모든 마음다루기 공통 자리(나무 꾸미기는 내가 꾸민 나무)', '처음 읽는 곳(그림은 읽지 않음)'],
-      ['.mft', '선택', '느낌 칸', '2열 큰 칸(높이 96, 모서리 20, 사이 12), 글만. 활동마다 4 ~ 5칸 + 마지막 \'직접 적을래요\'(예: 기지개 = 편안해졌어요 · 기분이 좋아졌어요 · 긴장이 풀렸어요 · 잘 모르겠어요)', '하나만, 다시 누르면 풀림. 직접 적기 10자 · 자판 [완료] · Enter. 안 골라도 [마치기]', 'radiogroup "해 보니 어땠나요"'],
+      ['.mft', '선택', '느낌 칸', '2열 큰 칸(높이 96, 모서리 20, 사이 12), 글만. 활동마다 4 ~ 5칸 + 마지막 \'직접 적을래요\'(예: 기지개 · 손 마사지 = 편안해졌어요 · 기분이 좋아졌어요 · 긴장이 풀렸어요 · 잘 모르겠어요)', '하나만, 다시 누르면 풀림. 직접 적기 10자 · 자판 [완료] · Enter. 안 골라도 [마치기]', 'radiogroup "해 보니 어땠나요"'],
       ['.mcta .btn.p', '버튼', '마치기', '초록 주요 버튼 높이 56 · 모서리 16 · 18 SemiBold, 화면 아래 고정(좌우 20 · 아래 28)', '누르면 한 번에 저장(완료 · 느낌) → 마침', '-']
     ],
     flow: [
       ['화면 이동', '[마치기]', '저장 성공 → 마침', '정책 06 4장'],
-      ['화면 이동', '‹ · 휴대폰 뒤로 가기', '바로 앞 단계(생각하기, 없으면 직접 해 보기 · 기지개는 좌우로 기울이기). 고른 느낌 그대로', '정책 01'],
+      ['화면 이동', '‹ · 휴대폰 뒤로 가기', '바로 앞 단계(생각하기, 없으면 직접 해 보기 · 기지개는 좌우로 기울이기 · 손 마사지는 두 동작이 지난 직접 해 보기). 고른 느낌 그대로', '정책 01'],
       ['데이터', '서버 저장', '완료(code) · feeling(번호 또는 직접 적은 글 10자 또는 없음). 1초 넘으면 버튼 안 점 3개', '개발 12'],
-      ['로그', '이벤트', 'mind_step_view(step: record) · mind_complete(code, feeling: y · n)', '분석 13']
+      ['로그', '이벤트', 'mind_step_view(step: record) · mind_complete(code, feeling: y · n)', '분석 13'],
+      ['접근성', '화면 읽기 순서', '뒤로 → 머리 제목 → 닫기 → 단계 → 제목 → 느낌 칸 → [마치기]', '정책 01']
     ],
     vars: [
       ['MD-G-4a', '저장 실패', '[마치기] 바로 위 빨간 두 줄 17 "잠시 문제가 생겼어요. / 조금 뒤에 다시 눌러 주세요". 고른 느낌 그대로, 토스트로 대신하지 않음, alert로 읽음. 화면 조작 [느낌 · [마치기] 저장 실패]로 켜요', '정책 01 버튼 실패']
@@ -12295,15 +12301,16 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
     chips: ['화면 ID MD-G-5', '375 × 812', '마음다루기 직접 해 보기 활동 공통(예: 2. 기지개 CARE00009 · 3. 손 마사지 CARE00010). 글은 활동마다 어드민 값', '정책 06 4장', '나무 꾸미기 마침과 같은 틀'],
     rows: [
       ['.mhd > .t', '내비게이션 바', '화면 제목', '활동 짧은 이름 가운데만. 왼쪽 ‹ · 오른쪽 [닫기] · 단계 막대 없음(결과 화면 공통)', '휴대폰 뒤로 가기 = 아래 버튼(느낌 남기기로 돌아가지 않음)', '머리 제목으로 읽음'],
-      ['.mdone .mt', '텍스트', '제목', '하는 일을 마쳤다는 한 줄 26 Bold 가운데(예: "기지개를 켰어요")', '어드민 \'마침 제목\' 값 🛠, 없으면 "마음다루기를 마쳤어요"', '처음 읽는 곳'],
+      ['.mdone .mt', '텍스트', '제목', '하는 일을 마쳤다는 한 줄 26 Bold 가운데(예: "기지개를 켰어요" · "손 마사지를 했어요")', '어드민 \'마침 제목\' 값 🛠, 없으면 "마음다루기를 마쳤어요"', '처음 읽는 곳'],
       ['.mdone .msingD, .mdone .mck', '그림', '활동 그림', '시작과 같은 활동 그림 120 가운데(나무 꾸미기의 꾸민 나무 자리). 그림이 없는 활동만 초록 체크 원 88', '글자 크기와 상관없이 같은 크기', '읽지 않음'],
-      ['.mrc', '카드 2개', '오늘 마음 · 이번 달', '"오늘 마음" + 고른 느낌(없으면 "남기지 않았어요") / "이번 달 마음다루기" + "N번째". 흰 카드 2개 · 모서리 16', '느낌 글은 두 줄까지. 이번 달 횟수는 달력 기준 매달 1일 초기화', '-'],
+      ['.mrc', '카드 2개', '오늘 마음 · 이번 달', '"오늘 마음" + 고른 느낌(없으면 "남기지 않았어요") / "이번 달 마음다루기" + "N번째". 흰 카드 2개 · 모서리 20(카드 토큰) · 사이 8 · 안쪽 위아래 8 · 좌우 6', '느낌 글은 두 줄까지. 이번 달 횟수는 달력 기준 매달 1일 초기화', '-'],
       ['.mcta .btn.p', '버튼', '오늘 화면으로 가기', '초록 주요 버튼 높이 56 · 모서리 16 · 18 SemiBold, 화면 아래 고정(좌우 20 · 아래 28) · 문구는 들어온 곳을 따름', '오늘 화면 [시작하기]로 들어왔으면 이어서 하기 모양(04)', '-']
     ],
     flow: [
       ['화면 이동', '아래 버튼 · 휴대폰 뒤로 가기', '들어온 화면으로', '정책 04 · 06'],
       ['데이터', '이미 저장됨', '느낌 남기기 [마치기]에서 저장. 이 화면은 보기만', '개발 12'],
-      ['로그', '이벤트', 'mind_result_view(code)', '분석 13']
+      ['로그', '이벤트', 'mind_result_view(code)', '분석 13'],
+      ['접근성', '화면 읽기 순서', '머리 제목 → 제목 → 오늘 마음 → 이번 달 → 아래 버튼', '정책 01']
     ],
     vars: [] };
   DESC.mindTree_start = { id: 'MD-25-1', name: '나무 꾸미기 · 1 / 5 시작', depth: 'Depth 1 · 전체 화면 · 스크롤 없음',
@@ -12408,7 +12415,7 @@ function dsCur() { var b = document.querySelector('#fbScreens .sc[data-nm][aria-
       ['로그', '이벤트', 'mind_result_view(code: CARE00047)', '분석 13']
     ],
     vars: [] };
-  POL.mindGen_start = ['마음다루기 · 1 시작 (공통)', ['시작 → 직접 해 보기 → 생각하기(질문이 있는 활동만) → 느낌 남기기 → 마침. 2. 기지개는 직접 해 보기 대신 위로 쭉 뻗기 → 좌우로 기울이기(생각하기 없음).', '가운데 그림 → 왼쪽 제목 → 설명(나무 꾸미기와 같은 틀). 하는 방법 상자는 두지 않아요.', '제목 · 설명은 서버 활동 이름이 아니라 어드민 \'화면 제목 · 화면 설명\' 값. 제목은 글자 100%에서 한 줄, 설명은 짧은 두 문장.', '[닫기]는 완료 아님, 다음에 처음부터.']];
+  POL.mindGen_start = ['마음다루기 · 1 시작 (공통)', ['시작 → 직접 해 보기 → 생각하기(질문이 있는 활동만) → 느낌 남기기 → 마침. 2. 기지개는 직접 해 보기 대신 위로 쭉 뻗기 → 좌우로 기울이기(생각하기 없음).', '가운데 그림 → 왼쪽 제목 → 설명(나무 꾸미기와 같은 틀). 하는 방법 상자는 두지 않아요.', '제목 · 설명은 서버 활동 이름이 아니라 어드민 \'화면 제목 · 화면 설명\' 값. 제목은 글자 100%에서 한 줄(두 줄이 꼭 필요하면 말 덩어리 사이에서 내림, 예: 손 마사지), 설명은 짧은 두 문장.', '없어도 되는 준비물은 설명 아래 안내 한 줄(민트 원 + 그림 + 글, 예: "핸드크림이 없어도 괜찮아요"), 꼭 필요한 준비물은 흰 알약 "준비물: …".', '[닫기]는 완료 아님, 다음에 처음부터.']];
   POL.mindGen_doit = ['마음다루기 · 2 직접 해 보기 (공통)', ['위 안내 줄 + 흰 카드(그림 + 하는 방법 번호 목록) + 상태 줄(나무 꾸미기 3 / 5와 같은 틀).', '하는 방법은 서버 howto 제목을 모두 보여 줘요(첫 줄만 보여 주지 않음).', '시간을 재지 않고, [다 했어요]는 언제든 눌러져요(강요하지 않음).']];
   POL.mindGen_think = ['마음다루기 · 3 생각하기 (공통)', ['서버 질문(q1) 하나를 보여 주고 답은 적지 않아요.', '질문이 없는 활동 · 첫날에는 이 단계가 없어요.']];
   POL.mindGen_record = ['마음다루기 · 느낌 남기기 (공통)', ['왼쪽 활동 그림 64 + 제목(모든 활동 공통 자리). 그림은 연한 초록 칸 안에 전체가 보이게.', '느낌은 하나만, 활동마다 4 ~ 5칸 + 직접 적기(10자). 안 골라도 [마치기].', '[마치기]에서 한 번에 저장. 실패하면 공통 버튼 실패 문구, 고른 것은 그대로.', '실패 문구 두 줄 자리를 미리 셈해 글자 크기를 정해요(실패가 떠도 화면이 출렁이지 않음).']];
@@ -13730,7 +13737,7 @@ function renderABList() {
 }
 
 /* 2026-11-25 화면별 점검: 지금 보는 화면을 열 때 바로 고르고, 끝낸 화면은 ✓ 표시 */
-var REVIEW = { tab: 'mind', now: 2, step: 1, mark: '1229-손마사지-10', /* mark: 화면을 고칠 때마다 바꿔요. 바뀌면 열 때 '점검 중' 화면으로 (마지막에 보던 주소보다 먼저) */ /* 12/28 김소리님: 내정보 1 ~ 10 · 알림 1 ~ 3-10 전체 점검 끝, 지금 마음다루기 탭. 두뇌활동 1 ~ 11 끝 */ done: { mind: [0, 1], nt: Array.from({ length: 29 }, function (_, i) { return i; }), me: Array.from({ length: 200 }, function (_, i) { return i; }),  more: Array.from({ length: 200 }, function (_, i) { return i; }), perf: Array.from({ length: 200 }, function (_, i) { return i; }), home: Array.from({ length: 200 }, function (_, i) { return i; }), on: Array.from({ length: 200 }, function (_, i) { return i; }) } }; /* 12/4 김소리님: 첫 실행 1 ~ 34-2 전체 최종 점검 끝(진행 중 · 쉬는 기간 · 일반 × 안드로이드 · 아이폰 모든 버튼 눌러 봄) */
+var REVIEW = { tab: 'mind', now: 3, step: null, mark: '1229-바람느끼기-1', /* mark: 화면을 고칠 때마다 바꿔요. 바뀌면 열 때 '점검 중' 화면으로 (마지막에 보던 주소보다 먼저) */ /* 12/28 김소리님: 내정보 1 ~ 10 · 알림 1 ~ 3-10 전체 점검 끝, 지금 마음다루기 탭. 두뇌활동 1 ~ 11 끝 */ done: { mind: [0, 1, 2], nt: Array.from({ length: 29 }, function (_, i) { return i; }), me: Array.from({ length: 200 }, function (_, i) { return i; }),  more: Array.from({ length: 200 }, function (_, i) { return i; }), perf: Array.from({ length: 200 }, function (_, i) { return i; }), home: Array.from({ length: 200 }, function (_, i) { return i; }), on: Array.from({ length: 200 }, function (_, i) { return i; }) } }; /* 12/4 김소리님: 첫 실행 1 ~ 34-2 전체 최종 점검 끝(진행 중 · 쉬는 기간 · 일반 × 안드로이드 · 아이폰 모든 버튼 눌러 봄) */
 /* 2026-11-25 연관 화면(같은 화면의 예외 · 상태)은 바로 위 기본 화면 아래에 └ 로 묶어 보여요 */
 var OSONLY = { '뒤로 가기 1번': 'android', '걸음 권한 거부': 'android', '아이폰 · 걸음 수 0': 'ios' }; /* 한 OS에만 있는 상태: 목록에는 늘 보이고, 다른 OS를 고르면 휴대폰 화면에서만 그 상태가 빠져요 */
 var GONE = {}; /* 12/3 김소리님: 28번 빈 자리도 없애고 뒤 번호를 당김(29 → 28 … 35 → 34) */ /* 12/3: 없앤 화면도 번호 자리는 남겨 뒤 번호가 노션 · 디스크립션과 어긋나지 않게 */
@@ -14317,7 +14324,7 @@ draw(true); fit();
     autoSel();
     $('fbTabs').innerHTML = FT.map(function (t) { return '<button type="button" class="tb" data-ft="' + t[0] + '" aria-pressed="' + (t[0] === FTAB) + '">' + t[1] + '</button>'; }).join(' ');
     if (FTAB === 'ex') { var ecur = st.page === 'ex' ? st.ex.code : ''; $('fbScreens').innerHTML = '<span class="k">운동 종류 4가지 (화면이 달라지는 것만)</span>' + EKINDS.map(function (k) { return '<button type="button" class="sc" data-ec="' + k[0] + '" aria-pressed="' + (k[0] === ecur) + '">' + k[1] + '<small>' + k[2] + '</small></button>'; }).join(''); } else
-    if (FTAB === 'mind') { var cur = st.page === 'mind' ? st.mind.code : '', GL = mGroups(); $('fbScreens').innerHTML = '<span class="k">마음다루기 활동 ' + MIND.length + '가지 · 화면 모양별 (깃허브 기준, 운영 중인 활동 전부)</span>' + GL.map(function (g) { return '<span class="fgrp">' + g[0] + ' <em>' + g[1].length + '</em></span>' + g[1].map(function (a) { var i = MORDER().indexOf(a.code); return '<button type="button" class="sc' + rvCls('mind', i) + '" data-mc="' + a.code + '" data-nm="' + a.short + '" aria-pressed="' + (a.code === cur) + '">' + a.short + '<small>' + a.code + ' · ' + a.name + '</small></button>'; }).join(''); }).join(''); }
+    if (FTAB === 'mind') { var cur = st.page === 'mind' ? st.mind.code : '', GL = mGroups(); $('fbScreens').innerHTML = '<span class="k">마음다루기 활동 ' + MIND.length + '가지 · 화면 모양별 (깃허브 기준, 운영 중인 활동 전부)</span>' + GL.map(function (g) { return '<span class="fgrp">' + g[0] + ' <em>' + g[1].length + '</em></span>' + g[1].map(function (a) { var i = MORDER().indexOf(a.code); return '<button type="button" class="sc' + rvCls('mind', i) + '" data-mc="' + a.code + '" data-nm="' + a.short + '" aria-pressed="' + (a.code === cur) + '">' + a.short + rvTag('mind', i) + '<small>' + a.code + ' · ' + a.name + '</small></button>'; }).join(''); }).join(''); }
     else if (FTAB === 'gm') { /* 게임 이름이 제목, 게임 방식은 작은 글씨, 분류별로 묶음 (2026-11-23) */ var gcur = st.page === 'gm' ? st.gm.code : ''; $('fbScreens').innerHTML = '<span class="k">두뇌게임 ' + GAMES.length + '종 · 분류별 (프로토타입이 있는 게임만 눌러 볼 수 있어요)</span>' + Object.keys(GCAT).map(function (cat) { var L = GAMES.filter(function (g) { return g[1] === cat; }); if (!L.length) return ''; return '<span class="fgrp gcg ' + GCAT[cat][0] + '">' + cat + ' <em>' + L.length + '</em></span>' + L.map(function (g) { var k = GKINDS.filter(function (x) { return x[4] === g[0]; })[0]; if (!k) return '<button type="button" class="sc gcoff" data-gx="' + g[0] + '">' + g[0] + '<small>아직 개선 전 · 지금 앱 그대로</small></button>'; var rest = k[2].split(' · ').slice(1), nw = /새 게임/.test(k[2]); return '<button type="button" class="sc" data-gc="' + k[0] + '" aria-pressed="' + (k[0] === gcur) + '">' + g[0] + '<small>' + [k[1]].concat(nw ? ['새 게임'] : [], rest).join(' · ') + '</small></button>'; }).join(''); }).join(''); }
     else $('fbScreens').innerHTML = '<span class="k">' + (FTAB === 'on' ? '첫 실행 흐름 · 회원 구분별로 나눠 봐요 (위 회원 구분 버튼은 첫날 화면에만 적용)' : '이어지는 화면') + '</span>' + FLOWS[FTAB].map(function (f, i) { var g = f[4] ? f[4].split('||').map(function (x) { var sb = /^— /.test(x); return '<span class="fgrp' + (sb ? ' sub' : '') + '">' + x.replace(/^— /, '') + '</span>'; }).join('') : ''; if (f[3] && f[3] !== (ctl.tier === 'free' ? 'free' : 'class')) return g; var gone = FTAB === 'on' && GONE[f[0]] ? '<span class="scGone" data-gone="1" title="' + GONE[f[0]][1] + '">' + GONE[f[0]][0] + '<small>' + GONE[f[0]][1] + '</small></span>' : ''; return g + gone + (i && !f[4] ? '<span class="ar" aria-hidden="true">›</span>' : '') + '<button type="button" class="sc' + rvCls(FTAB, i) + (SUBN[f[0]] ? ' sub' : '') + '" data-nm="' + f[0] + '" data-fi="' + i + '" aria-pressed="' + (FSEL === FTAB + i) + '">' + f[0] + (f[1] ? '<small>' + f[1] + '</small>' : '') + rvTag(FTAB, i) + '</button>'; }).join('');
     var stp = $('fbSteps'); if (st.page === 'ex') { var EO = eGet(st.ex.code), EV = st.ex.ver || 'AB', ES = EV === 'A' ? ESA : ESB, ecu = EV === 'A' ? st.ex.step : (st.ex.b || 0); stp.hidden = false; stp.innerHTML = '<span class="seg mv">' + [['A', '지금 앱'], ['B', '개선안'], ['AB', '나란히']].map(function (x) { return '<button type="button" data-ev="' + x[0] + '" aria-pressed="' + (EV === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</span><span class="k">' + EO.name + ' · ' + (EV === 'A' ? '지금 앱 화면 ' : '개선안 화면 ') + ES.length + '개' + (EV !== 'A' ? ' (지금 앱 ' + ESA.length + '개)' : '') + '</span>' + ES.map(function (x, j) { return (j ? '<span class="ar" aria-hidden="true">›</span>' : '') + '<button type="button" class="sc" data-' + (EV === 'A' ? 'es' : 'eb') + '="' + j + '" aria-pressed="' + (j === ecu) + '">' + (j + 1) + '. ' + x[1] + '</button>'; }).join('') + (EV !== 'A' ? (ESB[ecu][0] === 'start' ? '<p class="ewhy"><span class="seg mv" style="margin-right:10px">' + [[0, '처음 들어옴'], [2, '2개 하고 다시 들어옴']].map(function (x) { return '<button type="button" data-edn="' + x[0] + '" aria-pressed="' + ((st.ex.done || 0) === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</span></p>' : ESB[ecu][0] === 'play' ? '<p class="ewhy"><span class="seg mv" style="margin-right:10px"><b style="padding:6px 8px;font-size:13px">진행 표시</b>' + [['num', '1안 · 숫자만'], ['bar', '2안 · 가로 막대']].map(function (x) { return '<button type="button" data-egv="' + x[0] + '" aria-pressed="' + ((st.exGv || 'num') === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</span></p>' : '') + '<p class="ewhy"><b>왜 바꿨나요</b> ' + EWHY[ESB[ecu][0]] + '</p>' : ''); } else
@@ -14507,7 +14514,7 @@ draw(true); fit();
     window.addEventListener('hashchange', function () { go(); });
     if (W0) setTimeout(function () { go(W0); }, 350);
   })();
-  setTimeout(function () { var RK0 = REVIEW.tab + ':' + REVIEW.now + ':' + (REVIEW.mark || ''), RS0 = null; try { RS0 = localStorage.getItem('mlbRv'); } catch (e) {} if (RS0 !== RK0 && /^#/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } /* 12/28 김소리님: 점검 화면이 바뀌었으면 예전 주소(#…)보다 그 화면으로 먼저 열기 */ if ((/[?#&](tab|screen)=/.test(location.search + location.hash) || /^#(on|home|perf|more|me|nt|mind|ex|gm|wk)-[0-9]/.test(location.hash))) return; /* 12/18 김소리님: 새 버전으로 다시 열려도 마지막에 보던 화면으로 */ var LS = null; try { LS = JSON.parse(localStorage.getItem('mlbLast') || 'null'); } catch (e) {} var RK = REVIEW.tab + ':' + REVIEW.now + ':' + (REVIEW.mark || ''), RS = null; try { RS = localStorage.getItem('mlbRv'); localStorage.setItem('mlbRv', RK); } catch (e) {} if (document.querySelector('#fbTabs [data-ft="' + REVIEW.tab + '"]')) LS = null; /* 12/28 김소리님: 점검 중인 화면이 있으면 열 때마다 그 '점검 중' 화면으로 앵커(마지막에 보던 화면보다 먼저) */ if (LS && LS.ft) { var t0 = document.querySelector('#fbTabs [data-ft="' + LS.ft + '"]'); if (t0) { t0.click(); setTimeout(function () { var b0 = [].find.call(document.querySelectorAll('#fbScreens .sc'), function (x) { return x.dataset.nm === LS.nm && (x.dataset.no || '') === (LS.no || ''); }); if (b0) { b0.click(); b0.scrollIntoView({ block: 'nearest' }); } }, 60); return; } } var t = document.querySelector('#fbTabs [data-ft="' + REVIEW.tab + '"]'); if (t) t.click(); setTimeout(function () { var b = document.querySelector('#fbScreens [data-fi="' + Math.max(0, REVIEW.now) + '"]') || document.querySelectorAll('#fbScreens [data-mc]')[Math.max(0, REVIEW.now)]; /* 12/28: 마음다루기 탭도 점검 중 활동으로 앵커 */ if (b) { b.click(); b.scrollIntoView({ block: 'nearest' }); if (REVIEW.step != null) setTimeout(function () { var sb = document.querySelectorAll('#fbSteps [data-mb]')[REVIEW.step]; if (sb) sb.click(); }, 80); } /* 12/29: 고친 단계(예: 3. 노래 부르기)로 바로 */ }, 60); }, 300);
+  setTimeout(function () { var RK0 = REVIEW.tab + ':' + REVIEW.now + ':' + (REVIEW.mark || ''), RS0 = null; try { RS0 = localStorage.getItem('mlbRv'); } catch (e) {} if (RS0 !== RK0 && /^#/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } /* 12/28 김소리님: 점검 화면이 바뀌었으면 예전 주소(#…)보다 그 화면으로 먼저 열기 */ if ((/[?#&](tab|screen)=/.test(location.search + location.hash) || /^#(on|home|perf|more|me|nt|mind|ex|gm|wk)-[0-9]/.test(location.hash))) return; /* 12/18 김소리님: 새 버전으로 다시 열려도 마지막에 보던 화면으로 */ var LS = null; try { LS = JSON.parse(localStorage.getItem('mlbLast') || 'null'); } catch (e) {} var RK = REVIEW.tab + ':' + REVIEW.now + ':' + (REVIEW.mark || ''), RS = null; try { RS = localStorage.getItem('mlbRv'); localStorage.setItem('mlbRv', RK); } catch (e) {} if (document.querySelector('#fbTabs [data-ft="' + REVIEW.tab + '"]')) LS = null; /* 12/28 김소리님: 점검 중인 화면이 있으면 열 때마다 그 '점검 중' 화면으로 앵커(마지막에 보던 화면보다 먼저) */ if (LS && LS.ft) { var t0 = document.querySelector('#fbTabs [data-ft="' + LS.ft + '"]'); if (t0) { t0.click(); setTimeout(function () { var b0 = [].find.call(document.querySelectorAll('#fbScreens .sc'), function (x) { return x.dataset.nm === LS.nm && (x.dataset.no || '') === (LS.no || ''); }); if (b0) { b0.click(); b0.scrollIntoView({ block: 'nearest' }); } }, 60); return; } } var t = document.querySelector('#fbTabs [data-ft="' + REVIEW.tab + '"]'); if (t) t.click(); (function tryRv(n) { var b = REVIEW.tab === 'mind' ? document.querySelectorAll('#fbScreens [data-mc]')[Math.max(0, REVIEW.now)] : document.querySelector('#fbScreens [data-fi="' + Math.max(0, REVIEW.now) + '"]'); if (!b && n < 40) { setTimeout(function () { tryRv(n + 1); }, 100); return; } /* 12/29 김소리님: 느린 화면에서 목록이 늦게 그려지면 기본(나무 꾸미기)이 열리던 것 → 목록이 생길 때까지 기다렸다가 점검 중 화면으로 */ /* 12/28: 마음다루기 탭도 점검 중 활동으로 앵커 */ if (b) { b.click(); b.scrollIntoView({ block: 'nearest' }); if (REVIEW.step != null) setTimeout(function () { var sb = document.querySelectorAll('#fbSteps [data-mb]')[REVIEW.step]; if (sb) sb.click(); }, 80); } /* 12/29: 고친 단계(예: 3. 노래 부르기)로 바로 */ })(0); }, 300);
 })();
 
 
